@@ -1,19 +1,9 @@
 // Select installation artwork by device appearance, independently of the page theme.
 const deviceTheme = matchMedia("(prefers-color-scheme: dark)");
-function syncIcons() {
-  const light = !deviceTheme.matches;
-  const variant = light ? "light" : "dark";
-  document.getElementById("touchIcon").href = `assets/icons/${variant}/apple-touch-icon.png?v=8`;
-  document
-    .getElementById("pngIcon")
-    .setAttribute(
-      "href",
-      light ? "assets/icons/light/icon-192.png?v=6" : "assets/icons/dark/icon-192.png?v=6",
-    );
-  document
-    .getElementById("appManifest")
-    .setAttribute("href", light ? "manifest-light.webmanifest?v=6" : "manifest.webmanifest?v=6");
-}
+const iconFolder = deviceTheme.matches ? "assets/icons/dark" : "assets/icons/light";
+document.getElementById("touchIcon").href = `${iconFolder}/apple-touch-icon.png?v=8`;
+document.getElementById("pngIcon").href = `${iconFolder}/icon-192.png?v=6`;
+document.getElementById("appManifest").href = `${iconFolder}/manifest.webmanifest`;
 
 // Earlier versions stored automatic choices too. Only explicit toggles use this key.
 const preferenceKey = "everyday-theme-manual";
@@ -33,14 +23,9 @@ function applyTheme() {
   }
 }
 
-function syncDevice() {
-  applyTheme();
-  syncIcons();
-}
-
 // Run in the head so the first paint already has the right colors.
-syncDevice();
-deviceTheme.addEventListener("change", syncDevice);
+applyTheme();
+deviceTheme.addEventListener("change", applyTheme);
 document.addEventListener("DOMContentLoaded", () => {
   button = document.getElementById("theme");
   applyTheme();
