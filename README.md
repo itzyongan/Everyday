@@ -48,7 +48,7 @@ Visit [Everyday](https://everydayx.pages.dev/) and choose a product from the top
 
 Everyday follows your device’s color scheme until you select a theme with the sun or moon button. Your choice is saved in this browser when local storage is available.
 
-Everyday provides a fixed white-on-charcoal Apple touch icon for contrast in both Home Screen appearances. The browser PNG and web app manifest follow the device’s color scheme.
+Everyday selects the home screen icon using the device appearance at installation. Some launchers keep that icon when the appearance changes.
 
 ## 🛠️ Technologies Used
 
@@ -68,9 +68,8 @@ Everyday/
 │   ├── css/style.css          # Layout, themes and responsive styles
 │   ├── fonts/                 # DM Sans and its license
 │   ├── icons/
-│   │   ├── apple-touch-icon.png  # iOS and iPadOS
-│   │   ├── dark/            # Dark launcher icons
-│   │   ├── light/           # Light launcher icons
+│   │   ├── dark/            # Dark launcher and Apple touch icons
+│   │   ├── light/           # Light launcher and Apple touch icons
 │   │   └── favicon.svg       # Browser favicon
 │   ├── js/
 │   │   ├── tools/

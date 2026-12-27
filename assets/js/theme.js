@@ -1,7 +1,9 @@
-// Keep the Apple touch icon fixed. Only the browser PNG and manifest follow the device.
+// Select installation artwork by device appearance, independently of the page theme.
 const deviceTheme = matchMedia("(prefers-color-scheme: dark)");
 function syncIcons() {
   const light = !deviceTheme.matches;
+  const variant = light ? "light" : "dark";
+  document.getElementById("touchIcon").href = `assets/icons/${variant}/apple-touch-icon.png?v=5`;
   document
     .getElementById("pngIcon")
     .setAttribute(
