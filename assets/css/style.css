@@ -23,7 +23,7 @@
   --warn: #ad4035;
   --focus: #5488c7;
 }
-body.dark {
+:root.dark {
   color-scheme: dark;
   --bg: #121416;
   --surface: #1b1e22;

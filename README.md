@@ -46,7 +46,7 @@ Visit [Everyday](https://everydayx.pages.dev/) and choose a product from the top
 
 ## 🌗 Light and Dark Mode
 
-Everyday starts with your device’s color scheme. Use the sun or moon button to change themes. Your browser saves the preference in `localStorage` when available.
+Everyday follows your device’s color scheme until you select a theme with the sun or moon button. Your choice is saved in this browser when local storage is available.
 
 When you add Everyday to your home screen, the site selects an icon based on your device’s color scheme. Some launchers keep the icon chosen during installation.
 
