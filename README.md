@@ -63,17 +63,18 @@ Everyday starts with your device’s color scheme. Use the sun or moon button to
 ```text
 Everyday/
 ├── assets/
-│   ├── css/style.css       # Layout, themes and responsive styles
-│   ├── fonts/              # Local font files
+│   ├── css/style.css          # Layout, themes and responsive styles
+│   ├── fonts/                 # DM Sans and its license
 │   ├── js/
-│   │   ├── app.js          # Navigation, themes and help dialog
-│   │   ├── password.js     # Strength checker and generator
-│   │   ├── sugar.js        # Serving calculations and comparisons
-│   │   └── ui.js           # Shared icons and notifications
-│   ├── vendor/zxcvbn.js    # Bundled password estimator
-│   └── preview.png         # Social link preview
-├── licenses/               # Third-party licenses
+│   │   ├── tools/
+│   │   │   ├── password.js    # Password Strength Checker
+│   │   │   └── sugar.js       # Sugar Calculator
+│   │   ├── app.js             # Navigation, themes and help dialog
+│   │   └── ui.js              # Shared icons and notifications
+│   ├── vendor/                # zxcvbn and its license
+│   └── preview.png            # Social link preview
 ├── favicon.svg
+├── google0e2b97f1d4ed75c9.html # Google site verification
 ├── index.html
 ├── manifest.webmanifest
 ├── README.md
