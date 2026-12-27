@@ -1,13 +1,7 @@
-// Shortcut artwork follows the device, independently of the in-page theme.
+// Keep the Apple touch icon fixed. Only the browser PNG and manifest follow the device.
 const deviceTheme = matchMedia("(prefers-color-scheme: dark)");
 function syncIcons() {
   const light = !deviceTheme.matches;
-  document
-    .getElementById("touchIcon")
-    .setAttribute(
-      "href",
-      light ? "assets/icons/light/apple-touch-icon.png" : "assets/icons/dark/apple-touch-icon.png",
-    );
   document
     .getElementById("pngIcon")
     .setAttribute(
