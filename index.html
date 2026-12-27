@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Password strength checker · Everyday</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="zxcvbn.js"></script>
+<script defer src="app.js"></script>
+<body>
+<header>
+<a class="brand" href="#password"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M1 22 10 5h7L8 22zm11 0L21 5h7l-9 17z"/></svg>Everyday</a>
+<nav><a href="#password" id="passLink" aria-current="page"><i data-i="lock"></i>Password checker</a><a href="#sugar" id="sugarLink"><i data-i="cube"></i>Sugar calculator</a></nav>
+<button id="theme" aria-label="Dark mode"><i data-i="moon"></i></button>
+</header>
+<main>
+<div id="intro"><h1>Password strength checker</h1><p>Check your password strength and estimated crack time.</p></div><article>
+<section id="passwordPanel">
+
+<div class="row"><label for="pw">Password</label><small id="count">0 characters</small></div>
+<div class="field"><input id="pw" type="password" placeholder="Enter a password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="128"><button id="eye" aria-label="Show password"><i data-i="eye"></i></button><button id="copy" aria-label="Copy password" title="Copy password" disabled><i data-i="copy"></i></button></div>
+
+</section>
+<section id="sugarPanel" hidden>
+
+<div class="types"><button id="drink" aria-pressed="true"><i data-i="drink"></i>Drink</button><button id="food" aria-pressed="false"><i data-i="food"></i>Food</button></div>
+<div class="inputs">
+<div><label for="grams">Sugar per 100 <span class="unit">ml</span></label><div class="field"><input id="grams" type="number" inputmode="decimal" min="0" step="any" placeholder="10.6">g</div></div>
+<div><label for="amount">Serving size</label><div class="field"><input id="amount" type="number" inputmode="decimal" min="0" step="any" placeholder="330"><span class="unit">ml</span></div></div>
+</div>
+<div class="row"><button class="link" id="example">Try an example</button><button class="link" id="reset"><i data-i="reset"></i>Reset</button></div>
+<small id="error" role="alert"></small>
+</section>
+<aside>
+
+<div id="strength" aria-live="polite">
+<div class="row"><b>Strength</b><strong id="rating">—</strong></div>
+<div id="meter"><span></span><span></span><span></span><span></span><span></span></div>
+<div class="stat"><div><i data-i="clock"></i>Estimated crack time</div><strong id="time">—</strong></div>
+</div>
+<div id="total" hidden aria-live="polite"><div class="row"><b>Total sugar</b><strong id="result">—</strong></div><div id="spoons"></div><div id="limits"></div></div>
+</aside><div class="actions" id="actions"><button class="primary" id="generate"><i data-i="shuffle"></i>Generate password</button></div>
+</article>
+<footer><span id="note"><i data-i="shield"></i>Your password stays on this device</span><button id="help"><i data-i="info"></i>How it works</button></footer>
+<div id="toast" role="status"></div>
+</main>
+<dialog><button id="close" aria-label="Close">×</button><h2>How it works</h2><div id="details"></div></dialog>
+</body></html>
+
+
