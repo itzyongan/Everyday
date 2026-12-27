@@ -32,7 +32,6 @@ function selectTool(sweet) {
   document.querySelector("#intro p").textContent = sweet
     ? "Calculate sugar per serving using the nutrition label."
     : "Check your password strength and estimated crack time.";
-  document.title = (sweet ? "Sugar calculator" : "Password strength checker") + " · Everyday";
   $("note").innerHTML =
     "<i>" +
     icon(sweet ? "info" : "shield") +
