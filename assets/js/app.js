@@ -43,11 +43,66 @@ function selectTool(sweet) {
   calculate();
   window.scrollTo(0, 0);
 }
-$("passLink").onclick = document.querySelector(".brand").onclick = () => selectTool(false);
-$("sugarLink").onclick = () => selectTool(true);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const card = document.querySelector("article");
+const nav = document.querySelector("nav");
+let switchEffects = [];
+
+function finishSwitch() {
+  for (const effect of switchEffects) effect.cancel();
+  switchEffects = [];
+}
+
+reduceMotion.addEventListener("change", finishSwitch);
+
+function switchTool(sweet) {
+  if (sweet === sugarActive) return;
+  if (reduceMotion.matches || !card.animate) {
+    selectTool(sweet);
+    return;
+  }
+
+  // Measure the visible card even if a previous switch is still in flight.
+  const height = card.getBoundingClientRect().height;
+  const previous = nav.querySelector("[aria-current]").getBoundingClientRect();
+  finishSwitch();
+  selectTool(sweet);
+
+  const timing = { duration: 260, easing: "cubic-bezier(.22, 1, .36, 1)" };
+  const current = nav.querySelector("[aria-current]");
+  const next = current.getBoundingClientRect();
+  const offset = previous.left - next.left;
+  const scale = previous.width / next.width;
+  switchEffects.push(
+    card.animate([{ height: height + "px" }, { height: card.offsetHeight + "px" }], timing),
+    current
+      .querySelector(".indicator")
+      .animate(
+        [{ transform: `translateX(${offset}px) scaleX(${scale})` }, { transform: "none" }],
+        timing,
+      ),
+  );
+
+  // Animate only the incoming content. Never retain an outgoing password view.
+  for (const element of document.querySelectorAll("#intro, article > :not([hidden]), #note")) {
+    switchEffects.push(
+      element.animate(
+        [
+          { opacity: 0, transform: `translateX(${sweet ? 10 : -10}px)` },
+          { opacity: 1, transform: "none" },
+        ],
+        { ...timing, duration: 220 },
+      ),
+    );
+  }
+}
+
+$("passLink").onclick = document.querySelector(".brand").onclick = () => switchTool(false);
+$("sugarLink").onclick = () => switchTool(true);
 
 // Accept existing bookmarks and installed app shortcuts without keeping the fragment.
 function openShortcut() {
+  finishSwitch();
   const hash = location.hash;
   if (hash === "#sugar" || hash === "#password") {
     history.replaceState(null, "", location.href.split("#")[0]);
