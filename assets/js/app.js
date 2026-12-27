@@ -1,37 +1,11 @@
-function setTheme(dark) {
-  document.body.classList.toggle("dark", dark);
-  $("theme").firstElementChild.innerHTML = icon(dark ? "sun" : "moon");
-  $("theme").ariaLabel = dark ? "Light mode" : "Dark mode";
-  try {
-    localStorage.setItem("everyday-theme", dark ? "dark" : "light");
-  } catch {}
-}
-let preference;
-try {
-  preference = localStorage.getItem("everyday-theme");
-} catch {}
-setTheme(preference ? preference === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
-$("theme").onclick = () => setTheme(!document.body.classList.contains("dark"));
 let sugarActive = false;
 function selectTool(sweet) {
   toast("");
   sugarActive = sweet;
-  document.body.classList.toggle("sweet", sweet);
-  for (const id of ["passwordPanel", "strength", "actions", "sugarPanel", "total"]) {
-    $(id).toggleAttribute(
-      "hidden",
-      sweet === ["passwordPanel", "strength", "actions"].includes(id),
-    );
-  }
-
+  $("passIntro").inert = $("passwordPanel").inert = sweet;
+  $("sugarIntro").inert = $("sugarPanel").inert = !sweet;
   $(sweet ? "sugarLink" : "passLink").setAttribute("aria-current", "page");
   $(sweet ? "passLink" : "sugarLink").removeAttribute("aria-current");
-  document.querySelector("h1").textContent = sweet
-    ? "Sugar calculator"
-    : "Password strength checker";
-  document.querySelector("#intro p").textContent = sweet
-    ? "Calculate sugar per serving using the nutrition label."
-    : "Check your password strength and estimated crack time.";
   $("note").innerHTML =
     "<i>" +
     icon(sweet ? "info" : "shield") +
@@ -43,60 +17,11 @@ function selectTool(sweet) {
   calculate();
   window.scrollTo(0, 0);
 }
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const card = document.querySelector("article");
-const nav = document.querySelector("nav");
-let switchEffects = [];
-
-function finishSwitch() {
-  for (const effect of switchEffects) effect.cancel();
-  switchEffects = [];
-}
-
-reduceMotion.addEventListener("change", finishSwitch);
-
-function switchTool(sweet) {
-  if (sweet === sugarActive) return;
-  if (reduceMotion.matches || !card.animate) {
-    selectTool(sweet);
-    return;
-  }
-
-  // Measure the visible card even if a previous switch is still in flight.
-  const height = card.getBoundingClientRect().height;
-  const previous = nav.querySelector("[aria-current]").getBoundingClientRect();
-  finishSwitch();
-  selectTool(sweet);
-
-  const timing = { duration: 260, easing: "cubic-bezier(.22, 1, .36, 1)" };
-  const current = nav.querySelector("[aria-current]");
-  const next = current.getBoundingClientRect();
-  const offset = previous.left - next.left;
-  const scale = previous.width / next.width;
-  switchEffects.push(
-    card.animate([{ height: height + "px" }, { height: card.offsetHeight + "px" }], timing),
-    current
-      .querySelector(".indicator")
-      .animate(
-        [{ transform: `translateX(${offset}px) scaleX(${scale})` }, { transform: "none" }],
-        timing,
-      ),
-  );
-
-  // Animate only the incoming content. Never retain an outgoing password view.
-  for (const element of document.querySelectorAll("#intro, article > :not([hidden]), #note")) {
-    switchEffects.push(
-      element.animate([{ opacity: 0 }, { opacity: 1 }], { ...timing, duration: 220 }),
-    );
-  }
-}
-
-$("passLink").onclick = document.querySelector(".brand").onclick = () => switchTool(false);
-$("sugarLink").onclick = () => switchTool(true);
+$("passLink").onclick = document.querySelector(".brand").onclick = () => selectTool(false);
+$("sugarLink").onclick = () => selectTool(true);
 
 // Accept existing bookmarks and installed app shortcuts without keeping the fragment.
 function openShortcut() {
-  finishSwitch();
   const hash = location.hash;
   if (hash === "#sugar" || hash === "#password") {
     history.replaceState(null, "", location.href.split("#")[0]);

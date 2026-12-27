@@ -48,6 +48,8 @@ Visit [Everyday](https://everydayx.pages.dev/) and choose a product from the top
 
 Everyday starts with your device’s color scheme. Use the sun or moon button to change themes. Your browser saves the preference in `localStorage` when available.
 
+When you add Everyday to your home screen, the site selects an icon based on your device’s color scheme. Some launchers keep the icon chosen during installation.
+
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
@@ -65,17 +67,23 @@ Everyday/
 ├── assets/
 │   ├── css/style.css          # Layout, themes and responsive styles
 │   ├── fonts/                 # DM Sans and its license
+│   ├── icons/
+│   │   ├── dark/            # Dark launcher icons
+│   │   └── light/           # Light launcher and Apple touch icons
 │   ├── js/
 │   │   ├── tools/
 │   │   │   ├── password.js    # Password Strength Checker
 │   │   │   └── sugar.js       # Sugar Calculator
-│   │   ├── app.js             # Navigation, themes and help dialog
+│   │   ├── app.js             # Navigation and help dialog
+│   │   ├── theme.js           # Page appearance and device icon selection
 │   │   └── ui.js              # Shared icons and notifications
 │   ├── vendor/                # zxcvbn and its license
 │   └── preview.png            # Social link preview
+├── apple-touch-icon.png       # Default iOS icon
 ├── favicon.svg
 ├── google0e2b97f1d4ed75c9.html # Google site verification
 ├── index.html
+├── manifest-light.webmanifest
 ├── manifest.webmanifest
 ├── README.md
 └── sitemap.xml

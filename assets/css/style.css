@@ -11,7 +11,7 @@
   display: none !important;
 }
 :root {
-  scrollbar-gutter: stable;
+  scrollbar-gutter: stable both-edges;
   --bg: #f8f9fa;
   --surface: white;
   --text: #171a1f;
@@ -132,8 +132,8 @@ nav button:hover,
 nav button[aria-current] {
   color: var(--text);
 }
-nav button[aria-current] .indicator {
-  transform-origin: left;
+nav button[aria-current]::after {
+  content: "";
   position: absolute;
   inset: auto 0 -1px;
   height: 2px;
@@ -154,10 +154,28 @@ i svg {
 /* Tool layout and inputs */
 main {
   width: min(572px, 92%);
-  margin: clamp(58px, 13vh, 160px) auto 48px;
+  margin: clamp(36px, 8vh, 100px) auto 48px;
 }
-body.sweet main {
-  margin-top: clamp(36px, 8vh, 100px);
+/* Both tools size the same grid cell, including when text wraps. */
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.stack > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.stack > [inert] {
+  visibility: hidden;
+  pointer-events: none;
+}
+#passwordPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#spoons {
+  min-height: 1.5em;
 }
 h1,
 h2,
@@ -429,8 +447,7 @@ dialog a {
     font-size: 13px;
     gap: 6px;
   }
-  main,
-  body.sweet main {
+  main {
     margin-top: 42px;
     width: min(90%, 572px);
   }
@@ -471,8 +488,8 @@ dialog a {
 
 /* Motion is optional. Keep controls usable throughout each transition. */
 @media (prefers-reduced-motion: no-preference) {
-  main {
-    transition: margin-top 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  .stack > :not([inert]) {
+    animation: tool-fade 180ms ease-out;
   }
   button {
     transition:
@@ -523,6 +540,11 @@ dialog a {
   }
   dialog[open]::backdrop {
     animation: dim 160ms ease-out;
+  }
+}
+@keyframes tool-fade {
+  from {
+    opacity: 0;
   }
 }
 @keyframes reveal {

@@ -1,0 +1,39 @@
+{
+  "name": "Everyday",
+  "short_name": "Everyday",
+  "display": "standalone",
+  "start_url": "./",
+  "scope": "./",
+  "background_color": "#f8f9fa",
+  "theme_color": "#f8f9fa",
+  "icons": [
+    {
+      "src": "assets/icons/light/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/light/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/light/maskable-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Password strength checker",
+      "url": "./#password"
+    },
+    {
+      "name": "Sugar calculator",
+      "url": "./#sugar"
+    }
+  ]
+}

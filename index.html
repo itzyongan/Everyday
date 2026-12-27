@@ -7,10 +7,16 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
     />
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" id="touchIcon" />
     <meta name="apple-mobile-web-app-title" content="Everyday" />
-    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
-    <link rel="manifest" href="manifest.webmanifest" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="assets/icons/dark/icon-192.png"
+      id="pngIcon"
+    />
+    <link rel="manifest" href="manifest.webmanifest" id="appManifest" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg" />
     <link rel="canonical" href="https://everydayx.pages.dev/" />
     <meta
@@ -42,6 +48,7 @@
     <link rel="stylesheet" href="assets/css/style.css" />
     <script defer src="assets/vendor/zxcvbn.js"></script>
     <script defer src="assets/js/ui.js"></script>
+    <script defer src="assets/js/theme.js"></script>
     <script defer src="assets/js/tools/password.js"></script>
     <script defer src="assets/js/tools/sugar.js"></script>
     <script defer src="assets/js/app.js"></script>
@@ -55,42 +62,56 @@
       </button>
       <nav>
         <button type="button" id="passLink" aria-current="page">
-          <i data-i="lock"></i>Password checker<span
-            aria-hidden="true"
-            class="indicator"
-          ></span></button
-        ><button type="button" id="sugarLink">
-          <i data-i="cube"></i>Sugar calculator<span aria-hidden="true" class="indicator"></span>
-        </button>
+          <i data-i="lock"></i>Password checker</button
+        ><button type="button" id="sugarLink"><i data-i="cube"></i>Sugar calculator</button>
       </nav>
       <button id="theme" aria-label="Dark mode"><i data-i="moon"></i></button>
     </header>
     <main>
-      <div id="intro">
-        <h1>Password strength checker</h1>
-        <p>Check your password strength and estimated crack time.</p>
+      <div id="intro" class="stack">
+        <div id="passIntro">
+          <h1>Password strength checker</h1>
+          <p>Check your password strength and estimated crack time.</p>
+        </div>
+        <div id="sugarIntro" inert>
+          <h1>Sugar calculator</h1>
+          <p>Calculate sugar per serving using the nutrition label.</p>
+        </div>
       </div>
-      <article>
+      <article class="stack">
         <section id="passwordPanel">
-          <div class="row">
-            <label for="pw">Password</label><small id="count">0 characters</small>
+          <div>
+            <div class="row">
+              <label for="pw">Password</label><small id="count">0 characters</small>
+            </div>
+            <div class="field">
+              <input
+                id="pw"
+                type="password"
+                placeholder="Enter a password"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                maxlength="128"
+              /><button id="eye" aria-label="Show password"><i data-i="eye"></i></button
+              ><button id="copy" aria-label="Copy password" title="Copy password" disabled>
+                <i data-i="copy"></i>
+              </button>
+            </div>
           </div>
-          <div class="field">
-            <input
-              id="pw"
-              type="password"
-              placeholder="Enter a password"
-              autocomplete="off"
-              autocapitalize="off"
-              spellcheck="false"
-              maxlength="128"
-            /><button id="eye" aria-label="Show password"><i data-i="eye"></i></button
-            ><button id="copy" aria-label="Copy password" title="Copy password" disabled>
-              <i data-i="copy"></i>
-            </button>
+          <div id="strength" aria-live="polite">
+            <div class="row"><b>Strength</b><strong id="rating">—</strong></div>
+            <div id="meter"><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="stat">
+              <div><i data-i="clock"></i>Estimated crack time</div>
+              <strong id="time">—</strong>
+            </div>
+          </div>
+          <div class="actions" id="actions">
+            <button class="primary" id="generate"><i data-i="shuffle"></i>Generate password</button>
           </div>
         </section>
-        <section id="sugarPanel" hidden>
+        <section id="sugarPanel" inert>
           <div class="types">
             <button id="drink" aria-pressed="true"><i data-i="drink"></i>Drink</button
             ><button id="food" aria-pressed="false"><i data-i="food"></i>Food</button>
@@ -128,25 +149,12 @@
             ><button class="link" id="reset"><i data-i="reset"></i>Reset</button>
           </div>
           <small id="error" role="alert"></small>
-        </section>
-        <aside>
-          <div id="strength" aria-live="polite">
-            <div class="row"><b>Strength</b><strong id="rating">—</strong></div>
-            <div id="meter"><span></span><span></span><span></span><span></span><span></span></div>
-            <div class="stat">
-              <div><i data-i="clock"></i>Estimated crack time</div>
-              <strong id="time">—</strong>
-            </div>
-          </div>
-          <div id="total" hidden aria-live="polite">
+          <div id="total" aria-live="polite">
             <div class="row"><b>Total sugar</b><strong id="result">—</strong></div>
             <div id="spoons"></div>
             <div id="limits"></div>
           </div>
-        </aside>
-        <div class="actions" id="actions">
-          <button class="primary" id="generate"><i data-i="shuffle"></i>Generate password</button>
-        </div>
+        </section>
       </article>
       <footer>
         <span id="note"><i data-i="shield"></i>Your password stays on this device</span
