@@ -22,6 +22,18 @@ function render(filename, size, coverage, light = false) {
   writeFileSync(new URL(filename, dir), new Resvg(svg).render().asPng());
 }
 
+// Safari may rasterize an adaptive favicon in its default color.
+// Generate explicit colors for both supported browser formats.
+for (const [theme, fill] of [
+  ["light", "#000"],
+  ["dark", "#fff"],
+]) {
+  const svg = mark.replace("<svg ", `<svg fill="${fill}" `);
+  writeFileSync(new URL(`${theme}/tab.svg`, dir), svg.replace(/^ +$/gm, "").trim() + "\n");
+  const png = new Resvg(svg, { fitTo: { mode: "width", value: 64 } }).render().asPng();
+  writeFileSync(new URL(`${theme}/tab.png`, dir), png);
+}
+
 render("light/apple-touch-icon.png", 180, 0.76, true);
 render("dark/apple-touch-icon.png", 180, 0.76);
 render("icon-192.png", 192, 0.76);

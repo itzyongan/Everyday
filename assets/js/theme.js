@@ -2,6 +2,14 @@
 const deviceTheme = matchMedia("(prefers-color-scheme: dark)");
 function syncIcons() {
   const folder = deviceTheme.matches ? "assets/icons/dark" : "assets/icons/light";
+  for (const [id, file] of [
+    ["pngIcon", "tab.png"],
+    ["tabIcon", "tab.svg"],
+  ]) {
+    const link = document.getElementById(id);
+    const href = `${folder}/${file}`;
+    if (link.getAttribute("href") !== href) link.href = href;
+  }
   // Safari prioritizes this explicit icon over the web app manifest.
   const touch = document.getElementById("touchIcon");
   const artwork = `${folder}/apple-touch-icon.png?v=14`;

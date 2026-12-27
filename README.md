@@ -70,8 +70,8 @@ Everyday/
 │   ├── icons/
 │   │   ├── favicon.svg       # Master artwork
 │   │   ├── manifest.webmanifest
-│   │   ├── dark/             # Generated Apple touch icon
-│   │   ├── light/            # Generated Apple touch icon
+│   │   ├── dark/             # Generated tab and Apple touch icons
+│   │   ├── light/            # Generated tab and Apple touch icons
 │   │   ├── icon-192.png
 │   │   ├── icon-512.png
 │   │   └── maskable-512.png
@@ -93,7 +93,7 @@ Everyday/
 
 ### Updating icons
 
-Edit the monochrome path in [favicon.svg](assets/icons/favicon.svg). Keep the square viewBox and let the path inherit its fill. [GitHub Actions](.github/workflows/icons.yml) regenerates and commits the five PNGs when the source changes on main.
+Edit the monochrome path in [favicon.svg](assets/icons/favicon.svg). Keep the square viewBox and let the path inherit its fill. [GitHub Actions](.github/workflows/icons.yml) regenerates and commits the tab and launcher icons when the source changes on main.
 
 To preview an icon change locally, run these commands from the repository root with Node.js 22 or later.
 
