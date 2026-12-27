@@ -23,7 +23,9 @@ function setTheme(dark){
  $('theme').ariaLabel=dark?'Light mode':'Dark mode'
  try{localStorage.setItem('everyday-theme',dark?'dark':'light')}catch{}
 }
-try{setTheme(localStorage.getItem('everyday-theme')==='dark')}catch{}
+let preference
+try { preference=localStorage.getItem('everyday-theme') } catch {}
+setTheme(preference ? preference==='dark' : matchMedia('(prefers-color-scheme: dark)').matches)
 $('theme').onclick=()=>setTheme(!document.body.classList.contains('dark'))
 const pw=$('pw')
 function reveal(show){
