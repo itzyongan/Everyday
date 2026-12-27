@@ -1,14 +1,10 @@
-// Keep browser and installation artwork in sync with the OS, not the page toggle.
+// Keep Apple touch artwork in sync with the OS, not the page toggle.
 const deviceTheme = matchMedia("(prefers-color-scheme: dark)");
 function syncIcons() {
   const folder = deviceTheme.matches ? "assets/icons/dark" : "assets/icons/light";
-  document.getElementById("pngIcon").href = `${folder}/favicon.png`;
-  document.getElementById("tabIcon").href = `${folder}/favicon.svg`;
-  document.getElementById("appManifest").href = `${folder}/manifest.webmanifest?v=12`;
-
   // Safari prioritizes this explicit icon over the web app manifest.
   const touch = document.getElementById("touchIcon");
-  const artwork = `${folder}/apple-touch-icon.png?v=13`;
+  const artwork = `${folder}/apple-touch-icon.png?v=14`;
   if (touch.getAttribute("href") !== artwork) touch.href = artwork;
 }
 syncIcons();
