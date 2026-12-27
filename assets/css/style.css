@@ -435,16 +435,28 @@ dialog a {
     width: 100%;
     position: static;
     transform: none;
-    height: 52px;
-    gap: 16px;
+    height: 48px;
+    gap: 0;
   }
   nav button {
     flex: 1;
-    font-size: 13px;
+    font-size: 14px;
     gap: 6px;
   }
+  nav i,
+  nav i svg {
+    width: 16px;
+    height: 16px;
+  }
+  button,
+  a {
+    -webkit-tap-highlight-color: #80808024;
+  }
+  button {
+    min-height: 44px;
+  }
   main {
-    margin-top: 42px;
+    margin-top: 28px;
     width: min(90%, 572px);
   }
   article {
@@ -461,6 +473,14 @@ dialog a {
     flex-wrap: wrap;
   }
 }
+@media (max-width: 560px) {
+  .nav-detail {
+    display: none;
+  }
+  nav button {
+    font-size: clamp(13px, 3.6vw, 14px);
+  }
+}
 @media (max-width: 400px) {
   article {
     padding: 18px;
@@ -471,12 +491,7 @@ dialog a {
   .inputs label {
     font-size: 12px;
   }
-  nav {
-    gap: 8px;
-  }
-  nav i {
-    display: none;
-  }
+
   .stat > div {
     font-size: 13px;
   }
