@@ -1,28 +1,32 @@
-// Select installation artwork by device appearance, independently of the page theme.
+// Keep browser and installation artwork in sync with the OS, not the page toggle.
 const deviceTheme = matchMedia("(prefers-color-scheme: dark)");
-const iconFolder = deviceTheme.matches ? "assets/icons/dark" : "assets/icons/light";
-// Browser chrome follows the OS even when the page has a manual theme.
-function updateFavicon() {
-  const folder = deviceTheme.matches ? "assets/icons/dark" : "assets/icons/light";
-  document.getElementById("pngIcon").href = `${folder}/favicon.png`;
-  document.getElementById("tabIcon").href = `${folder}/favicon.svg`;
-}
-updateFavicon();
-deviceTheme.addEventListener("change", updateFavicon);
-document.getElementById("appManifest").href = `${iconFolder}/manifest.webmanifest?v=10`;
-
-// An Apple touch link overrides manifest icons. Only supply it to legacy Safari.
 const safariVersion = navigator.userAgent.match(/Version\/(\d+).*Safari\//);
 const appleMobile =
   /iPhone|iPad|iPod/.test(navigator.userAgent) ||
   (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-if (appleMobile && safariVersion && Number(safariVersion[1]) < 26) {
-  const touch = document.createElement("link");
-  touch.rel = "apple-touch-icon";
-  touch.sizes = "180x180";
-  touch.href = `${iconFolder}/apple-touch-icon.png?v=8`;
-  document.head.append(touch);
+const legacyApple = appleMobile && safariVersion && Number(safariVersion[1]) < 26;
+
+function syncIcons() {
+  const folder = deviceTheme.matches ? "assets/icons/dark" : "assets/icons/light";
+  document.getElementById("pngIcon").href = `${folder}/favicon.png`;
+  document.getElementById("tabIcon").href = `${folder}/favicon.svg`;
+  document.getElementById("appManifest").href = `${folder}/manifest.webmanifest?v=12`;
+
+  // Older Safari needs an explicit PNG. Newer versions can use the manifest SVG.
+  if (legacyApple) {
+    const touch =
+      document.querySelector('link[rel="apple-touch-icon"]') || document.createElement("link");
+    touch.rel = "apple-touch-icon";
+    touch.sizes = "180x180";
+    touch.href = `${folder}/apple-touch-icon.png?v=12`;
+    if (!touch.isConnected) document.head.append(touch);
+  }
 }
+syncIcons();
+deviceTheme.addEventListener("change", syncIcons);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) syncIcons();
+});
 
 // Earlier versions stored automatic choices too. Only explicit toggles use this key.
 const preferenceKey = "everyday-theme-manual";

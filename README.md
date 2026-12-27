@@ -48,7 +48,7 @@ Visit [Everyday](https://everydayx.pages.dev/) and choose a product from the top
 
 Everyday follows your device’s color scheme until you select a theme with the sun or moon button. Your choice is saved in this browser when local storage is available.
 
-Browser tabs use transparent white dashes in dark mode and black dashes in light mode. The installation manifests share a separate SVG with a solid background. The launcher controls how installed icons are displayed.
+Browser tabs use transparent white dashes in dark mode and black dashes in light mode. Each installation manifest uses a matching solid-background SVG. The manifest follows system appearance while the page is open. The launcher controls how installed icons are displayed.
 
 ## 🛠️ Technologies Used
 
@@ -68,9 +68,8 @@ Everyday/
 │   ├── css/style.css          # Layout, themes and responsive styles
 │   ├── fonts/                 # DM Sans and its license
 │   ├── icons/
-│   │   ├── dark/            # Dark PNGs and install manifest
-│   │   ├── light/           # Light PNGs and install manifest
-│   │   └── favicon.svg       # Home screen SVG
+│   │   ├── dark/            # Dark SVGs, PNGs and install manifest
+│   │   └── light/           # Light SVGs, PNGs and install manifest
 │   ├── js/
 │   │   ├── tools/
 │   │   │   ├── password.js    # Password Strength Checker
