@@ -102,6 +102,10 @@ a:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
+header .brand:enabled:hover,
+nav button:enabled:hover {
+  background: transparent;
+}
 .brand {
   font-size: 21px;
   font-weight: 710;
@@ -117,17 +121,17 @@ nav {
   gap: 32px;
   height: 100%;
 }
-nav a {
+nav button {
   height: 100%;
   white-space: nowrap;
   color: var(--muted);
   position: relative;
 }
-nav a:hover,
-nav a[aria-current] {
+nav button:hover,
+nav button[aria-current] {
   color: var(--text);
 }
-nav a[aria-current]:after {
+nav button[aria-current]:after {
   content: "";
   position: absolute;
   inset: auto 0 -1px;
@@ -411,7 +415,7 @@ dialog a {
     height: 52px;
     gap: 16px;
   }
-  nav a {
+  nav button {
     flex: 1;
     font-size: 13px;
     gap: 6px;
