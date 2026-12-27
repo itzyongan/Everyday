@@ -68,8 +68,9 @@ Everyday/
 │   ├── css/style.css          # Layout, themes and responsive styles
 │   ├── fonts/                 # DM Sans and its license
 │   ├── icons/
-│   │   ├── dark/            # Dark launcher icons
-│   │   └── light/           # Light launcher and Apple touch icons
+│   │   ├── dark/            # Dark launcher and Apple touch icons
+│   │   ├── light/           # Light launcher and Apple touch icons
+│   │   └── favicon.svg       # Browser favicon
 │   ├── js/
 │   │   ├── tools/
 │   │   │   ├── password.js    # Password Strength Checker
@@ -79,8 +80,6 @@ Everyday/
 │   │   └── ui.js              # Shared icons and notifications
 │   ├── vendor/                # zxcvbn and its license
 │   └── preview.png            # Social link preview
-├── apple-touch-icon.png       # Default iOS icon
-├── favicon.svg
 ├── google0e2b97f1d4ed75c9.html # Google site verification
 ├── index.html
 ├── manifest-light.webmanifest

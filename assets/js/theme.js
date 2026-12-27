@@ -4,7 +4,7 @@ function syncIcons() {
   const light = !deviceTheme.matches;
   $("touchIcon").setAttribute(
     "href",
-    light ? "assets/icons/light/apple-touch-icon.png" : "apple-touch-icon.png",
+    light ? "assets/icons/light/apple-touch-icon.png" : "assets/icons/dark/apple-touch-icon.png",
   );
   $("pngIcon").setAttribute(
     "href",
