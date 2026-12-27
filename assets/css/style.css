@@ -11,7 +11,7 @@
   display: none !important;
 }
 :root {
-  scrollbar-gutter: stable both-edges;
+  scrollbar-gutter: stable;
   --bg: #f8f9fa;
   --surface: white;
   --text: #171a1f;
