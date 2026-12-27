@@ -48,7 +48,7 @@ Visit [Everyday](https://everydayx.pages.dev/) and choose a product from the top
 
 Everyday follows your device’s color scheme until you select a theme with the sun or moon button. Your choice is saved in this browser when local storage is available.
 
-Everyday selects one home screen icon when the page loads, based on the device appearance. The website theme button does not change it. Reload before installing if you have just changed your device appearance.
+The browser and both installation manifests share a light-aware and dark-aware SVG. PNG fallbacks follow device appearance at page load. The launcher controls how installed icons are displayed.
 
 ## 🛠️ Technologies Used
 
@@ -68,9 +68,9 @@ Everyday/
 │   ├── css/style.css          # Layout, themes and responsive styles
 │   ├── fonts/                 # DM Sans and its license
 │   ├── icons/
-│   │   ├── dark/            # Dark icons and install manifest
-│   │   ├── light/           # Light icons and install manifest
-│   │   └── favicon.svg       # Browser favicon
+│   │   ├── dark/            # Dark PNGs and install manifest
+│   │   ├── light/           # Light PNGs and install manifest
+│   │   └── favicon.svg       # Shared SVG favicon and app icon
 │   ├── js/
 │   │   ├── tools/
 │   │   │   ├── password.js    # Password Strength Checker

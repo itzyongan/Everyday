@@ -1,4 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28">
-  <style>path{fill:#000}@media(prefers-color-scheme:dark){path{fill:#fff}}</style>
-  <path d="M1 22 10 5h7L8 22zm11 0L21 5h7l-9 17z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <style>
+    rect { fill: #fff; }
+    path { fill: #000; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #000; }
+      path { fill: #fff; }
+    }
+  </style>
+  <rect width="36" height="36"/>
+  <path transform="translate(3.5 4.5)" d="M1 22 10 5h7L8 22zm11 0L21 5h7l-9 17z"/>
 </svg>

@@ -1,9 +1,21 @@
 // Select installation artwork by device appearance, independently of the page theme.
 const deviceTheme = matchMedia("(prefers-color-scheme: dark)");
 const iconFolder = deviceTheme.matches ? "assets/icons/dark" : "assets/icons/light";
-document.getElementById("touchIcon").href = `${iconFolder}/apple-touch-icon.png?v=8`;
 document.getElementById("pngIcon").href = `${iconFolder}/icon-192.png?v=6`;
-document.getElementById("appManifest").href = `${iconFolder}/manifest.webmanifest`;
+document.getElementById("appManifest").href = `${iconFolder}/manifest.webmanifest?v=10`;
+
+// An Apple touch link overrides manifest icons. Only supply it to legacy Safari.
+const safariVersion = navigator.userAgent.match(/Version\/(\d+).*Safari\//);
+const appleMobile =
+  /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+if (appleMobile && safariVersion && Number(safariVersion[1]) < 26) {
+  const touch = document.createElement("link");
+  touch.rel = "apple-touch-icon";
+  touch.sizes = "180x180";
+  touch.href = `${iconFolder}/apple-touch-icon.png?v=8`;
+  document.head.append(touch);
+}
 
 // Earlier versions stored automatic choices too. Only explicit toggles use this key.
 const preferenceKey = "everyday-theme-manual";
