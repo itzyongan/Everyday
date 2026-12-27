@@ -132,8 +132,9 @@ nav button:hover,
 nav button[aria-current] {
   color: var(--text);
 }
-nav button[aria-current]::after {
-  content: "";
+nav .indicator {
+  transform-origin: left;
+  pointer-events: none;
   position: absolute;
   inset: auto 0 -1px;
   height: 2px;
@@ -488,8 +489,20 @@ dialog a {
 
 /* Motion is optional. Keep controls usable throughout each transition. */
 @media (prefers-reduced-motion: no-preference) {
-  .stack > :not([inert]) {
-    animation: tool-fade 180ms ease-out;
+  /* Keep both views in the same grid cell while their opacity changes. */
+  .stack > * {
+    transition:
+      opacity 270ms ease-out 30ms,
+      visibility 0s;
+  }
+  .stack > [inert] {
+    opacity: 0;
+    transition:
+      opacity 130ms ease-in,
+      visibility 0s 130ms;
+  }
+  article.stack > :not([inert]) {
+    animation: settle 300ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   button {
     transition:
@@ -542,9 +555,9 @@ dialog a {
     animation: dim 160ms ease-out;
   }
 }
-@keyframes tool-fade {
+@keyframes settle {
   from {
-    opacity: 0;
+    transform: translateY(6px);
   }
 }
 @keyframes reveal {

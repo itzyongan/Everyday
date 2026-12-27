@@ -1,3 +1,30 @@
+// Only the absolutely positioned underline travels between tabs.
+const indicator = document.createElement("span");
+indicator.className = "indicator";
+indicator.setAttribute("aria-hidden", "true");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let slide;
+reducedMotion.addEventListener("change", () => slide?.cancel());
+
+function moveIndicator(tab) {
+  if (indicator.parentElement === tab) return;
+  const previous = indicator.getBoundingClientRect();
+  slide?.cancel();
+  tab.append(indicator);
+  if (!previous.width || reducedMotion.matches || !indicator.animate) return;
+  const next = indicator.getBoundingClientRect();
+  if (!next.width) return;
+  slide = indicator.animate(
+    [
+      {
+        transform: `translateX(${previous.left - next.left}px) scaleX(${previous.width / next.width})`,
+      },
+      { transform: "none" },
+    ],
+    { duration: 300, easing: "cubic-bezier(.35, 0, .2, 1)" },
+  );
+}
+
 let sugarActive = false;
 function selectTool(sweet) {
   toast("");
@@ -6,6 +33,7 @@ function selectTool(sweet) {
   $("sugarIntro").inert = $("sugarPanel").inert = !sweet;
   $(sweet ? "sugarLink" : "passLink").setAttribute("aria-current", "page");
   $(sweet ? "passLink" : "sugarLink").removeAttribute("aria-current");
+  moveIndicator($(sweet ? "sugarLink" : "passLink"));
   $("note").innerHTML =
     "<i>" +
     icon(sweet ? "info" : "shield") +
