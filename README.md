@@ -42,7 +42,7 @@ All you need is a modern browser. Use the [live site](https://everydayx.pages.de
 
 ## 📖 How to Use
 
-Visit [Everyday](https://everydayx.pages.dev/) and choose a product from the top navigation. Switch products without leaving the page. For guidance on a specific product, select **How it works** below it.
+Visit [Everyday](https://everydayx.pages.dev/) and select a product on the homepage or in the navigation bar. Switch products without leaving the page. For guidance on a specific product, select **How it works** below it.
 
 ## 🌗 Light and Dark Mode
 
@@ -65,7 +65,7 @@ The SVG favicon follows the device theme. Safari gets an explicit light or dark 
 ```text
 Everyday/
 ├── assets/
-│   ├── css/style.css          # Layout, themes and responsive styles
+│   ├── css/                   # Shared styles and homepage layout
 │   ├── fonts/                 # DM Sans and its license
 │   ├── icons/
 │   │   ├── favicon.svg       # Master artwork

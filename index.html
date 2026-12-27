@@ -57,11 +57,12 @@
     <meta name="twitter:image:alt" content="Everyday — Simple tools for daily life" />
     <title>Everyday</title>
     <script src="assets/js/theme.js?v=15"></script>
-    <link rel="stylesheet" href="assets/css/style.css?v=16" />
-    <script defer src="assets/js/ui.js?v=16"></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=17" />
+    <link rel="stylesheet" href="assets/css/home.css" />
+    <script defer src="assets/js/ui.js?v=17"></script>
     <script defer src="assets/js/tools/password.js?v=16"></script>
     <script defer src="assets/js/tools/sugar.js?v=16"></script>
-    <script defer src="assets/js/app.js?v=16"></script>
+    <script defer src="assets/js/app.js?v=17"></script>
   </head>
   <body>
     <header>
@@ -70,14 +71,70 @@
           <path d="M1 22 10 5h7L8 22zm11 0L21 5h7l-9 17z" /></svg
         >Everyday
       </button>
-      <nav>
-        <button type="button" id="passLink" aria-current="page">
-          <i data-i="lock"></i>Password checker</button
+      <nav aria-label="Everyday">
+        <button type="button" id="homeLink" aria-current="page"><i data-i="home"></i>Home</button>
+        <button type="button" id="passLink"><i data-i="lock"></i>Password checker</button
         ><button type="button" id="sugarLink"><i data-i="cube"></i>Sugar calculator</button>
       </nav>
       <button id="theme" aria-label="Dark mode"><i data-i="moon"></i></button>
     </header>
-    <main>
+    <main id="home" tabindex="-1">
+      <h1>Simple tools for daily life.</h1>
+      <p>Free to use, right in your browser. No account required.</p>
+      <div class="products">
+        <a class="product" href="#password">
+          <span class="preview security" aria-hidden="true">
+            <span class="sample password-sample">
+              <span class="sample-line"
+                ><i data-i="lock"></i><span class="dots">••••••••</span><i data-i="eye"></i
+              ></span>
+              <span class="sample-meter"></span>
+            </span>
+          </span>
+          <span class="product-copy">
+            <span class="product-title">Password checker<i data-i="arrow"></i></span>
+            <span>Check password strength or generate a new password.</span>
+          </span>
+        </a>
+        <a class="product" href="#sugar">
+          <span class="preview nutrition" aria-hidden="true">
+            <span class="sample sugar-sample">
+              <svg
+                viewBox="0 0 84 78"
+                width="72"
+                fill="none"
+                stroke="#7362ae"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              >
+                <defs>
+                  <g id="sugarCube">
+                    <path fill="#e2dcff" d="M1 10 19 1 37 10v20l-18 10-18-10Z" />
+                    <path fill="#bcb0f3" d="M19 19l18-9v20L19 40Z" />
+                    <path fill="#fff" d="M1 10 19 1 37 10 19 19Z" />
+                  </g>
+                </defs>
+                <use href="#sugarCube" x="2" y="27" />
+                <use href="#sugarCube" x="42" y="27" />
+                <use href="#sugarCube" x="22" y="4" />
+              </svg>
+              <span><b>12 g</b><span>≈ 3 teaspoons</span></span>
+            </span>
+          </span>
+          <span class="product-copy">
+            <span class="product-title">Sugar calculator<i data-i="arrow"></i></span>
+            <span>See how many teaspoons of sugar are in a serving and compare it with daily limits.</span>
+          </span>
+        </a>
+      </div>
+      <footer class="home-footer">
+        <span><i data-i="shield"></i>Your inputs stay on your device</span>
+        <a href="https://github.com/itzyongan/Everyday" target="_blank" rel="noopener noreferrer"
+          >View on GitHub<i data-i="external"></i
+        ></a>
+      </footer>
+    </main>
+    <main id="tools" tabindex="-1" hidden>
       <div class="stack">
         <div id="passIntro">
           <h1>Password strength checker</h1>

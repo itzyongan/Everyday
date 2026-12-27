@@ -1,5 +1,8 @@
 const $ = (id) => document.getElementById(id);
 const icons = {
+  home: '<path d="M3 10 12 2l9 8v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/>',
+  arrow: '<path d="M4 12h16m-7-7 7 7-7 7"/>',
+  external: '<path d="M6 18 18 6M7 6h11v11"/>',
   lock: '<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>',
   cube: '<path d="m12 2 10 5.5v10L12 23 2 17.5v-10Zm0 21V12L2 7.5M12 12l10-4.5M7 5l10 5"/>',
   moon: '<path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>',
