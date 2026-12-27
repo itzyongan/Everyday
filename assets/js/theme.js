@@ -3,7 +3,7 @@ const deviceTheme = matchMedia("(prefers-color-scheme: dark)");
 function syncIcons() {
   const light = !deviceTheme.matches;
   const variant = light ? "light" : "dark";
-  document.getElementById("touchIcon").href = `assets/icons/${variant}/apple-touch-icon.png?v=6`;
+  document.getElementById("touchIcon").href = `assets/icons/${variant}/apple-touch-icon.png?v=7`;
   document
     .getElementById("pngIcon")
     .setAttribute(
