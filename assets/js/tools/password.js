@@ -8,11 +8,37 @@ $("eye").onclick = () => {
   reveal(pw.type === "password");
   pw.focus();
 };
+// Load the local dictionary once. Read the current field on completion so a
+// late response never restores a cleared password or scores an older input.
+let loading = false;
+function loadEstimator() {
+  if (loading || window.zxcvbn) return;
+  loading = true;
+  const script = document.createElement("script");
+  script.src = "assets/vendor/zxcvbn.js";
+  script.onload = () => {
+    loading = false;
+    if (pw.value && window.zxcvbn) evaluatePassword();
+  };
+  script.onerror = () => {
+    loading = false;
+    script.remove();
+    if (pw.value) $("rating").textContent = "Unavailable";
+  };
+  document.head.append(script);
+}
+pw.addEventListener("focus", loadEstimator);
+
 function evaluatePassword() {
   const n = Array.from(pw.value).length;
   $("count").textContent = n + " character" + (n === 1 ? "" : "s");
   $("copy").disabled = !n;
-  const result = n ? zxcvbn(pw.value) : null;
+  if (n && !window.zxcvbn) {
+    $("rating").textContent = "Checking…";
+    loadEstimator();
+    return;
+  }
+  const result = n ? window.zxcvbn(pw.value) : null;
   const score = result ? result.score + 1 : 0;
   $("rating").textContent = ["—", "Very weak", "Weak", "Fair", "Strong", "Very strong"][score];
   $("meter").style.setProperty(

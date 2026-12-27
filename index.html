@@ -57,12 +57,11 @@
     <meta name="twitter:image:alt" content="Everyday — Simple tools for daily life" />
     <title>Everyday</title>
     <script src="assets/js/theme.js?v=15"></script>
-    <link rel="stylesheet" href="assets/css/style.css?v=theme3" />
-    <script defer src="assets/vendor/zxcvbn.js"></script>
-    <script defer src="assets/js/ui.js"></script>
-    <script defer src="assets/js/tools/password.js"></script>
-    <script defer src="assets/js/tools/sugar.js"></script>
-    <script defer src="assets/js/app.js?v=motion2"></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=16" />
+    <script defer src="assets/js/ui.js?v=16"></script>
+    <script defer src="assets/js/tools/password.js?v=16"></script>
+    <script defer src="assets/js/tools/sugar.js?v=16"></script>
+    <script defer src="assets/js/app.js?v=16"></script>
   </head>
   <body>
     <header>
@@ -79,7 +78,7 @@
       <button id="theme" aria-label="Dark mode"><i data-i="moon"></i></button>
     </header>
     <main>
-      <div id="intro" class="stack">
+      <div class="stack">
         <div id="passIntro">
           <h1>Password strength checker</h1>
           <p>Check your password strength and estimated crack time.</p>
@@ -118,7 +117,7 @@
               <strong id="time">—</strong>
             </div>
           </div>
-          <div class="actions" id="actions">
+          <div>
             <button class="primary" id="generate"><i data-i="shuffle"></i>Generate password</button>
           </div>
         </section>
@@ -163,7 +162,14 @@
           <div id="total" aria-live="polite">
             <div class="row"><b>Total sugar</b><strong id="result">—</strong></div>
             <div id="spoons"></div>
-            <div id="limits"></div>
+            <div id="limits">
+              <div class="row">
+                <b>Women · <data value="25">25</data> g</b><span>—</span>
+              </div>
+              <div class="row">
+                <b>Men · <data value="36">36</data> g</b><span>—</span>
+              </div>
+            </div>
           </div>
         </section>
       </article>

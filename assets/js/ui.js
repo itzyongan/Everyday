@@ -25,5 +25,5 @@ let timer;
 function toast(message) {
   clearTimeout(timer);
   $("toast").textContent = message;
-  timer = setTimeout(() => ($("toast").textContent = ""), 2800);
+  if (message) timer = setTimeout(() => ($("toast").textContent = ""), 2800);
 }

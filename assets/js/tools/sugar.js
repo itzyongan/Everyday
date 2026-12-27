@@ -1,6 +1,11 @@
 let food = false;
 const grams = $("grams"),
   amount = $("amount");
+const limits = Array.from(document.querySelectorAll("#limits .row"), (row) => ({
+  row,
+  limit: Number(row.querySelector("data").value),
+  output: row.querySelector("span"),
+}));
 const format = (x) => (x > 0 && x < 0.1 ? "<0.1" : Number(x.toFixed(1)).toLocaleString("en-US"));
 function calculate() {
   const invalid =
@@ -15,27 +20,15 @@ function calculate() {
       : "";
   $("result").textContent = valid ? format(total) + " g" : "—";
   $("spoons").textContent = valid ? "≈ " + format(total / 4) + " teaspoons" : "";
-  $("limits").innerHTML = "";
-  for (const [name, limit] of [
-    ["Women", 25],
-    ["Men", 36],
-  ]) {
-    const line = document.createElement("div");
-    line.className = "row" + (valid && total > limit ? " over" : "");
+  for (const { row, limit, output } of limits) {
+    row.classList.toggle("over", total > limit);
+    if (!valid) {
+      output.textContent = "—";
+      continue;
+    }
     const diff = Number(Math.abs(total - limit).toPrecision(12));
-    line.innerHTML =
-      "<b>" +
-      name +
-      " · " +
-      limit +
-      " g</b><span>" +
-      (valid
-        ? Math.round((total / limit) * 100) +
-          "% · " +
-          (diff ? format(diff) + " g " + (total > limit ? "over" : "below") : "at limit")
-        : "—") +
-      "</span>";
-    $("limits").append(line);
+    const comparison = diff ? `${format(diff)} g ${total > limit ? "over" : "below"}` : "at limit";
+    output.textContent = `${Math.round((total / limit) * 100)}% · ${comparison}`;
   }
 }
 function mode(isFood) {

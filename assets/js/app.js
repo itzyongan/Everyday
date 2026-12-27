@@ -29,11 +29,12 @@ let sugarActive = false;
 function selectTool(sweet) {
   toast("");
   sugarActive = sweet;
+  const selected = $(sweet ? "sugarLink" : "passLink");
   $("passIntro").inert = $("passwordPanel").inert = sweet;
   $("sugarIntro").inert = $("sugarPanel").inert = !sweet;
-  $(sweet ? "sugarLink" : "passLink").setAttribute("aria-current", "page");
+  selected.setAttribute("aria-current", "page");
   $(sweet ? "passLink" : "sugarLink").removeAttribute("aria-current");
-  moveIndicator($(sweet ? "sugarLink" : "passLink"));
+  moveIndicator(selected);
   $("note").innerHTML =
     "<i>" +
     icon(sweet ? "info" : "shield") +
@@ -42,7 +43,6 @@ function selectTool(sweet) {
   if (sweet) {
     clearPassword();
   }
-  calculate();
   window.scrollTo(0, 0);
 }
 $("passLink").onclick = document.querySelector(".brand").onclick = () => selectTool(false);
