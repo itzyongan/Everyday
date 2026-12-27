@@ -1,10 +1,108 @@
 # Everyday
 
-We build simple web tools for everyday tasks. Our products run in your browser, with no account or installation required.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-F38020?style=flat-square&logo=cloudflarepages&logoColor=white)
 
-## Our products
+Everyday builds lightweight web products for the small tasks that come up throughout the day. We design each one so you can open it, get an answer and get on with your day.
 
-- [**Password Strength Checker**](https://everydayx.pages.dev/#password)
-- [**Sugar Calculator**](https://everydayx.pages.dev/#sugar)
+[**Visit Everyday ↗**](https://everydayx.pages.dev/)
 
-[Visit Everyday ↗](https://everydayx.pages.dev/)
+## 📦 Our Products
+
+| Product | Category |
+| --- | --- |
+| [Password Strength Checker](https://everydayx.pages.dev/#password) | Digital security |
+| [Sugar Calculator](https://everydayx.pages.dev/#sugar) | Food and nutrition |
+
+## ✨ Features
+
+- 🌐 One website for all Everyday products, with no account or installation required.
+- 📱 A consistent layout across phones, tablets and desktops.
+- 🌗 Light and dark themes that follow your device settings on your first visit.
+- 🔒 Local processing that keeps your inputs in your browser.
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+All you need is a modern browser. Use the [live site](https://everydayx.pages.dev/) or run a local copy.
+
+### Installation
+
+1. Clone the repository and open the project folder.
+
+   ```bash
+   git clone https://github.com/itzyongan/Everyday.git
+   cd Everyday
+   ```
+
+2. Open `index.html` in your browser. The repository includes the fonts and password estimator, so you can skip package installation and build steps.
+
+## 📖 How to Use
+
+Visit [Everyday](https://everydayx.pages.dev/) and choose a product from the top navigation. Switch products without leaving the page. For guidance on a specific product, select **How it works** below it.
+
+## 🌗 Light and Dark Mode
+
+Everyday starts with your device’s color scheme. Use the sun or moon button to change themes. Your browser saves the preference in `localStorage` when available.
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+| --- | --- |
+| HTML5 and CSS | Page structure, responsive layout and themes |
+| Vanilla JavaScript | Tool switching, calculations and feedback |
+| zxcvbn | Password strength and crack-time estimates |
+| Web Crypto API | Random password generation |
+| Cloudflare Pages | Static hosting |
+
+## 📁 Project Structure
+
+```text
+Everyday/
+├── assets/
+│   ├── css/style.css       # Layout, themes and responsive styles
+│   ├── fonts/              # Local font files
+│   ├── js/
+│   │   ├── app.js          # Navigation, themes and help dialog
+│   │   ├── password.js     # Strength checker and generator
+│   │   ├── sugar.js        # Serving calculations and comparisons
+│   │   └── ui.js           # Shared icons and notifications
+│   ├── vendor/zxcvbn.js    # Bundled password estimator
+│   └── preview.png         # Social link preview
+├── licenses/               # Third-party licenses
+├── favicon.svg
+├── index.html
+├── manifest.webmanifest
+├── README.md
+└── sitemap.xml
+```
+
+## 🌐 Deployment
+
+Everyday runs on [Cloudflare Pages](https://everydayx.pages.dev/). To deploy a copy, publish the repository root as a static site with no build command. Keep `index.html` at the top level.
+
+If you use another domain, update the canonical URL and social preview links in `index.html` and the homepage URL in `sitemap.xml`. The Google verification file belongs to the original site.
+
+## 🔒 Privacy
+
+We build our products to work directly in your browser. Everyday saves your theme preference locally and does not send your entries to a server. If you copy a result, your device may keep it in clipboard history.
+
+## 🤝 Contributing
+
+Have an idea for a new Everyday product or an improvement to an existing one? [Open an issue](https://github.com/itzyongan/Everyday/issues) and tell us what task you want to make easier.
+
+1. Fork the repository and create a feature branch.
+2. Make your changes and test them on desktop and mobile.
+3. Check both light and dark themes.
+4. Open a pull request describing your changes.
+
+## 👤 Author
+
+Developed by [itzyongan](https://github.com/itzyongan).
+
+---
+
+If Everyday makes your day a little easier, consider giving the project a ⭐ on GitHub!
