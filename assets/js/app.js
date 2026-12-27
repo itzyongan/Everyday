@@ -86,13 +86,7 @@ function switchTool(sweet) {
   // Animate only the incoming content. Never retain an outgoing password view.
   for (const element of document.querySelectorAll("#intro, article > :not([hidden]), #note")) {
     switchEffects.push(
-      element.animate(
-        [
-          { opacity: 0, transform: `translateX(${sweet ? 10 : -10}px)` },
-          { opacity: 1, transform: "none" },
-        ],
-        { ...timing, duration: 220 },
-      ),
+      element.animate([{ opacity: 0 }, { opacity: 1 }], { ...timing, duration: 220 }),
     );
   }
 }

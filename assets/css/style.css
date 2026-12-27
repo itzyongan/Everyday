@@ -11,6 +11,7 @@
   display: none !important;
 }
 :root {
+  scrollbar-gutter: stable;
   --bg: #f8f9fa;
   --surface: white;
   --text: #171a1f;
@@ -286,7 +287,15 @@ footer span {
 }
 footer {
   margin: 13px 3px 0;
-  flex-wrap: wrap;
+  gap: 12px;
+}
+#note {
+  min-width: 0;
+  text-wrap: balance;
+}
+#help {
+  flex: none;
+  white-space: nowrap;
 }
 footer i,
 footer svg,
@@ -430,8 +439,6 @@ dialog a {
     margin-top: 22px;
   }
   footer {
-    justify-content: center;
-    gap: 0 24px;
     margin-top: 20px;
   }
   h1 {
