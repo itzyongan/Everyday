@@ -48,7 +48,7 @@ Visit [Everyday](https://everydayx.pages.dev/) and choose a product from the top
 
 Everyday follows your device’s color scheme until you select a theme with the sun or moon button. Your choice is saved in this browser when local storage is available.
 
-The browser and both installation manifests share a light-aware and dark-aware SVG. PNG fallbacks follow device appearance at page load. The launcher controls how installed icons are displayed.
+Browser tabs use transparent white dashes in dark mode and black dashes in light mode. The installation manifests share a separate SVG with a solid background. The launcher controls how installed icons are displayed.
 
 ## 🛠️ Technologies Used
 
@@ -70,7 +70,7 @@ Everyday/
 │   ├── icons/
 │   │   ├── dark/            # Dark PNGs and install manifest
 │   │   ├── light/           # Light PNGs and install manifest
-│   │   └── favicon.svg       # Shared SVG favicon and app icon
+│   │   └── favicon.svg       # Home screen SVG
 │   ├── js/
 │   │   ├── tools/
 │   │   │   ├── password.js    # Password Strength Checker

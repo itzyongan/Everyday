@@ -1,7 +1,14 @@
 // Select installation artwork by device appearance, independently of the page theme.
 const deviceTheme = matchMedia("(prefers-color-scheme: dark)");
 const iconFolder = deviceTheme.matches ? "assets/icons/dark" : "assets/icons/light";
-document.getElementById("pngIcon").href = `${iconFolder}/icon-192.png?v=6`;
+// Browser chrome follows the OS even when the page has a manual theme.
+function updateFavicon() {
+  const folder = deviceTheme.matches ? "assets/icons/dark" : "assets/icons/light";
+  document.getElementById("pngIcon").href = `${folder}/favicon.png`;
+  document.getElementById("tabIcon").href = `${folder}/favicon.svg`;
+}
+updateFavicon();
+deviceTheme.addEventListener("change", updateFavicon);
 document.getElementById("appManifest").href = `${iconFolder}/manifest.webmanifest?v=10`;
 
 // An Apple touch link overrides manifest icons. Only supply it to legacy Safari.
