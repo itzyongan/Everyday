@@ -3,16 +3,16 @@ const deviceTheme = matchMedia("(prefers-color-scheme: dark)");
 function syncIcons() {
   const light = !deviceTheme.matches;
   const variant = light ? "light" : "dark";
-  document.getElementById("touchIcon").href = `assets/icons/${variant}/apple-touch-icon.png?v=5`;
+  document.getElementById("touchIcon").href = `assets/icons/${variant}/apple-touch-icon.png?v=6`;
   document
     .getElementById("pngIcon")
     .setAttribute(
       "href",
-      light ? "assets/icons/light/icon-192.png" : "assets/icons/dark/icon-192.png",
+      light ? "assets/icons/light/icon-192.png?v=6" : "assets/icons/dark/icon-192.png?v=6",
     );
   document
     .getElementById("appManifest")
-    .setAttribute("href", light ? "manifest-light.webmanifest" : "manifest.webmanifest");
+    .setAttribute("href", light ? "manifest-light.webmanifest?v=6" : "manifest.webmanifest?v=6");
 }
 
 // Earlier versions stored automatic choices too. Only explicit toggles use this key.
