@@ -59,6 +59,7 @@
     rate = exchange?.base_code === "USD" && exchange.rates?.KHR > 0 &&
       Math.abs(Date.now() - exchange.time_last_update_unix * 1000) < 3 * 86400000
       ? exchange.rates.KHR : null;
+    $("fuelRate").textContent = rate ? "1 USD ≈ " + display(rate, " KHR") : "Unavailable";
     showQuote();
   }
 
