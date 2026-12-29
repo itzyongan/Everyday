@@ -4,6 +4,7 @@ const icons = {
   arrow: '<path d="M4 12h16m-7-7 7 7-7 7"/>',
   external: '<path d="M6 18 18 6M7 6h11v11"/>',
   lock: '<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>',
+  pump: '<path d="M3 21h13M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M5 10h10m0 3h1a2 2 0 0 1 2 2v2a1.5 1.5 0 0 0 3 0V8l-3-3"/>',
   cube: '<path d="m12 2 10 5.5v10L12 23 2 17.5v-10Zm0 21V12L2 7.5M12 12l10-4.5M7 5l10 5"/>',
   moon: '<path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>',

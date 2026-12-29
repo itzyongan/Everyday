@@ -2,7 +2,7 @@ main:focus {
   outline: none;
 }
 #home {
-  width: min(900px, 89%);
+  width: min(1080px, 89%);
   text-align: center;
   margin-top: clamp(54px, 11vh, 130px);
 }
@@ -20,7 +20,7 @@ main:focus {
 }
 .products {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   margin-top: 52px;
 }
@@ -54,6 +54,19 @@ main:focus {
   --dot: #705bac2e;
   --ink: #65539d;
 }
+.travel {
+  --wash: #ffedd7;
+  --dot: #a56a292e;
+  --ink: #cb7118;
+}
+.dark .travel {
+  --wash: #382b20;
+  --dot: #ffc68a38;
+  --ink: #ffb765;
+}
+.travel svg {
+  color: var(--ink);
+}
 .dark .security {
   --wash: #19312c;
   --dot: #7adcb636;
@@ -83,7 +96,7 @@ main:focus {
 }
 .sample-line,
 .product-title,
-.sugar-sample {
+.reading-sample {
   display: flex;
   align-items: center;
 }
@@ -110,13 +123,13 @@ main:focus {
   background: linear-gradient(90deg, #39af82 79%, var(--track) 79%);
   mask: repeating-linear-gradient(90deg, black 0 calc(20% - 4px), transparent 0 20%);
 }
-.sugar-sample {
+.reading-sample {
   gap: 18px;
   color: var(--muted);
   font-weight: 500;
   font-size: 13px;
 }
-.sugar-sample b {
+.reading-sample b {
   display: block;
   color: var(--text);
   font-size: 27px;
@@ -156,7 +169,22 @@ main:focus {
   color: var(--text);
   text-decoration: underline;
 }
-@media (min-width: 761px) and (max-width: 940px) {
+@media (min-width: 761px) and (max-width: 1100px) {
+  #home {
+    width: 94%;
+  }
+  .products {
+    gap: 14px;
+  }
+  .product-copy {
+    padding: 18px;
+  }
+  .product-title {
+    font-size: 19px;
+  }
+  .sample {
+    transform: scale(0.85);
+  }
   header {
     padding-inline: 3%;
   }

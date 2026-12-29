@@ -14,6 +14,7 @@ Everyday builds lightweight web products for the small tasks that come up throug
 | Product | Category |
 | --- | --- |
 | [Password Strength Checker](https://everydayx.pages.dev/#password) | Digital security |
+| [Fuel Calculator](https://everydayx.pages.dev/#fuel) | Transportation |
 | [Sugar Calculator](https://everydayx.pages.dev/#sugar) | Food and nutrition |
 
 ## ✨ Features
@@ -77,6 +78,7 @@ Everyday/
 │   │   └── maskable-512.png
 │   ├── js/
 │   │   ├── tools/
+│   │   │   ├── fuel.js        # Fuel Calculator
 │   │   │   ├── password.js    # Password Strength Checker
 │   │   │   └── sugar.js       # Sugar Calculator
 │   │   ├── app.js             # Navigation and help dialog

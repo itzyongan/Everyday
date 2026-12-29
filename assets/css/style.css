@@ -154,7 +154,7 @@ main {
   width: min(572px, 92%);
   margin: clamp(36px, 8vh, 100px) auto 48px;
 }
-/* Both tools size the same grid cell, including when text wraps. */
+/* All tools size the same grid cell, including when text wraps. */
 .stack {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -364,6 +364,7 @@ input::-webkit-inner-spin-button {
 #total {
   margin-top: 12px;
 }
+#efficiency,
 #result {
   font-size: 23px;
   letter-spacing: -0.04em;
@@ -380,6 +381,7 @@ input::-webkit-inner-spin-button {
 #limits .row + .row {
   margin-top: 10px;
 }
+#fuelResults .row,
 #total .row {
   flex-wrap: wrap;
   gap: 5px;
@@ -390,8 +392,32 @@ input::-webkit-inner-spin-button {
   color: var(--muted);
 }
 .over,
+#fuelError,
 #error {
   color: var(--warn);
+}
+
+/* Fuel calculator */
+#fuelPanel .inputs + .inputs {
+  margin-top: 18px;
+}
+#fuelPanel > .row {
+  margin-top: 5px;
+}
+#fuelResults {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-variant-numeric: tabular-nums;
+}
+#fuelResults .row + .row {
+  margin-top: 9px;
+}
+#fuelResults span {
+  color: var(--muted);
+}
+#fuelPanel .field:has([aria-invalid="true"]) {
+  border-color: var(--warn);
 }
 
 /* Help and notifications */
@@ -473,12 +499,23 @@ dialog a {
     flex-wrap: wrap;
   }
 }
-@media (max-width: 560px) {
+@media (max-width: 680px), (min-width: 761px) and (max-width: 960px) {
   .nav-detail {
     display: none;
   }
   nav button {
     font-size: clamp(13px, 3.6vw, 14px);
+  }
+}
+@media (max-width: 440px) {
+  nav i {
+    display: none;
+  }
+  #fuelPanel small {
+    font-size: 12px;
+  }
+  #fuelPanel .inputs small {
+    display: block;
   }
 }
 @media (max-width: 400px) {
@@ -499,7 +536,7 @@ dialog a {
 
 /* Motion is optional. Keep controls usable throughout each transition. */
 @media (prefers-reduced-motion: no-preference) {
-  /* Keep both views in the same grid cell while their opacity changes. */
+  /* Keep all views in the same grid cell while their opacity changes. */
   .stack > * {
     transition:
       opacity 270ms ease-out 30ms,
@@ -545,7 +582,7 @@ dialog a {
       box-shadow: 0 1px 4px #0002;
       transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .types:has(#food[aria-pressed="true"])::before {
+    .types:has([aria-pressed="true"]:last-child)::before {
       transform: translateX(100%);
     }
     .types button[aria-pressed="true"] {
@@ -594,4 +631,57 @@ dialog a {
     transition: none !important;
     animation: none !important;
   }
+}
+
+#fuelPanel[inert] {
+  display: none;
+}
+@media (max-width: 480px) {
+  #fuelPanel .inputs + .inputs {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  #fuelPanel .inputs small {
+    display: inline;
+  }
+}
+
+#saveTrip:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#saveHint {
+  display: block;
+  text-align: center;
+  margin-top: 8px;
+}
+#tripSummary {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+#tripSummary .row {
+  gap: 8px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+#tripAverage {
+  font-size: 21px;
+  letter-spacing: -0.04em;
+}
+#tripCount {
+  cursor: pointer;
+  color: var(--muted);
+  padding: 8px 0;
+}
+#tripList {
+  max-height: 300px;
+  overflow: auto;
+}
+#tripList .row {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+#tripList button {
+  color: var(--warn);
 }

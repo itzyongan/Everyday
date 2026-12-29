@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; connect-src https://apigasoline.cambodroid.top https://open.er-api.com; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
     />
     <link
       rel="apple-touch-icon"
@@ -57,12 +57,13 @@
     <meta name="twitter:image:alt" content="Everyday — Simple tools for daily life" />
     <title>Everyday</title>
     <script src="assets/js/theme.js?v=15"></script>
-    <link rel="stylesheet" href="assets/css/style.css?v=18" />
-    <link rel="stylesheet" href="assets/css/home.css?v=18" />
-    <script defer src="assets/js/ui.js?v=17"></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=23" />
+    <link rel="stylesheet" href="assets/css/home.css?v=19" />
+    <script defer src="assets/js/ui.js?v=18"></script>
     <script defer src="assets/js/tools/password.js?v=16"></script>
     <script defer src="assets/js/tools/sugar.js?v=16"></script>
-    <script defer src="assets/js/app.js?v=17"></script>
+    <script defer src="assets/js/tools/fuel.js?v=6"></script>
+    <script defer src="assets/js/app.js?v=21"></script>
   </head>
   <body>
     <header>
@@ -75,6 +76,7 @@
         <button type="button" id="homeLink" aria-current="page"><i data-i="home"></i>Home</button>
         <button type="button" id="passLink"><i data-i="lock"></i><span>Password<span class="nav-detail"> checker</span></span></button
         ><button type="button" id="sugarLink"><i data-i="cube"></i><span>Sugar<span class="nav-detail"> calculator</span></span></button>
+        <button type="button" id="fuelLink"><i data-i="pump"></i><span>Fuel<span class="nav-detail"> calculator</span></span></button>
       </nav>
       <button id="theme" aria-label="Dark mode"><i data-i="moon"></i></button>
     </header>
@@ -98,7 +100,7 @@
         </a>
         <a class="product" href="#sugar">
           <span class="preview nutrition" aria-hidden="true">
-            <span class="sample sugar-sample">
+            <span class="sample reading-sample">
               <svg
                 viewBox="0 0 84 78"
                 width="72"
@@ -126,6 +128,23 @@
             <span>Convert sugar to teaspoons and see how it fits into daily limits.</span>
           </span>
         </a>
+        <a class="product" href="#fuel">
+          <span class="preview travel" aria-hidden="true">
+            <span class="sample reading-sample">
+              <svg viewBox="0 0 76 60" width="72" fill="none" stroke-linecap="round">
+                <path d="M10 49a31 31 0 1 1 56 0" stroke="currentColor" opacity=".2" stroke-width="8"/>
+                <path d="M10 49a31 31 0 0 1 51-34" stroke="currentColor" stroke-width="8"/>
+                <path d="M38 36 54 21" stroke="currentColor" stroke-width="4"/>
+                <circle cx="38" cy="36" r="5" fill="currentColor"/>
+              </svg>
+              <span><b>30 km/L</b><span>3.33 L/100 km</span></span>
+            </span>
+          </span>
+          <span class="product-copy">
+            <span class="product-title">Fuel calculator<i data-i="arrow"></i></span>
+            <span>Check fuel consumption, cost per kilometer and tank range.</span>
+          </span>
+        </a>
       </div>
       <footer class="home-footer">
         <span><i data-i="shield"></i>Your inputs stay on your device</span>
@@ -136,13 +155,17 @@
     </main>
     <main id="tools" tabindex="-1" hidden>
       <div class="stack">
-        <div id="passIntro">
+        <div id="passwordIntro">
           <h1>Password strength checker</h1>
           <p>Check your password strength and estimated crack time.</p>
         </div>
         <div id="sugarIntro" inert>
           <h1>Sugar calculator</h1>
           <p>Calculate sugar per serving using the nutrition label.</p>
+        </div>
+        <div id="fuelIntro" inert>
+          <h1>Fuel calculator</h1>
+          <p>Enter your trip distance and the liters needed to refill your tank.</p>
         </div>
       </div>
       <article class="stack">
@@ -227,6 +250,59 @@
                 <b>Men · <data value="36">36</data> g</b><span>—</span>
               </div>
             </div>
+          </div>
+        </section>
+        <section id="fuelPanel" inert>
+          <div class="types" role="group" aria-label="Fuel type">
+            <button id="regular" aria-pressed="true">Regular 92</button>
+            <button id="diesel" aria-pressed="false">Diesel</button>
+          </div>
+          <div class="inputs">
+            <div>
+              <label for="distance">Distance</label>
+              <div class="field">
+                <input id="distance" type="number" min="0" step="any" inputmode="decimal"
+                  aria-describedby="fuelError" placeholder="150" />km
+              </div>
+            </div>
+            <div>
+              <label for="liters">Fuel refilled</label>
+              <div class="field">
+                <input id="liters" type="number" min="0" step="any" inputmode="decimal"
+                  aria-describedby="fuelError" placeholder="5" />L
+              </div>
+            </div>
+          </div>
+          <div class="inputs">
+            <div>
+              <label for="tank">Tank size</label> <small>(optional)</small>
+              <div class="field">
+                <input id="tank" type="number" min="0" step="any" inputmode="decimal"
+                  aria-describedby="fuelError" placeholder="10" />L
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <button class="link" id="fuelExample">Try an example</button>
+            <button class="link" id="fuelReset"><i data-i="reset"></i>Reset</button>
+          </div>
+          <small id="fuelError" role="alert"></small>
+          <div id="fuelResults" aria-live="polite">
+            <div class="row"><b>Fuel efficiency</b><strong id="efficiency">—</strong></div>
+            <div class="row"><span>Consumption</span><b id="consumption">—</b></div>
+            <div class="row"><span>Cost per km</span><b id="fuelCost">—</b></div>
+            <div class="row"><span>Estimated full tank range</span><b id="range">—</b></div>
+          </div>
+          <button class="primary" id="saveTrip" disabled>Save trip</button>
+          <small id="saveHint">Saved trips stay in this browser.</small>
+          <div id="tripSummary" hidden>
+            <div class="row" aria-live="polite">
+              <b>Overall average</b><strong id="tripAverage"></strong>
+            </div>
+            <details id="tripHistory">
+              <summary id="tripCount"></summary>
+              <div id="tripList"></div>
+            </details>
           </div>
         </section>
       </article>
