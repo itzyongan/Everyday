@@ -21,7 +21,7 @@ Everyday builds lightweight web products for the small tasks that come up throug
 
 - 🌐 One website for all Everyday products, with no account or installation required.
 - 📱 A consistent layout across phones, tablets and desktops.
-- 🌗 Light and dark themes that follow your device settings on your first visit.
+- 🌗 Dark mode by default, with a light theme available.
 - 🔒 Local processing that keeps your inputs in your browser.
 
 ## 🚀 Getting Started
@@ -41,13 +41,15 @@ All you need is a modern browser. Use the [live site](https://everydayx.pages.de
 
 2. Open `index.html` in your browser. The repository includes the fonts and password estimator, so you can skip package installation and build steps.
 
+For a local server, run `npm run dev` from the repository root and open [Everyday locally](http://127.0.0.1:5173/). This uses npm and Python 3 (`python`). Press Ctrl+C to stop the server.
+
 ## 📖 How to Use
 
 Visit [Everyday](https://everydayx.pages.dev/) and select a product on the homepage or in the navigation bar. Switch products without leaving the page. For guidance on a specific product, select **How it works** below it.
 
 ## 🌗 Light and Dark Mode
 
-Everyday follows your device’s color scheme until you select a theme with the sun or moon button. Your choice is saved in this browser when local storage is available.
+Everyday starts in dark mode. Use the sun or moon button to switch themes. Your choice is saved in this browser when local storage is available.
 
 The SVG favicon follows the device theme. Safari gets an explicit light or dark Apple touch icon. Android launchers share the white-on-black PNGs, with extra padding for adaptive masks.
 

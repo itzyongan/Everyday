@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src https://apigasoline.cambodroid.top https://open.er-api.com; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <link
+      rel="apple-touch-icon"
+      id="touchIcon"
+      sizes="180x180"
+      href="../assets/icons/light/apple-touch-icon.png?v=14"
+    />
+    <meta name="apple-mobile-web-app-title" content="Everyday" />
+    <link
+      rel="icon"
+      type="image/png"
+      id="pngIcon"
+      sizes="64x64"
+      href="../assets/icons/light/tab.png"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      id="tabIcon"
+      sizes="any"
+      href="../assets/icons/light/tab.svg"
+    />
+    <link rel="manifest" href="../assets/icons/manifest.webmanifest" />
+    <link rel="canonical" href="https://everydayx.pages.dev/tools/" />
+    <title>Browse tools | Everyday</title>
+    <meta name="description" content="Find free password, sugar and fuel tools for everyday use." />
+    <link rel="stylesheet" href="../assets/css/directory.css?v=2" />
+    <script src="../assets/js/theme.js?v=17"></script>
+    <link rel="stylesheet" href="../assets/css/style.css?v=36" />
+    <link rel="stylesheet" href="../assets/css/home.css?v=37" />
+    <script defer src="../assets/js/ui.js?v=20"></script>
+    <script defer src="../assets/js/navigation.js?v=4"></script>
+    <script defer src="../assets/js/directory.js?v=2"></script>
+  </head>
+  <body>
+    <header>
+      <button class="brand" type="button">
+        <svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+          <path d="M1 22 10 5h7L8 22zm11 0L21 5h7l-9 17z" /></svg
+        >Everyday
+      </button>
+      <button id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav"><span></span></button>
+      <nav id="siteNav" aria-label="Everyday">
+        <details id="toolMenu">
+          <summary>Tools</summary>
+          <div class="tool-links">
+            <div>
+              <a href="#security">Security<i data-i="arrow"></i></a>
+              <button type="button" id="passLink"><i data-i="lock"></i>Password checker</button>
+            </div>
+            <div>
+              <a href="#nutrition">Nutrition<i data-i="arrow"></i></a>
+              <button type="button" id="sugarLink"><i data-i="cube"></i>Sugar calculator</button>
+            </div>
+            <div>
+              <a href="#travel">Travel<i data-i="arrow"></i></a>
+              <button type="button" id="fuelLink"><i data-i="pump"></i>Fuel calculator</button>
+            </div>
+            <a class="all-tools" href="../tools/" aria-current="page">See all tools<i data-i="arrow"></i></a>
+          </div>
+        </details>
+        <a href="https://github.com/sponsors/itzyongan" target="_blank" rel="noopener noreferrer">Sponsor<i data-i="external"></i></a>
+        <a href="https://github.com/itzyongan/Everyday/issues" target="_blank" rel="noopener noreferrer">Contact<i data-i="external"></i></a>
+      </nav>
+      <button id="theme" aria-label="Dark mode"><i data-i="moon"></i></button>
+    </header>
+    <main id="directory">
+      <h1>Tools</h1>
+      <p>Three free tools for passwords, nutrition and travel.</p>
+      <label class="field">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="toolSearch" type="search" aria-label="Find a tool" placeholder="Find a tool, such as sugar or fuel" autocomplete="off" spellcheck="false">
+      </label>
+      <p id="matches" role="status"></p>
+      <section id="security">
+        <div><h2>Security</h2><p>Check or create a password.</p></div>
+        <div class="entries">
+          <a href="../index.html#password">
+            <i data-i="lock"></i><span><strong>Password checker</strong>Estimate strength or generate a new password.</span><i data-i="arrow"></i>
+          </a>
+        </div>
+      </section>
+      <section id="nutrition">
+        <div><h2>Nutrition</h2><p>Make sense of sugar labels.</p></div>
+        <div class="entries">
+          <a href="../index.html#sugar">
+            <i data-i="cube"></i><span><strong>Sugar calculator</strong>Calculate sugar per serving from a food or drink label.</span><i data-i="arrow"></i>
+          </a>
+        </div>
+      </section>
+      <section id="travel">
+        <div><h2>Travel</h2><p>Plan journeys and track fuel use.</p></div>
+        <div class="entries">
+          <a href="../index.html#fuel">
+            <i data-i="pump"></i><span><strong>Fuel calculator</strong>Estimate cost per kilometer, tank range and trip totals.</span><i data-i="arrow"></i>
+          </a>
+        </div>
+      </section>
+      <footer class="home-footer">
+        <div class="footer-intro">
+          <a href="../index.html#top" aria-label="Everyday home"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+          <path d="M1 22 10 5h7L8 22zm11 0L21 5h7l-9 17z" /></svg></a>
+          <p>Free, open-source tools for everyday tasks. Your inputs stay on your device.</p>
+          <div class="social-links">
+            <a href="https://github.com/itzyongan/Everyday" aria-label="Everyday on GitHub" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.06c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.68 2.58 1.2 3.21.92.1-.71.39-1.2.7-1.48-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.14-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.51.22 2.63.11 2.91.71.77 1.14 1.75 1.14 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.04v3.03c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/>
+              </svg>
+            </a>
+            <a href="https://discord.gg/TTAgYjXmkh" aria-label="Join Everyday on Discord" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M20.3 4.5A20 20 0 0 0 15.5 3l-.6 1.3a18 18 0 0 0-5.8 0L8.5 3a20 20 0 0 0-4.8 1.5C.7 9 .1 13.2.5 17.4a20 20 0 0 0 6 3l1.2-2a12 12 0 0 1-2-1l.5-.4a14 14 0 0 0 11.6 0l.5.4a12 12 0 0 1-2 1l1.2 2a20 20 0 0 0 6-3c.4-4.2-.2-8.4-3.2-12.9ZM10 12.3a2 2.3 0 1 1-4 0 2 2.3 0 1 1 4 0Zm8 0a2 2.3 0 1 1-4 0 2 2.3 0 1 1 4 0Z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h3>Products</h3>
+          <a href="../index.html#password">Password checker</a>
+          <a href="../index.html#sugar">Sugar calculator</a>
+          <a href="../index.html#fuel">Fuel calculator</a>
+        </div>
+        <div>
+          <h3>Tools</h3>
+          <a href="../tools/">All tools</a>
+          <a href="https://github.com/itzyongan/Everyday/issues/new" target="_blank" rel="noopener noreferrer">Suggest a tool</a>
+        </div>
+        <div>
+          <h3>Everyday</h3>
+          <a href="../index.html#faq">FAQ</a>
+          <a href="https://github.com/sponsors/itzyongan" target="_blank" rel="noopener noreferrer">Sponsor</a>
+          <a href="https://github.com/itzyongan/Everyday/issues" target="_blank" rel="noopener noreferrer">Contact</a>
+        </div>
+        <div class="copyright">© 2026 Everyday</div>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,34 +1,7 @@
-// Only the absolutely positioned underline travels between tabs.
-const indicator = document.createElement("span");
-indicator.className = "indicator";
-indicator.setAttribute("aria-hidden", "true");
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-let slide;
-reducedMotion.addEventListener("change", () => slide?.cancel());
-
-function moveIndicator(tab) {
-  if (indicator.parentElement === tab) return;
-  const previous = indicator.getBoundingClientRect();
-  slide?.cancel();
-  tab.append(indicator);
-  if (!previous.width || reducedMotion.matches || !indicator.animate) return;
-  const next = indicator.getBoundingClientRect();
-  if (!next.width) return;
-  slide = indicator.animate(
-    [
-      {
-        transform: `translateX(${previous.left - next.left}px) scaleX(${previous.width / next.width})`,
-      },
-      { transform: "none" },
-    ],
-    { duration: 300, easing: "cubic-bezier(.35, 0, .2, 1)" },
-  );
-}
-
-const tabs = { home: $("homeLink"), password: $("passLink"), sugar: $("sugarLink"), fuel: $("fuelLink") };
+const tabs = { home: document.querySelector(".brand"), password: $("passLink"), sugar: $("sugarLink"), fuel: $("fuelLink") };
 let currentView;
-
 function showView(view, focus = false) {
+  closeNavigation();
   if (view === currentView) return;
   if (currentView === "password") clearPassword();
   currentView = view;
@@ -40,7 +13,6 @@ function showView(view, focus = false) {
     if (view === name) tab.setAttribute("aria-current", "page");
     else tab.removeAttribute("aria-current");
   }
-  moveIndicator(tabs[view]);
   if (!home) {
     for (const name of ["password", "sugar", "fuel"]) {
       $(name + "Intro").inert = $(name + "Panel").inert = view !== name;
@@ -54,7 +26,7 @@ function showView(view, focus = false) {
       "<i>" + icon(view === "password" ? "shield" : "info") + "</i>" + notes[view];
   }
   if (focus) $(home ? "home" : "tools").focus({ preventScroll: true });
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 // Preserve clean URLs and keep Back/Forward useful without storing user input.
@@ -62,8 +34,11 @@ function navigate(view, focus) {
   if (currentView !== view) history.pushState({ view }, "");
   showView(view, focus);
 }
-for (const [name, tab] of Object.entries(tabs)) tab.onclick = () => navigate(name);
-document.querySelector(".brand").onclick = () => navigate("home");
+for (const [name, tab] of Object.entries(tabs)) tab.onclick = () => {
+  navigate(name, true);
+  if (name === "home") window.scrollTo(0, 0);
+  else $("tools").focus({ preventScroll: true });
+};
 for (const link of document.querySelectorAll(".product")) {
   link.onclick = (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

@@ -1,7 +1,8 @@
 // Keep Apple touch artwork in sync with the OS, not the page toggle.
 const deviceTheme = matchMedia("(prefers-color-scheme: dark)");
+const iconRoot = new URL("../icons/", document.currentScript.src);
 function syncIcons() {
-  const folder = deviceTheme.matches ? "assets/icons/dark" : "assets/icons/light";
+  const folder = new URL(deviceTheme.matches ? "dark" : "light", iconRoot).href;
   for (const [id, file] of [
     ["pngIcon", "tab.png"],
     ["tabIcon", "tab.svg"],
@@ -32,7 +33,7 @@ try {
 
 let button;
 function applyTheme() {
-  const dark = preference ? preference === "dark" : deviceTheme.matches;
+  const dark = preference !== "light";
   document.documentElement.classList.toggle("dark", dark);
   if (button) {
     button.firstElementChild.innerHTML = icon(dark ? "sun" : "moon");
@@ -42,7 +43,7 @@ function applyTheme() {
 
 // Run in the head so the first paint already has the right colors.
 applyTheme();
-deviceTheme.addEventListener("change", applyTheme);
+
 document.addEventListener("DOMContentLoaded", () => {
   button = document.getElementById("theme");
   applyTheme();

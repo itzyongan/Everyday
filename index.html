@@ -56,14 +56,15 @@
     <meta name="twitter:image" content="https://everydayx.pages.dev/assets/preview.png?v=2" />
     <meta name="twitter:image:alt" content="Everyday — Simple tools for daily life" />
     <title>Everyday</title>
-    <script src="assets/js/theme.js?v=15"></script>
-    <link rel="stylesheet" href="assets/css/style.css?v=23" />
-    <link rel="stylesheet" href="assets/css/home.css?v=19" />
-    <script defer src="assets/js/ui.js?v=18"></script>
+    <script src="assets/js/theme.js?v=17"></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=36" />
+    <link rel="stylesheet" href="assets/css/home.css?v=37" />
+    <script defer src="assets/js/ui.js?v=20"></script>
+    <script defer src="assets/js/navigation.js?v=4"></script>
     <script defer src="assets/js/tools/password.js?v=16"></script>
     <script defer src="assets/js/tools/sugar.js?v=16"></script>
     <script defer src="assets/js/tools/fuel.js?v=7"></script>
-    <script defer src="assets/js/app.js?v=21"></script>
+    <script defer src="assets/js/app.js?v=29"></script>
   </head>
   <body>
     <header>
@@ -72,18 +73,39 @@
           <path d="M1 22 10 5h7L8 22zm11 0L21 5h7l-9 17z" /></svg
         >Everyday
       </button>
-      <nav aria-label="Everyday">
-        <button type="button" id="homeLink" aria-current="page"><i data-i="home"></i>Home</button>
-        <button type="button" id="passLink"><i data-i="lock"></i><span>Password<span class="nav-detail"> checker</span></span></button
-        ><button type="button" id="sugarLink"><i data-i="cube"></i><span>Sugar<span class="nav-detail"> calculator</span></span></button>
-        <button type="button" id="fuelLink"><i data-i="pump"></i><span>Fuel<span class="nav-detail"> calculator</span></span></button>
+      <button id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav"><span></span></button>
+      <nav id="siteNav" aria-label="Everyday">
+        <details id="toolMenu">
+          <summary>Tools</summary>
+          <div class="tool-links">
+            <div>
+              <a href="tools/#security">Security<i data-i="arrow"></i></a>
+              <button type="button" id="passLink"><i data-i="lock"></i>Password checker</button>
+            </div>
+            <div>
+              <a href="tools/#nutrition">Nutrition<i data-i="arrow"></i></a>
+              <button type="button" id="sugarLink"><i data-i="cube"></i>Sugar calculator</button>
+            </div>
+            <div>
+              <a href="tools/#travel">Travel<i data-i="arrow"></i></a>
+              <button type="button" id="fuelLink"><i data-i="pump"></i>Fuel calculator</button>
+            </div>
+            <a class="all-tools" href="tools/">See all tools<i data-i="arrow"></i></a>
+          </div>
+        </details>
+        <a href="https://github.com/sponsors/itzyongan" target="_blank" rel="noopener noreferrer">Sponsor<i data-i="external"></i></a>
+        <a href="https://github.com/itzyongan/Everyday/issues" target="_blank" rel="noopener noreferrer">Contact<i data-i="external"></i></a>
       </nav>
       <button id="theme" aria-label="Dark mode"><i data-i="moon"></i></button>
     </header>
     <main id="home" tabindex="-1">
       <h1>Simple tools for daily life.</h1>
       <p>Free to use, right in your browser. No account required.</p>
-      <div class="products">
+      <div class="home-actions">
+        <a href="#products">Explore tools<i data-i="arrow"></i></a>
+        <a href="https://discord.gg/TTAgYjXmkh" target="_blank" rel="noopener noreferrer">Join Discord</a>
+      </div>
+      <div class="products" id="products" tabindex="-1">
         <a class="product" href="#password">
           <span class="preview security" aria-hidden="true">
             <span class="sample password-sample">
@@ -134,7 +156,7 @@
               <svg viewBox="0 0 76 60" width="72" fill="none" stroke-linecap="round">
                 <path d="M10 49a31 31 0 1 1 56 0" stroke="currentColor" opacity=".2" stroke-width="8"/>
                 <path d="M10 49a31 31 0 0 1 51-34" stroke="currentColor" stroke-width="8"/>
-                <path d="M38 36 54 21" stroke="currentColor" stroke-width="4"/>
+                <path class="needle" d="M38 36 54 21" stroke="currentColor" stroke-width="4"/>
                 <circle cx="38" cy="36" r="5" fill="currentColor"/>
               </svg>
               <span><b>30 km/L</b><span>3.33 L/100 km</span></span>
@@ -146,11 +168,68 @@
           </span>
         </a>
       </div>
+      <section class="home-section" aria-labelledby="faq-title">
+        <h2 id="faq-title">Common questions</h2>
+        <div class="questions" id="faq">
+          <details>
+            <summary>Does Everyday send my password anywhere?</summary>
+            <p>The checker runs in your browser. It never saves or sends your password. To try it out, use a made-up password or generate one.</p>
+          </details>
+          <details>
+            <summary>How do you convert sugar to teaspoons?</summary>
+            <p>We use about 4 grams of sugar per teaspoon. For example, 12 grams is roughly 3 teaspoons. Use the sugar calculator if your label lists sugar per 100 g or 100 ml.</p>
+          </details>
+          <details>
+            <summary>Where are my fuel trips saved?</summary>
+            <p>Saved trips stay in this browser on this device. They don’t sync across devices, and clearing site data removes them.</p>
+          </details>
+        </div>
+      </section>
+      <section class="support" aria-labelledby="support-title">
+        <i data-i="heart" aria-hidden="true"></i>
+        <h2 id="support-title">Support Everyday</h2>
+        <p>If you find Everyday useful, your sponsorship helps keep these tools free for everyone.</p>
+        <a href="https://github.com/sponsors/itzyongan" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg>
+          Sponsor on GitHub
+        </a>
+      </section>
       <footer class="home-footer">
-        <span><i data-i="shield"></i>Your inputs stay on your device</span>
-        <a href="https://github.com/itzyongan/Everyday" target="_blank" rel="noopener noreferrer"
-          >View on GitHub<i data-i="external"></i
-        ></a>
+        <div class="footer-intro">
+          <a href="#top" aria-label="Everyday home"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+          <path d="M1 22 10 5h7L8 22zm11 0L21 5h7l-9 17z" /></svg></a>
+          <p>Free, open-source tools for everyday tasks. Your inputs stay on your device.</p>
+          <div class="social-links">
+            <a href="https://github.com/itzyongan/Everyday" aria-label="Everyday on GitHub" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path id="github-mark" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.06c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.68 2.58 1.2 3.21.92.1-.71.39-1.2.7-1.48-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.14-2.95-.11-.28-.49-1.4.11-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.43 3.03-1.13 3.03-1.13.6 1.51.22 2.63.11 2.91.71.77 1.14 1.75 1.14 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.04v3.03c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/>
+              </svg>
+            </a>
+            <a href="https://discord.gg/TTAgYjXmkh" aria-label="Join Everyday on Discord" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M20.3 4.5A20 20 0 0 0 15.5 3l-.6 1.3a18 18 0 0 0-5.8 0L8.5 3a20 20 0 0 0-4.8 1.5C.7 9 .1 13.2.5 17.4a20 20 0 0 0 6 3l1.2-2a12 12 0 0 1-2-1l.5-.4a14 14 0 0 0 11.6 0l.5.4a12 12 0 0 1-2 1l1.2 2a20 20 0 0 0 6-3c.4-4.2-.2-8.4-3.2-12.9ZM10 12.3a2 2.3 0 1 1-4 0 2 2.3 0 1 1 4 0Zm8 0a2 2.3 0 1 1-4 0 2 2.3 0 1 1 4 0Z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h3>Products</h3>
+          <a href="#password">Password checker</a>
+          <a href="#sugar">Sugar calculator</a>
+          <a href="#fuel">Fuel calculator</a>
+        </div>
+        <div>
+          <h3>Tools</h3>
+          <a href="tools/">All tools</a>
+          <a href="https://github.com/itzyongan/Everyday/issues/new" target="_blank" rel="noopener noreferrer">Suggest a tool</a>
+        </div>
+        <div>
+          <h3>Everyday</h3>
+          <a href="#faq">FAQ</a>
+          <a href="https://github.com/sponsors/itzyongan" target="_blank" rel="noopener noreferrer">Sponsor</a>
+          <a href="https://github.com/itzyongan/Everyday/issues" target="_blank" rel="noopener noreferrer">Contact</a>
+        </div>
+        <div class="copyright">© 2026 Everyday</div>
       </footer>
     </main>
     <main id="tools" tabindex="-1" hidden>

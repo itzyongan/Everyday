@@ -1,5 +1,6 @@
 const $ = (id) => document.getElementById(id);
 const icons = {
+  heart: '<path d="M12 21 3.5 12.5C-2 6.5 6 0 12 6c6-6 14 0.5 8.5 6.5Z"/>',
   home: '<path d="M3 10 12 2l9 8v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/>',
   arrow: '<path d="M4 12h16m-7-7 7 7-7 7"/>',
   external: '<path d="M6 18 18 6M7 6h11v11"/>',
