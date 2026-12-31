@@ -1,13 +1,13 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const source = new URL("./node_modules/lucide-static/", import.meta.url);
-const output = new URL("../assets/vendor/lucide/", import.meta.url);
+const output = new URL("../public/assets/vendor/lucide/", import.meta.url);
 const read = (name) => readFileSync(new URL(name, source), "utf8");
 const { version } = JSON.parse(read("package.json"));
 
 // Include dynamic states that are only rendered after an interaction.
 const names = new Set(["sun", "eye-off"]);
-for (const page of ["../index.html", "../tools/index.html"]) {
+for (const page of ["../src/index.html", "../src/tools/index.html"]) {
   const html = readFileSync(new URL(page, import.meta.url), "utf8");
   for (const [, name] of html.matchAll(/data-lucide="([a-z0-9-]+)"/g)) names.add(name);
 }

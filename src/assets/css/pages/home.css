@@ -350,12 +350,12 @@
   position: absolute;
   z-index: -1;
   inset: 0 0 0 40%;
-  background: url("../icons/support-grid.svg?v=47") right center repeat;
+  background: url("../../images/support-grid.svg?v=47") right center repeat;
   mask-image: linear-gradient(to right, transparent, #000 100%);
   opacity: .2;
 }
 .dark .support::before {
-  background-image: url("../icons/support-grid.svg?v=47#dark");
+  background-image: url("../../images/support-grid.svg?v=47#dark");
   opacity: .85;
 }
 :root:not(.dark) .support p { color: var(--muted); }

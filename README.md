@@ -26,22 +26,21 @@ Everyday builds lightweight web products for the small tasks that come up throug
 
 ## 🚀 Getting Started
 
-### Prerequisites
+Use the [live site](https://everydayx.pages.dev/) in a modern browser. For local development, install Node.js 22 or later with npm and Python 3 available as `python`.
 
-All you need is a modern browser. Use the [live site](https://everydayx.pages.dev/) or run a local copy.
+```sh
+git clone https://github.com/itzyongan/Everyday.git
+cd Everyday
+npm run dev
+```
 
-### Installation
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Builds the site, watches for edits and serves [the development site](http://127.0.0.1:5173/) |
+| `npm run build` | Recreates `dist/` from `public/` and `src/` using Node.js alone |
+| `npm run preview` | Serves [the last build](http://127.0.0.1:4173/) without watching for changes |
 
-1. Clone the repository and open the project folder.
-
-   ```bash
-   git clone https://github.com/itzyongan/Everyday.git
-   cd Everyday
-   ```
-
-2. Open `index.html` in your browser. The repository includes the fonts and password estimator, so you can skip package installation and build steps.
-
-For a local server, run `npm run dev` from the repository root and open [Everyday locally](http://127.0.0.1:5173/). This uses npm and Python 3 (`python`). Press Ctrl+C to stop the server.
+Edit files in `src/` or `public/`, then refresh your browser after the build finishes. Press Ctrl+C to stop the server. Both servers bind to this computer only. Only the icon generators require installing dependencies.
 
 ## 📖 How to Use
 
@@ -68,29 +67,28 @@ The SVG favicon follows the device theme. Safari gets an explicit light or dark 
 
 ```text
 Everyday/
-├── index.html                 # Homepage and calculator views
-├── tools/index.html           # Searchable directory
-├── assets/
-│   ├── css/                   # Shared base, layout and motion plus page styles
-│   ├── js/
-│   │   ├── shared/            # Navigation, theme and UI helpers
-│   │   ├── pages/             # Homepage routing and directory filtering
-│   │   └── tools/             # Password, sugar and fuel logic
-│   ├── fonts/                 # DM Sans and license
-│   ├── icons/                 # Site artwork, launcher icons and manifest
-│   ├── vendor/                # Lucide subset, zxcvbn and licenses
-│   └── preview.png            # Social preview
-├── scripts/                   # Icon generation and locked dependencies
-├── .github/                   # Funding and launcher icon workflow
-├── package.json               # Local development server
-└── sitemap.xml
+├── src/
+│   ├── index.html           # Homepage and calculators
+│   ├── tools/index.html     # Searchable directory
+│   └── assets/
+│       ├── css/             # Shared, page and tool styles
+│       └── js/              # Shared, page and tool scripts
+├── public/
+│   ├── assets/              # Fonts, icons, images, preview and vendor libraries
+│   ├── _redirects           # Cloudflare Pages rules
+│   ├── robots.txt
+│   └── sitemap.xml
+├── scripts/                 # Build, development server and icon generators
+├── dist/                    # Generated site, ignored by Git
+├── .github/                 # Funding and icon workflow
+└── package.json
 ```
 
 ### Interface icons
 
-Both pages load a local subset of [Lucide](https://lucide.dev/) with its [license](assets/vendor/lucide/LICENSE). To add an icon, use an element such as `<i data-lucide="search"></i>`. Add names used only in JavaScript to the set in [ui-icons.mjs](scripts/ui-icons.mjs). Give icon-only buttons an accessible label.
+Both pages load a local subset of [Lucide](https://lucide.dev/) with its [license](public/assets/vendor/lucide/LICENSE). To add an icon, use an element such as `<i data-lucide="search"></i>`. Add names used only in JavaScript to the set in [ui-icons.mjs](scripts/ui-icons.mjs). Give icon-only buttons an accessible label.
 
-Run the following commands from the project root and commit the generated files in `assets/vendor/lucide/` with the page changes. Visitors do not need npm or a CDN.
+Run the following commands from the project root and commit the generated files in `public/assets/vendor/lucide/` with the page changes. Visitors do not need npm or a CDN.
 
 ```sh
 npm ci --prefix scripts --ignore-scripts
@@ -99,7 +97,7 @@ npm run ui-icons --prefix scripts
 
 ### Launcher icons
 
-Edit the monochrome path in [favicon.svg](assets/icons/favicon.svg). Keep the square viewBox and let the path inherit its fill. [GitHub Actions](.github/workflows/icons.yml) regenerates and commits the tab and launcher icons when the source changes on main.
+Edit the monochrome path in [favicon.svg](public/assets/icons/favicon.svg). Keep the square viewBox and let the path inherit its fill. [GitHub Actions](.github/workflows/icons.yml) regenerates and commits the tab and launcher icons when the source changes on main.
 
 To preview an icon change locally, run these commands from the repository root with Node.js 22 or later.
 
@@ -110,13 +108,23 @@ npm run generate --prefix scripts
 
 ## 🌐 Deployment
 
-Everyday runs on [Cloudflare Pages](https://everydayx.pages.dev/). To deploy a copy, publish the repository root as a static site with no build command. Keep `index.html` at the top level.
+Run `npm run build` followed by `npm run preview` to check the homepage and [tools directory](http://127.0.0.1:4173/tools/) locally. The Python server does not apply Cloudflare's `_redirects` rules.
 
-If you use another domain, update the canonical URL and social preview links in `index.html` and the directory canonical URL in `tools/index.html` and both URLs in `sitemap.xml`. The Google verification file belongs to the original site.
+Configure [Cloudflare Pages](https://everydayx.pages.dev/) before deploying this layout.
+
+| Setting | Value |
+| --- | --- |
+| Root directory | Repository root |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+
+Keep generated output out of Git. Each build replaces `dist/`. Files in `public/` and `src/` share the same output tree, so give them distinct paths.
+
+For a different domain, update the canonical and social links in both HTML pages, `public/sitemap.xml` and the sitemap address in `public/robots.txt`. Replace or remove the original site's Google verification file in `public/`.
 
 ## 🔒 Privacy
 
-We build our products to work directly in your browser. Everyday saves your theme preference locally and does not send your entries to a server. If you copy a result, your device may keep it in clipboard history.
+We build our products to work directly in your browser. Everyday saves your theme preference locally and does not send your entries to a server. The fuel calculator requests prices from `apigasoline.cambodroid.top` and exchange rates from `open.er-api.com` without including your calculator inputs. If you copy a result, your device may keep it in clipboard history.
 
 ## 🤝 Contributing
 

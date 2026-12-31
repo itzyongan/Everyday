@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 
-const dir = new URL("../assets/icons/", import.meta.url);
+const dir = new URL("../public/assets/icons/", import.meta.url);
 const source = readFileSync(new URL("favicon.svg", dir), "utf8");
 // Render the same monochrome artwork with explicit colors for each launcher.
 const mark = source.replace(/<style>[\s\S]*?<\/style>/, "");
