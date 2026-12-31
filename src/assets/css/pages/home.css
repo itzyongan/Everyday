@@ -24,6 +24,7 @@
   margin-top: 26px;
 }
 .home-actions a {
+  touch-action: manipulation;
   min-height: 44px;
   padding: 0 clamp(12px, 2vw, 20px);
   border: 1px solid var(--control);
@@ -34,7 +35,13 @@
   color: var(--bg);
   background: var(--text);
 }
-.home-actions a:hover { opacity: .82; }
+.home-actions a:active { opacity: .82; }
+@media (hover: hover) {
+  .home-actions a:hover { opacity: .82; }
+}
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .home-actions a:active { translate: 0 -2px; }
+}
 
 .tool-grid {
   display: grid;
@@ -270,7 +277,6 @@
   }
   .home-actions { gap: 12px; margin-top: 32px; }
   .home-actions a {
-    min-height: 40px;
     padding: 0 clamp(10px, 4vw, 16px);
     font-size: 14px;
     font-weight: 500;

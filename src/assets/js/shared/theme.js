@@ -50,6 +50,9 @@ applyTheme();
 document.addEventListener("DOMContentLoaded", () => {
   button = document.getElementById("theme");
   applyTheme();
+  // Match the mobile header breakpoint. Keep the live canvas and safe areas
+  // animating together, and notify browser chrome in the tap handler itself.
+  const mobile = matchMedia("(max-width: 860px), (pointer: coarse)");
   let transitionTimer;
   let activeTransition;
   button.onclick = () => {
@@ -58,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       activeTransition?.skipTransition();
       applyTheme();
-    } else if (document.startViewTransition) {
+    } else if (!mobile.matches && document.startViewTransition) {
       const transition = document.startViewTransition(() => {
         root.classList.add("theme-changing", "snapshot");
         applyTheme();
