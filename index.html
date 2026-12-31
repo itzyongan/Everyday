@@ -61,17 +61,17 @@
     <meta name="twitter:image:alt" content="Everyday — Simple tools for daily life" />
     <script src="assets/js/shared/theme.js"></script>
     <link rel="stylesheet" href="assets/css/base.css?v=40" />
-    <link rel="stylesheet" href="assets/css/layout.css?v=52" />
+    <link rel="stylesheet" href="assets/css/layout.css?v=53" />
     <link rel="stylesheet" href="assets/css/tools.css?v=45" />
-    <link rel="stylesheet" href="assets/css/home.css?v=52" />
-    <link rel="stylesheet" href="assets/css/motion.css?v=50" />
+    <link rel="stylesheet" href="assets/css/home.css?v=56" />
+    <link rel="stylesheet" href="assets/css/motion.css?v=53" />
     <script defer src="assets/vendor/lucide/icons.js?v=45"></script>
     <script defer src="assets/js/shared/ui.js?v=40"></script>
     <script defer src="assets/js/shared/navigation.js?v=50"></script>
     <script defer src="assets/js/tools/password.js?v=40"></script>
     <script defer src="assets/js/tools/sugar.js?v=40"></script>
     <script defer src="assets/js/tools/fuel.js?v=40"></script>
-    <script defer src="assets/js/pages/home.js?v=52"></script>
+    <script defer src="assets/js/pages/home.js?v=54"></script>
   </head>
   <body>
     <header>
@@ -80,20 +80,25 @@
           <path d="M1 22 10 5h7L8 22zm11 0L21 5h7l-9 17z" /></svg
         >Everyday
       </button>
-      <button id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav"><i data-lucide="menu" aria-hidden="true"></i><i data-lucide="x" aria-hidden="true"></i></button>
+      <button id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav"><i data-lucide="menu" aria-hidden="true"></i></button>
       <nav id="siteNav" aria-label="Everyday">
+        <a class="drawer-link" href="#products">Explore tools</a>
+        <a class="drawer-link" href="tools/">All tools<i data-lucide="arrow-right"></i></a>
         <details id="toolMenu">
           <summary>Tools<i data-lucide="chevron-down" aria-hidden="true"></i></summary>
           <div class="tool-links">
             <div>
+              <span class="drawer-label">Security</span>
               <a href="tools/#security">Security<i data-lucide="arrow-right"></i></a>
               <button type="button" id="passLink"><i data-lucide="lock"></i>Password checker</button>
             </div>
             <div>
+              <span class="drawer-label">Nutrition</span>
               <a href="tools/#nutrition">Nutrition<i data-lucide="arrow-right"></i></a>
               <button type="button" id="sugarLink"><i data-lucide="box"></i>Sugar calculator</button>
             </div>
             <div>
+              <span class="drawer-label">Travel</span>
               <a href="tools/#travel">Travel<i data-lucide="arrow-right"></i></a>
               <button type="button" id="fuelLink"><i data-lucide="fuel"></i>Fuel calculator</button>
             </div>
@@ -107,7 +112,7 @@
       <button id="theme" aria-label="Dark mode"><i data-lucide="moon"></i></button>
     </header>
     <main id="home" tabindex="-1">
-      <div class="mobile-shortcuts" role="group" aria-label="Quick access">
+      <div class="tool-shortcuts" role="group" aria-label="Quick access">
         <a href="#password" aria-label="Password checker"><i data-lucide="lock"></i></a>
         <a href="#sugar" aria-label="Sugar calculator"><i data-lucide="box"></i></a>
         <a href="#fuel" aria-label="Fuel calculator"><i data-lucide="fuel"></i></a>

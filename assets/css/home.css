@@ -193,35 +193,74 @@
     transform: scale(0.85);
   }
 }
-.mobile-shortcuts { display: none; }
+.tool-shortcuts {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+.tool-shortcuts a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.tool-shortcuts i, .tool-shortcuts svg { width: 22px; height: 22px; }
+.tool-shortcuts a:first-child { color: var(--green); rotate: -7deg; }
+.tool-shortcuts a:nth-child(2) { color: var(--purple); rotate: 4deg; }
+.tool-shortcuts a:last-child { color: var(--amber); rotate: -4deg; }
+.dark .tool-shortcuts a:first-child { color: #6cdcb0; }
+.dark .tool-shortcuts a:nth-child(2) { color: #c1adff; }
+.dark .tool-shortcuts a:last-child { color: #ffb765; }
+.tool-shortcuts a:is(:hover, :focus-visible, :active) {
+  background: var(--hover);
+  border-color: currentColor;
+}
+@media (min-width: 1361px) {
+  #home h1 { max-width: 20ch; margin-inline: auto; }
+  .tool-shortcuts {
+    position: relative;
+    height: 0;
+    margin: 0;
+  }
+  .tool-shortcuts a {
+    position: absolute;
+    left: calc(50% + var(--offset));
+    top: var(--top);
+    translate: -50% -50%;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 28%;
+  }
+  .tool-shortcuts a:first-child { --offset: -480px; --top: 100px; --size: 54px; }
+  .tool-shortcuts a:nth-child(2) { --offset: 410px; --top: -12px; --size: 42px; rotate: -5deg; }
+  .tool-shortcuts a:last-child { --offset: 495px; --top: 164px; --size: 50px; rotate: 7deg; }
+  .tool-shortcuts i, .tool-shortcuts svg { width: calc(var(--size) / 2); height: calc(var(--size) / 2); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tool-shortcuts a {
+    animation: shortcut-float 4s ease-in-out -1s infinite alternate;
+    transition: border-color .2s, background-color .2s, scale .2s;
+  }
+  .tool-shortcuts a:nth-child(2) { animation-delay: -3.6s; }
+  .tool-shortcuts a:last-child { animation-delay: -6.2s; }
+  .tool-shortcuts a:focus-visible { animation-play-state: paused; }
+  @media (hover: hover) {
+    .tool-shortcuts a:hover { scale: 1.08; animation-play-state: paused; }
+  }
+}
+@keyframes shortcut-float {
+  to { transform: translateY(clamp(-10px, -.8vw, -6px)); }
+}
+
 @media (max-width: 760px) {
   #home {
     width: calc(100% - 40px);
     margin: 72px auto 0;
   }
-  .mobile-shortcuts {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 32px;
-  }
-  .mobile-shortcuts a {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-  }
-  .mobile-shortcuts i, .mobile-shortcuts svg { width: 22px; height: 22px; }
-  .mobile-shortcuts a:first-child { color: var(--green); rotate: -7deg; }
-  .mobile-shortcuts a:nth-child(2) { color: var(--purple); rotate: 4deg; }
-  .mobile-shortcuts a:last-child { color: var(--amber); rotate: -4deg; }
-  .dark .mobile-shortcuts a:first-child { color: #6cdcb0; }
-  .dark .mobile-shortcuts a:nth-child(2) { color: #c1adff; }
-  .dark .mobile-shortcuts a:last-child { color: #ffb765; }
-  .mobile-shortcuts a:active { background: var(--hover); }
   #home h1 {
     max-width: 20ch;
     margin-inline: auto;

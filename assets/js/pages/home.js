@@ -39,7 +39,7 @@ for (const [name, tab] of Object.entries(tabs)) tab.onclick = () => {
   if (name === "home") window.scrollTo(0, 0);
   else $("tools").focus({ preventScroll: true });
 };
-for (const link of document.querySelectorAll(".product, .mobile-shortcuts a")) {
+for (const link of document.querySelectorAll(".product, .tool-shortcuts a")) {
   link.onclick = (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -47,14 +47,16 @@ for (const link of document.querySelectorAll(".product, .mobile-shortcuts a")) {
   };
 }
 
-// Reveal the FAQ before the browser follows the fragment from a tool view.
-document.querySelector('#siteNav a[href="#faq"]').addEventListener("click", (event) => {
-  if (currentView === "home" || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  history.pushState({ view: "home" }, "", "#faq");
-  showView("home");
-  $("faq").scrollIntoView();
-});
+// Section links must reveal the homepage before scrolling from a tool view.
+for (const link of document.querySelectorAll('#siteNav a[href="#products"], #siteNav a[href="#faq"]')) {
+  link.addEventListener("click", (event) => {
+    if (currentView === "home" || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.pushState({ view: "home" }, "", link.hash);
+    showView("home");
+    document.querySelector(link.hash).scrollIntoView();
+  });
+}
 
 function openShortcut() {
   const hash = location.hash.slice(1);

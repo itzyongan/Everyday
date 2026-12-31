@@ -123,7 +123,7 @@ nav .tool-links button:is(:hover, :focus-visible, [aria-current]) {
   font-size: 13px;
   font-weight: 500;
 }
-#menuToggle { display: none; }
+#menuToggle, .drawer-link, .drawer-label { display: none; }
 #menuToggle, #theme {
   width: 36px;
   height: 36px;
@@ -152,8 +152,15 @@ nav .tool-links button:is(:hover, :focus-visible, [aria-current]) {
   header { padding: 0 20px; }
   #theme { margin-left: auto; order: 1; }
   #menuToggle { display: flex; order: 2; margin-left: 8px; }
-  #menuToggle[aria-expanded="false"] [data-lucide="x"],
-  #menuToggle[aria-expanded="true"] [data-lucide="menu"] { display: none; }
+  #menuToggle path { transform-origin: 12px 12px; }
+  #menuToggle path:first-child { transform: translateY(3px); }
+  #menuToggle path:nth-child(2) { display: none; }
+  #menuToggle path:last-child { transform: translateY(-3px); }
+  #menuToggle[aria-expanded="true"] path:first-child { transform: rotate(45deg) translateY(7px); }
+  #menuToggle[aria-expanded="true"] path:last-child { transform: rotate(-45deg) translateY(-7px); }
+  .drawer-link { display: flex; }
+  .drawer-link i, .drawer-link svg { width: 14px; height: 14px; }
+  nav > a i { color: var(--muted); }
   #menuToggle[aria-expanded="false"] + nav { display: none; }
   nav {
     display: block;
@@ -183,9 +190,11 @@ nav .tool-links button:is(:hover, :focus-visible, [aria-current]) {
     padding: 16px 0 8px;
     border-bottom: 1px solid var(--line);
   }
-  .tool-links > div a {
+  .tool-links a { display: none; }
+  .drawer-label {
+    display: block;
     color: var(--muted);
-    font: 500 12px ui-monospace, monospace;
+    font: 500 12px/18px ui-monospace, monospace;
   }
   .tool-links button {
     min-height: 44px;
@@ -193,7 +202,8 @@ nav .tool-links button:is(:hover, :focus-visible, [aria-current]) {
     font-size: 16px;
     gap: 12px;
   }
-  nav > a, .tool-links .all-tools {
+  .tool-links button i, .tool-links button svg { width: 20px; height: 20px; }
+  nav > a {
     justify-content: space-between;
     height: auto;
     padding: 16px 0;
