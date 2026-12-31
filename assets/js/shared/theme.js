@@ -1,6 +1,6 @@
 // Keep Apple touch artwork in sync with the OS, not the page toggle.
 const deviceTheme = matchMedia("(prefers-color-scheme: dark)");
-const iconRoot = new URL("../icons/", document.currentScript.src);
+const iconRoot = new URL("../../icons/", document.currentScript.src);
 function syncIcons() {
   const folder = new URL(deviceTheme.matches ? "dark" : "light", iconRoot).href;
   for (const [id, file] of [

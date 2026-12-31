@@ -59,6 +59,7 @@ The SVG favicon follows the device theme. Safari gets an explicit light or dark 
 | --- | --- |
 | HTML5 and CSS | Page structure, responsive layout and themes |
 | Vanilla JavaScript | Tool switching, calculations and feedback |
+| Lucide | Locally bundled interface icons |
 | zxcvbn | Password strength and crack-time estimates |
 | Web Crypto API | Random password generation |
 | Cloudflare Pages | Static hosting |
@@ -67,35 +68,36 @@ The SVG favicon follows the device theme. Safari gets an explicit light or dark 
 
 ```text
 Everyday/
+├── index.html                 # Homepage and calculator views
+├── tools/index.html           # Searchable directory
 ├── assets/
-│   ├── css/                   # Shared styles and homepage layout
-│   ├── fonts/                 # DM Sans and its license
-│   ├── icons/
-│   │   ├── favicon.svg       # Master artwork
-│   │   ├── manifest.webmanifest
-│   │   ├── dark/             # Generated tab and Apple touch icons
-│   │   ├── light/            # Generated tab and Apple touch icons
-│   │   ├── icon-192.png
-│   │   ├── icon-512.png
-│   │   └── maskable-512.png
+│   ├── css/                   # Shared base, layout and motion plus page styles
 │   ├── js/
-│   │   ├── tools/
-│   │   │   ├── fuel.js        # Fuel Calculator
-│   │   │   ├── password.js    # Password Strength Checker
-│   │   │   └── sugar.js       # Sugar Calculator
-│   │   ├── app.js             # Navigation and help dialog
-│   │   ├── theme.js           # Page appearance and device icon selection
-│   │   └── ui.js              # Shared icons and notifications
-│   ├── vendor/                # zxcvbn and its license
-│   └── preview.png            # Social link preview
-├── scripts/                   # Icon generator and locked dependencies
-├── google0e2b97f1d4ed75c9.html # Google site verification
-├── index.html
-├── README.md
+│   │   ├── shared/            # Navigation, theme and UI helpers
+│   │   ├── pages/             # Homepage routing and directory filtering
+│   │   └── tools/             # Password, sugar and fuel logic
+│   ├── fonts/                 # DM Sans and license
+│   ├── icons/                 # Site artwork, launcher icons and manifest
+│   ├── vendor/                # Lucide subset, zxcvbn and licenses
+│   └── preview.png            # Social preview
+├── scripts/                   # Icon generation and locked dependencies
+├── .github/                   # Funding and launcher icon workflow
+├── package.json               # Local development server
 └── sitemap.xml
 ```
 
-### Updating icons
+### Interface icons
+
+Both pages load a local subset of [Lucide](https://lucide.dev/) with its [license](assets/vendor/lucide/LICENSE). To add an icon, use an element such as `<i data-lucide="search"></i>`. Add names used only in JavaScript to the set in [ui-icons.mjs](scripts/ui-icons.mjs). Give icon-only buttons an accessible label.
+
+Run the following commands from the project root and commit the generated files in `assets/vendor/lucide/` with the page changes. Visitors do not need npm or a CDN.
+
+```sh
+npm ci --prefix scripts --ignore-scripts
+npm run ui-icons --prefix scripts
+```
+
+### Launcher icons
 
 Edit the monochrome path in [favicon.svg](assets/icons/favicon.svg). Keep the square viewBox and let the path inherit its fill. [GitHub Actions](.github/workflows/icons.yml) regenerates and commits the tab and launcher icons when the source changes on main.
 
@@ -110,7 +112,7 @@ npm run generate --prefix scripts
 
 Everyday runs on [Cloudflare Pages](https://everydayx.pages.dev/). To deploy a copy, publish the repository root as a static site with no build command. Keep `index.html` at the top level.
 
-If you use another domain, update the canonical URL and social preview links in `index.html` and the homepage URL in `sitemap.xml`. The Google verification file belongs to the original site.
+If you use another domain, update the canonical URL and social preview links in `index.html` and the directory canonical URL in `tools/index.html` and both URLs in `sitemap.xml`. The Google verification file belongs to the original site.
 
 ## 🔒 Privacy
 

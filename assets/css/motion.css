@@ -1,0 +1,167 @@
+/* Motion is optional. Keep controls usable throughout each transition. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep all views in the same grid cell while their opacity changes. */
+  .stack > * {
+    transition:
+      opacity 270ms ease-out 30ms,
+      visibility 0s;
+  }
+  .stack > [inert] {
+    opacity: 0;
+    transition:
+      opacity 130ms ease-in,
+      visibility 0s 130ms;
+  }
+  article.stack > :not([inert]) {
+    animation: settle 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  button {
+    transition:
+      background-color 160ms,
+      color 160ms,
+      opacity 140ms,
+      scale 120ms;
+  }
+  button:enabled:active:not(nav button, .brand) {
+    scale: 0.97;
+  }
+  .field {
+    transition:
+      border-color 150ms,
+      box-shadow 150ms;
+  }
+  @supports selector(:has(*)) {
+    .types {
+      position: relative;
+      isolation: isolate;
+    }
+    .types::before {
+      content: "";
+      position: absolute;
+      inset: 4px auto 4px 4px;
+      width: calc(50% - 4px);
+      z-index: -1;
+      background: var(--surface);
+      border-radius: 8px;
+      box-shadow: 0 1px 4px #0002;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .types:has([aria-pressed="true"]:last-child)::before {
+      transform: translateX(100%);
+    }
+    .types button[aria-pressed="true"] {
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+  #theme svg,
+  #eye svg {
+    animation: icon-in 180ms ease-out;
+  }
+  dialog[open],
+  #toast:not(:empty) {
+    animation: reveal 180ms ease-out;
+  }
+  dialog[open]::backdrop {
+    animation: dim 160ms ease-out;
+  }
+}
+@keyframes settle {
+  from {
+    transform: translateY(6px);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes icon-in {
+  from {
+    opacity: 0.45;
+    transform: rotate(-12deg) scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --ease-out: cubic-bezier(.2, .8, .25, 1);
+    scroll-behavior: smooth;
+  }
+  header { transition: background-color 200ms, border-color 200ms; }
+  #menuToggle span, #menuToggle span::after, .tool-links i {
+    transition: transform 180ms var(--ease-out);
+  }
+  #toolMenu[open] .tool-links,
+  #menuToggle[aria-expanded="true"] + nav {
+    animation: menu-in 180ms var(--ease-out);
+  }
+  #home h1, #home > p, .home-actions, #directory h1, #directory > p:first-of-type,
+  #directory .field, .enter-view {
+    animation: reveal 380ms var(--ease-out) backwards;
+  }
+  #home > p, #directory > p:first-of-type { animation-delay: 45ms; }
+  .home-actions, #directory .field { animation-delay: 90ms; }
+  .questions details[open] p { animation: reveal 200ms var(--ease-out); }
+  .home-actions a, .support a, .social-links a, .home-footer a, .entries a {
+    transition: color 160ms, opacity 160ms, background-color 160ms, border-color 160ms,
+      translate 200ms var(--ease-out), scale 120ms;
+  }
+  .home-actions a:active, .support a:active, .social-links a:active { scale: .97; }
+  .home-actions i, .entries i, .support > i svg, .sample, .nutrition use {
+    transition: translate 260ms var(--ease-out), scale 260ms var(--ease-out);
+  }
+  .needle {
+    transform-origin: 38px 36px;
+    transition: transform 440ms cubic-bezier(.25, 1.5, .45, 1);
+  }
+  .sample-meter { transition: background-size 350ms var(--ease-out); background-size: 100% 100%; }
+  .product,
+  .product-title i {
+    transition:
+      transform 200ms ease,
+      box-shadow 200ms ease,
+      border-color 200ms ease;
+  }
+  .product:active {
+    transform: scale(0.985);
+  }
+  @media (hover: hover) {
+    .home-actions a:hover, .support a:hover, .social-links a:hover { translate: 0 -2px; }
+    .home-actions a:hover i { translate: 0 3px; }
+    .entries a:hover i:last-child { translate: 4px 0; }
+    .entries a:hover i:first-child { scale: 1.07; }
+    .support:has(a:hover) > i svg { scale: 1.17; }
+    .product:hover .sample { translate: 0 -4px; }
+    .product:hover .sample-meter { background-size: 127% 100%; }
+    .product:hover .nutrition use:last-child { translate: 0 -4px; }
+    .product:hover .needle { transform: rotate(22deg); }
+    .product:hover {
+      transform: translateY(-3px);
+      border-color: var(--control);
+      box-shadow: 0 10px 24px #00000010;
+    }
+    .product:hover .product-title i {
+      transform: translateX(3px);
+    }
+  }
+}
+
+@keyframes menu-in {
+  from { opacity: 0; translate: 0 -7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,3 +1,4 @@
+#directory section { scroll-margin-top: 76px; }
 #directory {
   width: min(1020px, 90%);
   margin: clamp(40px, 7vw, 90px) auto 40px;

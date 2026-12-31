@@ -23,7 +23,7 @@ function showView(view, focus = false) {
       fuel: "Refill to the same level each time",
     };
     $("note").innerHTML =
-      "<i>" + icon(view === "password" ? "shield" : "info") + "</i>" + notes[view];
+      "<i>" + icon(view === "password" ? "shield-check" : "info") + "</i>" + notes[view];
   }
   if (focus) $(home ? "home" : "tools").focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: "instant" });

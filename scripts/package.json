@@ -2,9 +2,11 @@
   "name": "everyday-icons",
   "private": true,
   "scripts": {
-    "generate": "node generate.mjs"
+    "generate": "node generate.mjs",
+    "ui-icons": "node ui-icons.mjs"
   },
   "dependencies": {
-    "@resvg/resvg-js": "2.6.2"
+    "@resvg/resvg-js": "2.6.2",
+    "lucide-static": "1.98.0"
   }
 }

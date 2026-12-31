@@ -2,7 +2,7 @@ const pw = $("pw");
 function reveal(show) {
   pw.type = show ? "text" : "password";
   $("eye").ariaLabel = show ? "Hide password" : "Show password";
-  $("eye").firstElementChild.innerHTML = icon(show ? "hide" : "eye");
+  $("eye").firstElementChild.innerHTML = icon(show ? "eye-off" : "eye");
 }
 $("eye").onclick = () => {
   reveal(pw.type === "password");

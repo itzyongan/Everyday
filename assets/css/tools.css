@@ -1,0 +1,317 @@
+/* Tool layout and inputs */
+/* All tools size the same grid cell, including when text wraps. */
+.stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.stack > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.stack > [inert] {
+  visibility: hidden;
+  pointer-events: none;
+}
+#passwordPanel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+article,
+dialog {
+  background: var(--surface);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  box-shadow:
+    0 4px 14px #00000005,
+    0 1px 3px #00000006;
+}
+article {
+  margin-top: 30px;
+  padding: 32px;
+  font-size: 14px;
+}
+#copy:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Password results */
+#strength {
+  margin-top: 25px;
+}
+#meter {
+  display: flex;
+  gap: 5px;
+  margin: 12px 0 22px;
+}
+#meter span {
+  height: 6px;
+  flex: 1;
+  border-radius: 4px;
+  background: var(--track);
+  transition: background 0.2s;
+}
+#meter .on {
+  background: var(--score);
+}
+.stat,
+#total {
+  border-top: 1px solid var(--line);
+  padding-top: 21px;
+}
+.stat,
+.stat > div,
+footer span {
+  gap: 7px;
+}
+.stat > div {
+  color: var(--muted);
+}
+.stat strong {
+  text-align: right;
+}
+.primary {
+  width: 100%;
+  margin-top: 26px;
+  background: var(--text);
+  color: var(--surface);
+  height: 48px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+.primary:enabled:hover {
+  background: var(--text);
+  opacity: 0.88;
+}
+#note {
+  min-width: 0;
+  text-wrap: balance;
+}
+#help {
+  flex: none;
+  white-space: nowrap;
+}
+footer i,
+footer svg,
+footer i svg,
+.stat i,
+.stat i svg {
+  width: 16px;
+  height: 16px;
+}
+.link:hover,
+#help:hover {
+  background: none;
+  text-decoration: underline;
+}
+
+/* Sugar calculator */
+.types {
+  background: var(--hover);
+  padding: 4px;
+  border-radius: 10px;
+  margin-bottom: 23px;
+}
+.types button,
+.inputs > div {
+  flex: 1;
+  min-width: 0;
+}
+.types button {
+  color: var(--muted);
+}
+.types button[aria-pressed="true"] {
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: 0 1px 4px #0002;
+}
+.inputs {
+  gap: 16px;
+  align-items: end;
+}
+.inputs .field {
+  padding-right: 14px;
+  gap: 5px;
+}
+input[type="number"] {
+  appearance: textfield;
+}
+input::-webkit-inner-spin-button {
+  appearance: none;
+}
+#sugarPanel > .row {
+  margin-top: 5px;
+}
+#total {
+  margin-top: 12px;
+}
+#efficiency,
+#result {
+  font-size: 23px;
+  letter-spacing: -0.04em;
+}
+#spoons {
+  min-height: 1.5em;
+  text-align: right;
+  color: var(--muted);
+  font-size: 13px;
+}
+#limits {
+  margin-top: 16px;
+}
+#limits .row + .row {
+  margin-top: 10px;
+}
+#fuelResults .row,
+#total .row {
+  flex-wrap: wrap;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+#limits b {
+  font-weight: 450;
+  color: var(--muted);
+}
+.over,
+#fuelError,
+#error {
+  color: var(--warn);
+}
+
+/* Fuel calculator */
+#fuelPanel .inputs + .inputs {
+  margin-top: 18px;
+}
+#fuelPanel > .row {
+  margin-top: 5px;
+}
+#fuelResults {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-variant-numeric: tabular-nums;
+}
+#fuelResults .row + .row {
+  margin-top: 9px;
+}
+#fuelResults span {
+  color: var(--muted);
+}
+#fuelPanel .field:has([aria-invalid="true"]) {
+  border-color: var(--warn);
+}
+
+#fuelPanel[inert] {
+  display: none;
+}
+#saveTrip:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#saveHint {
+  display: block;
+  text-align: center;
+  margin-top: 8px;
+}
+#tripSummary {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+#tripSummary .row {
+  gap: 8px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+#tripAverage {
+  font-size: 21px;
+  letter-spacing: -0.04em;
+}
+#tripCount {
+  cursor: pointer;
+  color: var(--muted);
+  padding: 8px 0;
+}
+#tripList {
+  max-height: 300px;
+  overflow: auto;
+}
+#tripList .row {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+#tripList button {
+  color: var(--warn);
+}
+
+/* Help and notifications */
+dialog {
+  width: min(430px, 92%);
+  color: var(--text);
+  padding: 28px;
+}
+dialog::backdrop {
+  background: #00000080;
+}
+dialog a {
+  display: inline;
+  text-decoration: underline;
+}
+#close {
+  float: right;
+  font-size: 24px;
+}
+#toast:not(:empty) {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: var(--surface);
+  padding: 10px 16px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* Responsive layout */
+@media (max-width: 760px) {
+  article {
+    padding: 22px;
+    margin-top: 22px;
+  }
+  .stat {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  #fuelPanel .inputs + .inputs {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  #fuelPanel .inputs small {
+    display: inline;
+  }
+}
+
+@media (max-width: 440px) {
+  #fuelPanel small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 400px) {
+  article {
+    padding: 18px;
+  }
+  .inputs {
+    gap: 10px;
+  }
+  .inputs label {
+    font-size: 12px;
+  }
+
+  .stat > div {
+    font-size: 13px;
+  }
+}

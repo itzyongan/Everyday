@@ -56,15 +56,19 @@
     <meta name="twitter:image" content="https://everydayx.pages.dev/assets/preview.png?v=2" />
     <meta name="twitter:image:alt" content="Everyday — Simple tools for daily life" />
     <title>Everyday</title>
-    <script src="assets/js/theme.js?v=17"></script>
-    <link rel="stylesheet" href="assets/css/style.css?v=36" />
-    <link rel="stylesheet" href="assets/css/home.css?v=37" />
-    <script defer src="assets/js/ui.js?v=20"></script>
-    <script defer src="assets/js/navigation.js?v=4"></script>
-    <script defer src="assets/js/tools/password.js?v=16"></script>
-    <script defer src="assets/js/tools/sugar.js?v=16"></script>
-    <script defer src="assets/js/tools/fuel.js?v=7"></script>
-    <script defer src="assets/js/app.js?v=29"></script>
+    <script src="assets/js/shared/theme.js"></script>
+    <link rel="stylesheet" href="assets/css/base.css?v=40" />
+    <link rel="stylesheet" href="assets/css/layout.css?v=40" />
+    <link rel="stylesheet" href="assets/css/tools.css?v=40" />
+    <link rel="stylesheet" href="assets/css/home.css?v=40" />
+    <link rel="stylesheet" href="assets/css/motion.css?v=40" />
+    <script defer src="assets/vendor/lucide/icons.js?v=40"></script>
+    <script defer src="assets/js/shared/ui.js?v=40"></script>
+    <script defer src="assets/js/shared/navigation.js?v=40"></script>
+    <script defer src="assets/js/tools/password.js?v=40"></script>
+    <script defer src="assets/js/tools/sugar.js?v=40"></script>
+    <script defer src="assets/js/tools/fuel.js?v=40"></script>
+    <script defer src="assets/js/pages/home.js?v=40"></script>
   </head>
   <body>
     <header>
@@ -79,30 +83,30 @@
           <summary>Tools</summary>
           <div class="tool-links">
             <div>
-              <a href="tools/#security">Security<i data-i="arrow"></i></a>
-              <button type="button" id="passLink"><i data-i="lock"></i>Password checker</button>
+              <a href="tools/#security">Security<i data-lucide="arrow-right"></i></a>
+              <button type="button" id="passLink"><i data-lucide="lock"></i>Password checker</button>
             </div>
             <div>
-              <a href="tools/#nutrition">Nutrition<i data-i="arrow"></i></a>
-              <button type="button" id="sugarLink"><i data-i="cube"></i>Sugar calculator</button>
+              <a href="tools/#nutrition">Nutrition<i data-lucide="arrow-right"></i></a>
+              <button type="button" id="sugarLink"><i data-lucide="box"></i>Sugar calculator</button>
             </div>
             <div>
-              <a href="tools/#travel">Travel<i data-i="arrow"></i></a>
-              <button type="button" id="fuelLink"><i data-i="pump"></i>Fuel calculator</button>
+              <a href="tools/#travel">Travel<i data-lucide="arrow-right"></i></a>
+              <button type="button" id="fuelLink"><i data-lucide="fuel"></i>Fuel calculator</button>
             </div>
-            <a class="all-tools" href="tools/">See all tools<i data-i="arrow"></i></a>
+            <a class="all-tools" href="tools/">See all tools<i data-lucide="arrow-right"></i></a>
           </div>
         </details>
-        <a href="https://github.com/sponsors/itzyongan" target="_blank" rel="noopener noreferrer">Sponsor<i data-i="external"></i></a>
-        <a href="https://github.com/itzyongan/Everyday/issues" target="_blank" rel="noopener noreferrer">Contact<i data-i="external"></i></a>
+        <a href="https://github.com/sponsors/itzyongan" target="_blank" rel="noopener noreferrer">Sponsor<i data-lucide="arrow-up-right"></i></a>
+        <a href="https://github.com/itzyongan/Everyday/issues" target="_blank" rel="noopener noreferrer">Contact<i data-lucide="arrow-up-right"></i></a>
       </nav>
-      <button id="theme" aria-label="Dark mode"><i data-i="moon"></i></button>
+      <button id="theme" aria-label="Dark mode"><i data-lucide="moon"></i></button>
     </header>
     <main id="home" tabindex="-1">
       <h1>Simple tools for daily life.</h1>
       <p>Free to use, right in your browser. No account required.</p>
       <div class="home-actions">
-        <a href="#products">Explore tools<i data-i="arrow"></i></a>
+        <a href="#products">Explore tools<i data-lucide="arrow-right"></i></a>
         <a href="https://discord.gg/TTAgYjXmkh" target="_blank" rel="noopener noreferrer">Join Discord</a>
       </div>
       <div class="products" id="products" tabindex="-1">
@@ -110,13 +114,13 @@
           <span class="preview security" aria-hidden="true">
             <span class="sample password-sample">
               <span class="sample-line"
-                ><i data-i="lock"></i><span class="dots">••••••••</span><i data-i="eye"></i
+                ><i data-lucide="lock"></i><span class="dots">••••••••</span><i data-lucide="eye"></i
               ></span>
               <span class="sample-meter"></span>
             </span>
           </span>
           <span class="product-copy">
-            <span class="product-title">Password checker<i data-i="arrow"></i></span>
+            <span class="product-title">Password checker<i data-lucide="arrow-right"></i></span>
             <span>Check password strength or generate a new password.</span>
           </span>
         </a>
@@ -146,7 +150,7 @@
             </span>
           </span>
           <span class="product-copy">
-            <span class="product-title">Sugar calculator<i data-i="arrow"></i></span>
+            <span class="product-title">Sugar calculator<i data-lucide="arrow-right"></i></span>
             <span>Convert sugar to teaspoons and see how it fits into daily limits.</span>
           </span>
         </a>
@@ -163,7 +167,7 @@
             </span>
           </span>
           <span class="product-copy">
-            <span class="product-title">Fuel calculator<i data-i="arrow"></i></span>
+            <span class="product-title">Fuel calculator<i data-lucide="arrow-right"></i></span>
             <span>Check fuel consumption, cost per kilometer and tank range.</span>
           </span>
         </a>
@@ -186,7 +190,7 @@
         </div>
       </section>
       <section class="support" aria-labelledby="support-title">
-        <i data-i="heart" aria-hidden="true"></i>
+        <i data-lucide="heart" aria-hidden="true"></i>
         <h2 id="support-title">Support Everyday</h2>
         <p>If you find Everyday useful, your sponsorship helps keep these tools free for everyone.</p>
         <a href="https://github.com/sponsors/itzyongan" target="_blank" rel="noopener noreferrer">
@@ -262,9 +266,9 @@
                 autocapitalize="off"
                 spellcheck="false"
                 maxlength="128"
-              /><button id="eye" aria-label="Show password"><i data-i="eye"></i></button
+              /><button id="eye" aria-label="Show password"><i data-lucide="eye"></i></button
               ><button id="copy" aria-label="Copy password" title="Copy password" disabled>
-                <i data-i="copy"></i>
+                <i data-lucide="copy"></i>
               </button>
             </div>
           </div>
@@ -272,18 +276,18 @@
             <div class="row"><b>Strength</b><strong id="rating">—</strong></div>
             <div id="meter"><span></span><span></span><span></span><span></span><span></span></div>
             <div class="stat">
-              <div><i data-i="clock"></i>Estimated crack time</div>
+              <div><i data-lucide="clock"></i>Estimated crack time</div>
               <strong id="time">—</strong>
             </div>
           </div>
           <div>
-            <button class="primary" id="generate"><i data-i="shuffle"></i>Generate password</button>
+            <button class="primary" id="generate"><i data-lucide="shuffle"></i>Generate password</button>
           </div>
         </section>
         <section id="sugarPanel" inert>
           <div class="types">
-            <button id="drink" aria-pressed="true"><i data-i="drink"></i>Drink</button
-            ><button id="food" aria-pressed="false"><i data-i="food"></i>Food</button>
+            <button id="drink" aria-pressed="true"><i data-lucide="cup-soda"></i>Drink</button
+            ><button id="food" aria-pressed="false"><i data-lucide="apple"></i>Food</button>
           </div>
           <div class="inputs">
             <div>
@@ -315,7 +319,7 @@
           </div>
           <div class="row">
             <button class="link" id="example">Try an example</button
-            ><button class="link" id="reset"><i data-i="reset"></i>Reset</button>
+            ><button class="link" id="reset"><i data-lucide="rotate-ccw"></i>Reset</button>
           </div>
           <small id="error" role="alert"></small>
           <div id="total" aria-live="polite">
@@ -363,7 +367,7 @@
           </div>
           <div class="row">
             <button class="link" id="fuelExample">Try an example</button>
-            <button class="link" id="fuelReset"><i data-i="reset"></i>Reset</button>
+            <button class="link" id="fuelReset"><i data-lucide="rotate-ccw"></i>Reset</button>
           </div>
           <small id="fuelError" role="alert"></small>
           <div id="fuelResults" aria-live="polite">
@@ -373,7 +377,7 @@
             <div class="row"><span>Exchange rate</span><b id="fuelRate">Loading…</b></div>
             <div class="row"><span>Estimated full tank range</span><b id="range">—</b></div>
           </div>
-          <button class="primary" id="saveTrip" disabled>Save trip</button>
+          <button class="primary" id="saveTrip" disabled><i data-lucide="save"></i>Save trip</button>
           <small id="saveHint">Saved trips stay in this browser.</small>
           <div id="tripSummary" hidden>
             <div class="row" aria-live="polite">
@@ -387,13 +391,13 @@
         </section>
       </article>
       <footer>
-        <span id="note"><i data-i="shield"></i>Your password stays on this device</span
-        ><button id="help"><i data-i="info"></i>How it works</button>
+        <span id="note"><i data-lucide="shield-check"></i>Your password stays on this device</span
+        ><button id="help"><i data-lucide="info"></i>How it works</button>
       </footer>
       <div id="toast" role="status"></div>
     </main>
     <dialog>
-      <button id="close" aria-label="Close">×</button>
+      <button id="close" aria-label="Close"><i data-lucide="x"></i></button>
       <h2>How it works</h2>
       <div id="details"></div>
     </dialog>
