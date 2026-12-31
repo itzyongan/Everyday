@@ -127,9 +127,9 @@ nav .tool-links .tool-link:is(:hover, :focus-visible, [aria-current]) {
   border-bottom-color: var(--line);
 }
 :root:not(.dark) .tool-links { background-color: var(--surface); }
-:root:not(.dark) #passLink i { color: var(--green); }
-:root:not(.dark) #sugarLink i { color: var(--purple); }
-:root:not(.dark) #fuelLink i { color: var(--amber); }
+#passLink i { color: var(--green); }
+#sugarLink i { color: var(--purple); }
+#fuelLink i { color: var(--amber); }
 
 /* Paint the top inset and header together when the mobile theme changes. */
 @media (max-width: 860px), (pointer: coarse) {

@@ -28,6 +28,9 @@
 }
 :root.dark {
   color-scheme: dark;
+  --green: #6cdcb0;
+  --purple: #c1adff;
+  --amber: #ffb765;
   --bg: #000;
   --surface: #0a0a0a;
   --text: #ededed;

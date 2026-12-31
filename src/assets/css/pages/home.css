@@ -65,22 +65,21 @@
 .security {
   --wash: #def2ea;
   --dot: #42846429;
-  --ink: #177957;
+  --ink: var(--green);
 }
 .nutrition {
   --wash: #ece8fc;
   --dot: #705bac2e;
-  --ink: #65539d;
+  --ink: var(--purple);
 }
 .travel {
   --wash: #ffedd7;
   --dot: #a56a292e;
-  --ink: #cb7118;
+  --ink: var(--amber);
 }
 .dark .travel {
   --wash: #382b20;
   --dot: #ffc68a38;
-  --ink: #ffb765;
 }
 .travel svg {
   color: var(--ink);
@@ -88,12 +87,10 @@
 .dark .security {
   --wash: #19312c;
   --dot: #7adcb636;
-  --ink: #6cdcb0;
 }
 .dark .nutrition {
   --wash: #2b2740;
   --dot: #bfa9ff38;
-  --ink: #c4b2ff;
 }
 .sample {
   background: var(--surface);
@@ -172,6 +169,7 @@
 }
 .tool-card-title i,
 .tool-card-title svg {
+  color: var(--muted);
   width: 22px;
   height: 22px;
 }
@@ -211,9 +209,6 @@
 .tool-shortcuts a:first-child { color: var(--green); rotate: -7deg; }
 .tool-shortcuts a:nth-child(2) { color: var(--purple); rotate: 4deg; }
 .tool-shortcuts a:last-child { color: var(--amber); rotate: -4deg; }
-.dark .tool-shortcuts a:first-child { color: #6cdcb0; }
-.dark .tool-shortcuts a:nth-child(2) { color: #c1adff; }
-.dark .tool-shortcuts a:last-child { color: #ffb765; }
 .tool-shortcuts a:is(:hover, :focus-visible, :active) {
   background: var(--hover);
   border-color: currentColor;
@@ -424,7 +419,6 @@
     linear-gradient(125deg, #ffffff52, transparent);
   background-size: 16px 16px, cover;
 }
-:root:not(.dark) .tool-card-title i { color: var(--muted); }
 :root:not(.dark) .home-actions a { box-shadow: 0 2px 4px #1720300c; }
 :root:not(.dark) .home-actions a:first-child,
 :root:not(.dark) .support a { color: white; }

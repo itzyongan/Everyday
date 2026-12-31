@@ -1,4 +1,4 @@
-#directory section { scroll-margin-top: 76px; }
+#directory section { scroll-margin-top: calc(76px + env(safe-area-inset-top, 0px)); }
 #directory {
   width: min(1020px, 90%);
   margin: clamp(40px, 7vw, 90px) auto 40px;
@@ -36,9 +36,22 @@
   font-weight: 450;
   line-height: 1.5;
 }
-#directory .entries a:hover { background: var(--hover); border-color: var(--control); }
+#security { --accent: var(--green); }
+#nutrition { --accent: var(--purple); }
+#travel { --accent: var(--amber); }
+#directory .entries i:first-child {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+#directory .entries a:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--surface));
+}
 #directory .entries strong { display: block; font-size: 16px; color: var(--text); }
-#directory .entries i:first-child { color: var(--text); }
 #directory .entries a[hidden], #directory section[hidden] { display: none; }
 #directory #matches:not(:empty) { margin: 0 0 16px; font-size: 14px; }
 @media (max-width: 760px) {
@@ -48,21 +61,4 @@
   #directory .field { margin: 32px 0 48px; }
   #directory section:not([hidden]) { grid-template-columns: 1fr; gap: 16px; padding: 24px 0; }
   #directory .entries a { padding: 14px; gap: 10px; }
-}
-
-:root:not(.dark) #security { --accent: var(--green); }
-:root:not(.dark) #nutrition { --accent: var(--purple); }
-:root:not(.dark) #travel { --accent: var(--amber); }
-:root:not(.dark) #directory .entries i:first-child {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 10%, white);
-}
-:root:not(.dark) #directory .entries a:hover {
-  background: white;
-  border-color: color-mix(in srgb, var(--accent) 50%, white);
 }
