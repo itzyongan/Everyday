@@ -1,5 +1,39 @@
 /* Motion is optional. Keep controls usable throughout each transition. */
 @media (prefers-reduced-motion: no-preference) {
+  /* Ease into brighter surfaces more gradually. Only active on manual switches. */
+  :root.theme-changing { --theme-duration: 560ms; }
+  :root.theme-changing.dark { --theme-duration: 360ms; }
+  /* Capture the entire viewport in its final colors, including the sticky header. */
+  :root.theme-changing::view-transition-group(root),
+  :root.theme-changing::view-transition-old(root),
+  :root.theme-changing::view-transition-new(root) {
+    animation-duration: var(--theme-duration);
+    animation-timing-function: ease-in-out;
+  }
+
+  /* Animate the icon separately so the full-page fade doesn't hide its motion. */
+  #theme i { view-transition-name: theme-icon; }
+  :root.snapshot::view-transition-old(theme-icon) { display: none; }
+  :root.snapshot::view-transition-new(theme-icon) {
+    animation: icon-in 180ms ease-out;
+  }
+
+  /* Per-element fallback for browsers without view transitions. */
+  :root.theme-changing,
+  :root.theme-changing *,
+  :root.theme-changing *::before,
+  :root.theme-changing *::after {
+    transition-property: background-color, color, border-color, box-shadow, fill, stroke !important;
+    transition-duration: var(--theme-duration) !important;
+    transition-timing-function: ease-in-out !important;
+  }
+  :root.theme-changing.snapshot,
+  :root.theme-changing.snapshot *,
+  :root.theme-changing.snapshot *::before,
+  :root.theme-changing.snapshot *::after {
+    transition: none !important;
+  }
+
   #tools article > section {
     animation: settle 300ms cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -42,7 +76,8 @@
       box-shadow: none;
     }
   }
-  #theme svg,
+  /* Only animate the live SVG when there is no animated snapshot. */
+  :root.theme-changing:not(.snapshot) #theme svg,
   #eye svg {
     animation: icon-in 180ms ease-out;
   }

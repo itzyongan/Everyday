@@ -50,9 +50,31 @@ applyTheme();
 document.addEventListener("DOMContentLoaded", () => {
   button = document.getElementById("theme");
   applyTheme();
+  let transitionTimer;
+  let activeTransition;
   button.onclick = () => {
-    preference = document.documentElement.classList.contains("dark") ? "light" : "dark";
-    applyTheme();
+    const root = document.documentElement;
+    preference = preference === "light" ? "dark" : "light";
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      activeTransition?.skipTransition();
+      applyTheme();
+    } else if (document.startViewTransition) {
+      const transition = document.startViewTransition(() => {
+        root.classList.add("theme-changing", "snapshot");
+        applyTheme();
+      });
+      activeTransition = transition;
+      transition.finished.then(() => {
+        if (activeTransition !== transition) return;
+        activeTransition = null;
+        root.classList.remove("theme-changing", "snapshot");
+      });
+    } else {
+      root.classList.add("theme-changing");
+      clearTimeout(transitionTimer);
+      transitionTimer = setTimeout(() => root.classList.remove("theme-changing"), 600);
+      applyTheme();
+    }
     try {
       localStorage.setItem(preferenceKey, preference);
     } catch {}
