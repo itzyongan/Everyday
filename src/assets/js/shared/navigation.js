@@ -97,6 +97,13 @@ document.addEventListener("click", (event) => {
   const link = event.target.closest("a");
   if (!link || event.defaultPrevented ||
       event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (link.getAttribute("href") === "#tool-previews") {
+    event.preventDefault();
+    const previews = $("tool-previews");
+    previews.focus({ preventScroll: true });
+    previews.scrollIntoView({ block: "start" });
+    return;
+  }
   if (link.hasAttribute("data-faq")) {
     if (faq) {
       event.preventDefault();

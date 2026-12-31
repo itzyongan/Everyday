@@ -44,6 +44,7 @@
 }
 
 .tool-grid {
+  scroll-margin-top: calc(84px + env(safe-area-inset-top, 0px));
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;

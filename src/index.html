@@ -63,11 +63,11 @@
     <script src="/assets/js/shared/theme.js?v=5"></script>
     <link rel="stylesheet" href="/assets/css/shared/base.css?v=62" />
     <link rel="stylesheet" href="/assets/css/shared/layout.css?v=62" />
-    <link rel="stylesheet" href="/assets/css/pages/home.css?v=62" />
+    <link rel="stylesheet" href="/assets/css/pages/home.css?v=63" />
     <link rel="stylesheet" href="/assets/css/shared/motion.css?v=65" />
     <script defer src="/assets/vendor/lucide/icons.js?v=45"></script>
     <script defer src="/assets/js/shared/ui.js?v=40"></script>
-    <script defer src="/assets/js/shared/navigation.js?v=61"></script>
+    <script defer src="/assets/js/shared/navigation.js?v=62"></script>
   </head>
   <body>
     <!-- header -->
@@ -80,10 +80,10 @@
       <h1>Simple tools for daily life.</h1>
       <p>Free to use, right in your browser. No account required.</p>
       <div class="home-actions">
-        <a href="/tools/">Explore tools</a>
+        <a href="#tool-previews">Explore tools</a>
         <a href="https://discord.gg/TTAgYjXmkh" target="_blank" rel="noopener noreferrer">Join Discord</a>
       </div>
-      <div class="tool-grid">
+      <div class="tool-grid" id="tool-previews" tabindex="-1">
         <a class="tool-card" href="/password-strength-checker/">
           <span class="preview security" aria-hidden="true">
             <span class="sample password-sample">
