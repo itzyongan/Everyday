@@ -47,6 +47,15 @@ for (const link of document.querySelectorAll(".product")) {
   };
 }
 
+// Reveal the FAQ before the browser follows the fragment from a tool view.
+document.querySelector('#siteNav a[href="#faq"]').addEventListener("click", (event) => {
+  if (currentView === "home" || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  history.pushState({ view: "home" }, "", "#faq");
+  showView("home");
+  $("faq").scrollIntoView();
+});
+
 function openShortcut() {
   const hash = location.hash.slice(1);
   if (Object.hasOwn(tabs, hash)) {

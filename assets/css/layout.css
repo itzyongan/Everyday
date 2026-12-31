@@ -56,61 +56,72 @@ nav > a i, nav > a svg { width: 15px; height: 15px; }
 nav summary {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   cursor: pointer;
   list-style: none;
 }
 nav summary::-webkit-details-marker { display: none; }
-nav summary::after {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: translateY(-2px) rotate(45deg);
-}
-nav details[open] summary::after { transform: translateY(1px) rotate(225deg); }
-nav summary::after { transition: transform .15s; }
+nav summary i, nav summary svg { width: 15px; height: 15px; }
+details[open] > summary [data-lucide="chevron-down"] { transform: rotate(180deg); }
 .dark header:has(#toolMenu[open]) {
   background: var(--bg);
-  border-bottom-color: transparent;
+  border-bottom-color: var(--line);
 }
 .tool-links {
   position: fixed;
   inset: 100% 0 auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px 28px;
-  padding: 12px max(4%, (100% - 1120px) / 2) 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding: 24px max(4%, (100% - 1120px) / 2);
   background: var(--bg);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 16px 28px #0002;
-  clip-path: inset(0 0 -60px);
+  box-shadow: 0 24px 60px -24px #0009;
+  clip-path: inset(0 0 -90px);
   max-height: calc(100dvh - 64px);
-  overflow: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
-.tool-links button,
 .tool-links a {
-  height: auto;
-  min-height: 40px;
   width: fit-content;
-  gap: 12px;
-  font-size: 15px;
+  min-height: 0;
+  height: auto;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
 }
-.tool-links button i { color: var(--text); }
-.tool-links a { gap: 6px; font-weight: 600; }
 .tool-links a i, .tool-links a svg {
   width: 14px;
   height: 14px;
   color: var(--muted);
 }
-.tool-links a:hover i { transform: translateX(3px); }
+.tool-links a:hover i { transform: translateX(2px); }
+.tool-links button {
+  justify-content: flex-start;
+  gap: 10px;
+  width: calc(100% + 16px);
+  height: auto;
+  min-height: 32px;
+  padding: 6px 8px;
+  margin: 6px -8px 0;
+  font-size: 13px;
+  font-weight: 400;
+  transition: color .12s, background-color .12s;
+}
+.tool-links button i, .tool-links button svg { width: 15px; height: 15px; }
+nav .tool-links button:is(:hover, :focus-visible, [aria-current]) {
+  background: var(--hover);
+  color: var(--text);
+}
 .tool-links .all-tools {
   grid-column: 1 / -1;
   width: 100%;
   justify-content: flex-start;
   border-top: 1px solid var(--line);
-  padding-block: 10px 4px;
+  padding-top: 16px;
+  font-size: 13px;
+  font-weight: 500;
 }
 #menuToggle { display: none; }
 #menuToggle, #theme {
@@ -136,54 +147,62 @@ nav summary::after { transition: transform .15s; }
 :root:not(.dark) #sugarLink i { color: var(--purple); }
 :root:not(.dark) #fuelLink i { color: var(--amber); }
 
-@media (max-width: 760px) {
+@media (max-width: 860px) {
+  html:has(#menuToggle[aria-expanded="true"]) { overflow: hidden; }
   header { padding: 0 4%; }
   #theme { margin-left: auto; order: 1; }
   #menuToggle { display: flex; order: 2; margin-left: 8px; }
-  #menuToggle span, #menuToggle span::after {
-    display: block;
-    width: 16px;
-    height: 2px;
-    border-radius: 2px;
-    background: currentColor;
-    transform: translateY(-3px);
-  }
-  #menuToggle span::after { content: ""; transform: translateY(6px); }
-  #menuToggle[aria-expanded="true"] span { transform: rotate(45deg); }
-  #menuToggle[aria-expanded="true"] span::after { transform: rotate(90deg); }
+  #menuToggle[aria-expanded="false"] [data-lucide="x"],
+  #menuToggle[aria-expanded="true"] [data-lucide="menu"] { display: none; }
   #menuToggle[aria-expanded="false"] + nav { display: none; }
   nav {
     display: block;
     inset: 100% 0 auto;
     width: auto;
     transform: none;
-    height: auto;
-    max-height: calc(100dvh - 64px);
-    overflow: auto;
+    height: calc(100dvh - 64px);
+    overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--bg);
-    padding: 8px 5% 22px;
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 16px 24px #0002;
+    padding: 8px 5% calc(40px + env(safe-area-inset-bottom));
   }
-  nav > button, nav > a, nav summary {
-    width: 100%;
-    justify-content: flex-start;
-    height: 48px;
-    font-size: 16px;
-  }
-  nav summary { justify-content: space-between; }
   #toolMenu { height: auto; }
+  #toolMenu summary { display: none; }
   .tool-links {
     position: static;
-    transform: none;
-    width: 100%;
     grid-template-columns: 1fr;
-    padding: 0 12px 12px;
-    gap: 10px;
+    padding: 0;
+    gap: 0;
     max-height: none;
+    overflow: visible;
     box-shadow: none;
+    clip-path: none;
+    border: none;
   }
+  .tool-links > div {
+    padding: 16px 0 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .tool-links > div a {
+    color: var(--muted);
+    font: 500 12px ui-monospace, monospace;
+  }
+  .tool-links button {
+    min-height: 44px;
+    margin-top: 4px;
+    font-size: 16px;
+    gap: 12px;
+  }
+  nav > a, .tool-links .all-tools {
+    justify-content: space-between;
+    height: auto;
+    padding: 16px 0;
+    font-size: 17px;
+    color: var(--text);
+    border-top: none;
+    border-bottom: 1px solid var(--line);
+  }
+  :root:not(.dark) nav { background: var(--surface); }
 }
 
 /* Footer */
@@ -219,7 +238,7 @@ nav summary::after { transition: transform .15s; }
   border-radius: 9px;
   padding: 9px;
 }
-.social-links svg { width: 20px; height: 20px; color: inherit; }
+.social-links i, .social-links svg { width: 20px; height: 20px; color: inherit; }
 .copyright {
   grid-column: 1 / -1;
   border-top: 1px solid var(--line);

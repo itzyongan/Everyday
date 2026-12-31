@@ -1,18 +1,28 @@
 const toolMenu = $("toolMenu");
 const toolTrigger = toolMenu.querySelector("summary");
 const menuToggle = $("menuToggle");
-const mobileNav = matchMedia("(max-width: 760px)");
+const mobileNav = matchMedia("(max-width: 860px)");
 const header = document.querySelector("header");
+const navigation = $("siteNav");
+const toolLinks = toolMenu.querySelector(".tool-links");
+const hoverNav = matchMedia("(hover: hover) and (pointer: fine)");
 let closeTimer;
+let mousePress = false;
 
 function closeNavigation() {
   clearTimeout(closeTimer);
   toolMenu.open = false;
   menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "Menu");
 }
 menuToggle.onclick = () => {
   if (menuToggle.getAttribute("aria-expanded") === "true") closeNavigation();
-  else menuToggle.setAttribute("aria-expanded", "true");
+  else {
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.setAttribute("aria-label", "Close menu");
+    toolMenu.open = true;
+    navigation.scrollTop = 0;
+  }
 };
 mobileNav.addEventListener("change", closeNavigation);
 function updateHeader() {
@@ -21,46 +31,50 @@ function updateHeader() {
 window.addEventListener("scroll", updateHeader, { passive: true });
 updateHeader();
 
-toolMenu.onpointerenter = (event) => {
-  if (mobileNav.matches || event.pointerType !== "mouse") return;
-  clearTimeout(closeTimer);
-  toolMenu.open = true;
-};
-toolMenu.onpointerleave = (event) => {
-  if (mobileNav.matches || event.pointerType !== "mouse") return;
-  closeTimer = setTimeout(() => {
-    if (!toolMenu.querySelector(".tool-links").contains(document.activeElement)) toolMenu.open = false;
-  }, 150);
-};
+for (const area of [toolTrigger, toolLinks]) {
+  area.onpointerenter = (event) => {
+    if (mobileNav.matches || !hoverNav.matches || event.pointerType !== "mouse") return;
+    clearTimeout(closeTimer);
+    toolMenu.open = true;
+  };
+  area.onpointerleave = (event) => {
+    if (mobileNav.matches || !hoverNav.matches || event.pointerType !== "mouse") return;
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => {
+      if (!toolLinks.matches(":focus-within")) toolMenu.open = false;
+    }, 140);
+  };
+}
+toolTrigger.onpointerdown = (event) => { mousePress = event.pointerType === "mouse"; };
 toolTrigger.onclick = (event) => {
-  if (!mobileNav.matches && event.pointerType === "mouse") {
+  clearTimeout(closeTimer);
+  if (mousePress && event.detail) {
     event.preventDefault();
     toolMenu.open = true;
   }
+  mousePress = false;
 };
 toolTrigger.onkeydown = (event) => {
   if (event.key !== "ArrowDown") return;
   event.preventDefault();
+  clearTimeout(closeTimer);
   toolMenu.open = true;
-  $("passLink").focus();
+  toolLinks.querySelector("a").focus();
 };
 for (const event of ["pointerdown", "focusin"]) {
   document.addEventListener(event, ({ target }) => {
-    if (!toolMenu.contains(target)) toolMenu.open = false;
-    if (!$("siteNav").contains(target) && !menuToggle.contains(target)) closeNavigation();
+    if (mobileNav.matches ? !navigation.contains(target) && !menuToggle.contains(target)
+                          : !toolMenu.contains(target)) closeNavigation();
   });
 }
 document.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape") return;
-  if (toolMenu.open) {
-    toolMenu.open = false;
-    toolTrigger.focus();
-  } else if (menuToggle.getAttribute("aria-expanded") === "true") {
-    closeNavigation();
-    menuToggle.focus();
-  }
+  if (event.key !== "Escape" || !toolMenu.open) return;
+  closeNavigation();
+  (mobileNav.matches ? menuToggle : toolTrigger).focus();
 });
-for (const link of $("siteNav").querySelectorAll("a")) link.onclick = closeNavigation;
+navigation.addEventListener("click", (event) => {
+  if (event.target.closest("a, button")) closeNavigation();
+});
 window.addEventListener("pageshow", closeNavigation);
 if (location.protocol === "file:") {
   for (const link of document.querySelectorAll('a[href^="tools/"], a[href="../tools/"]')) link.href = link.href.replace("/tools/", "/tools/index.html");

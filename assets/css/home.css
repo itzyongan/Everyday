@@ -35,7 +35,6 @@
   color: var(--bg);
   background: var(--text);
 }
-.home-actions i { transform: rotate(90deg); }
 .home-actions a:hover { opacity: .82; }
 
 .products {
@@ -258,13 +257,9 @@
   padding: 18px 0;
 }
 .questions summary::-webkit-details-marker { display: none; }
-.questions summary::after {
-  content: "+";
-  font-size: 22px;
-  color: var(--muted);
-  line-height: 1;
-}
-.questions details[open] summary::after { content: "−"; }
+.questions summary i { color: var(--muted); }
+.questions details[open] [data-lucide="plus"],
+.questions details:not([open]) [data-lucide="minus"] { display: none; }
 .questions details:first-child summary { padding-top: 7px; }
 .questions p { margin: -3px 24px 20px 0; }
 .support {
@@ -278,7 +273,7 @@
   padding: 48px;
   border-radius: 12px;
   border: 1px solid var(--line);
-  background: linear-gradient(105deg, #fff 45%, #fff1f6);
+  background: linear-gradient(105deg, #fff 45%, #fafafa);
 }
 .dark .support { background: var(--surface); }
 .support::before {
@@ -286,18 +281,18 @@
   position: absolute;
   z-index: -1;
   inset: 0 0 0 40%;
-  background: url("../icons/support-grid.svg") right center repeat;
-  mask-image: linear-gradient(to right, transparent, #000 45%);
+  background: url("../icons/support-grid.svg?v=47") right center repeat;
+  mask-image: linear-gradient(to right, transparent, #000 100%);
   opacity: .2;
 }
-.dark .support::before { opacity: .8; }
-:root:not(.dark) .support { border-color: #e0d9e3; }
+.dark .support::before {
+  background-image: url("../icons/support-grid.svg?v=47#dark");
+  opacity: .85;
+}
 :root:not(.dark) .support p { color: var(--muted); }
 :root:not(.dark) .support::before {
   left: max(46%, 535px);
-  opacity: .56;
-  filter: saturate(1.8);
-  mask-image: linear-gradient(to right, transparent, #000 72%);
+  opacity: .95;
 }
 .support > i {
   display: grid;
@@ -340,7 +335,7 @@
   color: var(--bg);
   font-weight: 500;
 }
-.support a svg { width: 16px; height: 16px; fill: currentColor; }
+.support a i, .support a svg { width: 17px; height: 17px; }
 .support a:hover { opacity: .85; }
 @media (max-width: 850px) {
   .home-section { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 28px; }
@@ -348,13 +343,9 @@
 @media (max-width: 720px) {
   .support { width: calc(100vw - 40px); padding: 28px; }
   .support p { font-size: 16px; }
-  :root:not(.dark) .support::before {
-    left: 0;
-    mask-image: radial-gradient(68% 78px at top right, #000 18%, transparent);
-  }
-  .support::before {
+  :root:not(.dark) .support::before, .dark .support::before {
     inset: 0;
-    mask-image: radial-gradient(70% 60% at 100% 0, #000, transparent);
+    mask-image: radial-gradient(68% 78px at top right, #000 18%, transparent);
   }
 }
 

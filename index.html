@@ -61,17 +61,17 @@
     <meta name="twitter:image:alt" content="Everyday — Simple tools for daily life" />
     <script src="assets/js/shared/theme.js"></script>
     <link rel="stylesheet" href="assets/css/base.css?v=40" />
-    <link rel="stylesheet" href="assets/css/layout.css?v=40" />
-    <link rel="stylesheet" href="assets/css/tools.css?v=40" />
-    <link rel="stylesheet" href="assets/css/home.css?v=40" />
-    <link rel="stylesheet" href="assets/css/motion.css?v=40" />
-    <script defer src="assets/vendor/lucide/icons.js?v=40"></script>
+    <link rel="stylesheet" href="assets/css/layout.css?v=50" />
+    <link rel="stylesheet" href="assets/css/tools.css?v=45" />
+    <link rel="stylesheet" href="assets/css/home.css?v=49" />
+    <link rel="stylesheet" href="assets/css/motion.css?v=50" />
+    <script defer src="assets/vendor/lucide/icons.js?v=45"></script>
     <script defer src="assets/js/shared/ui.js?v=40"></script>
-    <script defer src="assets/js/shared/navigation.js?v=40"></script>
+    <script defer src="assets/js/shared/navigation.js?v=50"></script>
     <script defer src="assets/js/tools/password.js?v=40"></script>
     <script defer src="assets/js/tools/sugar.js?v=40"></script>
     <script defer src="assets/js/tools/fuel.js?v=40"></script>
-    <script defer src="assets/js/pages/home.js?v=40"></script>
+    <script defer src="assets/js/pages/home.js?v=51"></script>
   </head>
   <body>
     <header>
@@ -80,10 +80,10 @@
           <path d="M1 22 10 5h7L8 22zm11 0L21 5h7l-9 17z" /></svg
         >Everyday
       </button>
-      <button id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav"><span></span></button>
+      <button id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav"><i data-lucide="menu" aria-hidden="true"></i><i data-lucide="x" aria-hidden="true"></i></button>
       <nav id="siteNav" aria-label="Everyday">
         <details id="toolMenu">
-          <summary>Tools</summary>
+          <summary>Tools<i data-lucide="chevron-down" aria-hidden="true"></i></summary>
           <div class="tool-links">
             <div>
               <a href="tools/#security">Security<i data-lucide="arrow-right"></i></a>
@@ -100,8 +100,9 @@
             <a class="all-tools" href="tools/">See all tools<i data-lucide="arrow-right"></i></a>
           </div>
         </details>
+        <a href="#faq">FAQ</a>
         <a href="https://github.com/sponsors/itzyongan" target="_blank" rel="noopener noreferrer">Sponsor<i data-lucide="arrow-up-right"></i></a>
-        <a href="https://github.com/itzyongan/Everyday/issues" target="_blank" rel="noopener noreferrer">Contact<i data-lucide="arrow-up-right"></i></a>
+        <a href="https://discord.gg/TTAgYjXmkh" target="_blank" rel="noopener noreferrer">Contact<i data-lucide="arrow-up-right"></i></a>
       </nav>
       <button id="theme" aria-label="Dark mode"><i data-lucide="moon"></i></button>
     </header>
@@ -109,7 +110,7 @@
       <h1>Simple tools for daily life.</h1>
       <p>Free to use, right in your browser. No account required.</p>
       <div class="home-actions">
-        <a href="#products">Explore tools<i data-lucide="arrow-right"></i></a>
+        <a href="#products">Explore tools</a>
         <a href="https://discord.gg/TTAgYjXmkh" target="_blank" rel="noopener noreferrer">Join Discord</a>
       </div>
       <div class="products" id="products" tabindex="-1">
@@ -175,19 +176,19 @@
           </span>
         </a>
       </div>
-      <section class="home-section" aria-labelledby="faq-title">
+      <section class="home-section" id="faq" aria-labelledby="faq-title">
         <h2 id="faq-title">Common questions</h2>
-        <div class="questions" id="faq">
+        <div class="questions">
           <details>
-            <summary>Does Everyday send my password anywhere?</summary>
+            <summary>Does Everyday send my password anywhere?<i data-lucide="plus" aria-hidden="true"></i><i data-lucide="minus" aria-hidden="true"></i></summary>
             <p>The checker runs in your browser. It never saves or sends your password. To try it out, use a made-up password or generate one.</p>
           </details>
           <details>
-            <summary>How do you convert sugar to teaspoons?</summary>
+            <summary>How do you convert sugar to teaspoons?<i data-lucide="plus" aria-hidden="true"></i><i data-lucide="minus" aria-hidden="true"></i></summary>
             <p>We use about 4 grams of sugar per teaspoon. For example, 12 grams is roughly 3 teaspoons. Use the sugar calculator if your label lists sugar per 100 g or 100 ml.</p>
           </details>
           <details>
-            <summary>Where are my fuel trips saved?</summary>
+            <summary>Where are my fuel trips saved?<i data-lucide="plus" aria-hidden="true"></i><i data-lucide="minus" aria-hidden="true"></i></summary>
             <p>Saved trips stay in this browser on this device. They don’t sync across devices, and clearing site data removes them.</p>
           </details>
         </div>
@@ -197,7 +198,7 @@
         <h2 id="support-title">Support Everyday</h2>
         <p>If you find Everyday useful, your sponsorship helps keep these tools free for everyone.</p>
         <a href="https://github.com/sponsors/itzyongan" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#github-mark"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#github-mark"/></svg>
           Sponsor on GitHub
         </a>
       </section>
@@ -220,7 +221,7 @@
           </div>
         </div>
         <div>
-          <h3>Products</h3>
+          <h3>Tools</h3>
           <a href="#password">Password checker</a>
           <a href="#sugar">Sugar calculator</a>
           <a href="#fuel">Fuel calculator</a>
@@ -234,7 +235,7 @@
           <h3>Everyday</h3>
           <a href="#faq">FAQ</a>
           <a href="https://github.com/sponsors/itzyongan" target="_blank" rel="noopener noreferrer">Sponsor</a>
-          <a href="https://github.com/itzyongan/Everyday/issues" target="_blank" rel="noopener noreferrer">Contact</a>
+          <a href="https://discord.gg/TTAgYjXmkh" target="_blank" rel="noopener noreferrer">Contact</a>
         </div>
         <div class="copyright">© 2026 Everyday</div>
       </footer>
@@ -387,7 +388,7 @@
               <b>Overall average</b><strong id="tripAverage"></strong>
             </div>
             <details id="tripHistory">
-              <summary id="tripCount"></summary>
+              <summary><span id="tripCount"></span><i data-lucide="chevron-down" aria-hidden="true"></i></summary>
               <div id="tripList"></div>
             </details>
           </div>
