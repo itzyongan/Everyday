@@ -3,8 +3,9 @@ header {
   position: sticky;
   top: 0;
   z-index: 5;
-  height: 64px;
-  padding: 0 max(4%, (100% - 1120px) / 2);
+  --header-height: calc(64px + env(safe-area-inset-top, 0px));
+  height: var(--header-height);
+  padding: env(safe-area-inset-top, 0px) max(4%, (100% - 1120px) / 2) 0;
   border-bottom: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: blur(16px);
@@ -74,7 +75,7 @@ details[open] > summary [data-lucide="chevron-down"] { transform: rotate(180deg)
   border-bottom: 1px solid var(--line);
   box-shadow: 0 24px 60px -24px #0009;
   clip-path: inset(0 0 -90px);
-  max-height: calc(100dvh - 64px);
+  max-height: calc(100dvh - var(--header-height));
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -130,9 +131,22 @@ nav .tool-links .tool-link:is(:hover, :focus-visible, [aria-current]) {
 :root:not(.dark) #sugarLink i { color: var(--purple); }
 :root:not(.dark) #fuelLink i { color: var(--amber); }
 
+/* Paint the top inset and header together when the mobile theme changes. */
+@media (max-width: 860px), (pointer: coarse) {
+  :root.dark header, :root:not(.dark) header {
+    background: var(--bg);
+    backdrop-filter: none;
+    contain: layout;
+    transition: none;
+  }
+}
+
 @media (max-width: 860px) {
   html:has(#menuToggle[aria-expanded="true"]) { overflow: hidden; }
-  header { padding: 0 20px; }
+  header {
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
   #theme { margin-left: auto; order: 1; }
   #menuToggle { display: flex; order: 2; margin-left: 8px; }
   #menuToggle path { transform-origin: 12px 12px; }
@@ -150,7 +164,7 @@ nav .tool-links .tool-link:is(:hover, :focus-visible, [aria-current]) {
     inset: 100% 0 auto;
     width: auto;
     transform: none;
-    height: calc(100dvh - 63px);
+    height: calc(100dvh - var(--header-height) + 1px);
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--bg);
