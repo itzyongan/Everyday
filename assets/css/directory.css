@@ -42,6 +42,10 @@
 #directory .entries a[hidden], #directory section[hidden] { display: none; }
 #directory #matches:not(:empty) { margin: 0 0 16px; font-size: 14px; }
 @media (max-width: 760px) {
+  #directory { width: calc(100% - 40px); margin: 72px auto 0; }
+  #directory h1 { font-size: 40px; font-weight: 600; line-height: 1.04; letter-spacing: -.035em; }
+  #directory > p { font-size: 16px; margin-top: 24px; }
+  #directory .field { margin: 32px 0 48px; }
   #directory section:not([hidden]) { grid-template-columns: 1fr; gap: 16px; padding: 24px 0; }
   #directory .entries a { padding: 14px; gap: 10px; }
 }

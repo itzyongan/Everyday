@@ -61,9 +61,9 @@
     <meta name="twitter:image:alt" content="Everyday — Simple tools for daily life" />
     <script src="assets/js/shared/theme.js"></script>
     <link rel="stylesheet" href="assets/css/base.css?v=40" />
-    <link rel="stylesheet" href="assets/css/layout.css?v=50" />
+    <link rel="stylesheet" href="assets/css/layout.css?v=52" />
     <link rel="stylesheet" href="assets/css/tools.css?v=45" />
-    <link rel="stylesheet" href="assets/css/home.css?v=49" />
+    <link rel="stylesheet" href="assets/css/home.css?v=52" />
     <link rel="stylesheet" href="assets/css/motion.css?v=50" />
     <script defer src="assets/vendor/lucide/icons.js?v=45"></script>
     <script defer src="assets/js/shared/ui.js?v=40"></script>
@@ -71,7 +71,7 @@
     <script defer src="assets/js/tools/password.js?v=40"></script>
     <script defer src="assets/js/tools/sugar.js?v=40"></script>
     <script defer src="assets/js/tools/fuel.js?v=40"></script>
-    <script defer src="assets/js/pages/home.js?v=51"></script>
+    <script defer src="assets/js/pages/home.js?v=52"></script>
   </head>
   <body>
     <header>
@@ -107,6 +107,11 @@
       <button id="theme" aria-label="Dark mode"><i data-lucide="moon"></i></button>
     </header>
     <main id="home" tabindex="-1">
+      <div class="mobile-shortcuts" role="group" aria-label="Quick access">
+        <a href="#password" aria-label="Password checker"><i data-lucide="lock"></i></a>
+        <a href="#sugar" aria-label="Sugar calculator"><i data-lucide="box"></i></a>
+        <a href="#fuel" aria-label="Fuel calculator"><i data-lucide="fuel"></i></a>
+      </div>
       <h1>Simple tools for daily life.</h1>
       <p>Free to use, right in your browser. No account required.</p>
       <div class="home-actions">

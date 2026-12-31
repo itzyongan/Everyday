@@ -149,7 +149,7 @@ nav .tool-links button:is(:hover, :focus-visible, [aria-current]) {
 
 @media (max-width: 860px) {
   html:has(#menuToggle[aria-expanded="true"]) { overflow: hidden; }
-  header { padding: 0 4%; }
+  header { padding: 0 20px; }
   #theme { margin-left: auto; order: 1; }
   #menuToggle { display: flex; order: 2; margin-left: 8px; }
   #menuToggle[aria-expanded="false"] [data-lucide="x"],
@@ -160,11 +160,11 @@ nav .tool-links button:is(:hover, :focus-visible, [aria-current]) {
     inset: 100% 0 auto;
     width: auto;
     transform: none;
-    height: calc(100dvh - 64px);
+    height: calc(100dvh - 63px);
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--bg);
-    padding: 8px 5% calc(40px + env(safe-area-inset-bottom));
+    padding: 8px 20px calc(40px + env(safe-area-inset-bottom));
   }
   #toolMenu { height: auto; }
   #toolMenu summary { display: none; }
@@ -254,8 +254,11 @@ nav .tool-links button:is(:hover, :focus-visible, [aria-current]) {
   .home-footer {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     font-size: 14px;
-    margin-top: 44px;
-    padding-top: 30px;
+    margin-top: 96px;
+    padding-top: 48px;
+    gap: 36px 24px;
   }
-  .home-footer a { min-height: 40px; }
+  .home-footer h3 { margin-bottom: 6px; }
+  .home-footer a { min-height: 38px; font-size: 15px; }
+  .copyright { padding: 20px 0 calc(32px + env(safe-area-inset-bottom)); }
 }

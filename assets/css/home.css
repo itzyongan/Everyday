@@ -193,39 +193,69 @@
     transform: scale(0.85);
   }
 }
+.mobile-shortcuts { display: none; }
 @media (max-width: 760px) {
   #home {
-    width: min(460px, 90%);
-    margin: clamp(24px, 4svh, 38px) auto 20px;
+    width: calc(100% - 40px);
+    margin: 72px auto 0;
   }
+  .mobile-shortcuts {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .mobile-shortcuts a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .mobile-shortcuts i, .mobile-shortcuts svg { width: 22px; height: 22px; }
+  .mobile-shortcuts a:first-child { color: var(--green); rotate: -7deg; }
+  .mobile-shortcuts a:nth-child(2) { color: var(--purple); rotate: 4deg; }
+  .mobile-shortcuts a:last-child { color: var(--amber); rotate: -4deg; }
+  .dark .mobile-shortcuts a:first-child { color: #6cdcb0; }
+  .dark .mobile-shortcuts a:nth-child(2) { color: #c1adff; }
+  .dark .mobile-shortcuts a:last-child { color: #ffb765; }
+  .mobile-shortcuts a:active { background: var(--hover); }
   #home h1 {
-    font-size: clamp(32px, 9.4vw, 40px);
+    max-width: 20ch;
+    margin-inline: auto;
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -.035em;
   }
   #home > p {
-    font-size: 15px;
-    margin: 10px auto 0;
-    max-width: 30ch;
+    font-size: 16px;
+    margin: 24px auto 0;
+    max-width: 36rem;
+  }
+  .home-actions { gap: 12px; margin-top: 32px; }
+  .home-actions a {
+    min-height: 40px;
+    padding: 0 clamp(10px, 4vw, 16px);
+    font-size: 14px;
+    font-weight: 500;
   }
   .products {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin-top: 24px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 48px;
   }
-  .preview {
-    height: clamp(100px, 13.5svh, 132px);
-  }
-  .sample {
-    transform: scale(0.8);
-  }
-  .product-copy {
-    text-wrap: balance;
-    font-size: 14px;
-    padding: 14px 18px 16px;
-  }
-  .product-title {
-    font-size: 20px;
-    margin-bottom: 4px;
-  }
+  .preview { height: clamp(144px, 46vw, 220px); }
+  .product-copy { font-size: 15px; padding: 20px 22px 24px; }
+  .product-title { font-size: 21px; margin-bottom: 6px; }
+  #home .home-section { margin-top: 96px; gap: 32px; }
+  #home .support { width: 100%; margin-top: 96px; padding: 28px; }
+}
+@media (max-width: 359px) {
+  #home h1 { font-size: 36px; }
+  .sample { transform: scale(.85); }
 }
 
 .home-section {

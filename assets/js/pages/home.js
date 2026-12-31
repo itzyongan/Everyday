@@ -39,7 +39,7 @@ for (const [name, tab] of Object.entries(tabs)) tab.onclick = () => {
   if (name === "home") window.scrollTo(0, 0);
   else $("tools").focus({ preventScroll: true });
 };
-for (const link of document.querySelectorAll(".product")) {
+for (const link of document.querySelectorAll(".product, .mobile-shortcuts a")) {
   link.onclick = (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
