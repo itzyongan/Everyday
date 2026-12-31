@@ -201,7 +201,7 @@ footer {
 }
 
 /* Light surfaces and controls */
-:root:not(.dark) :is(article, .product, .support, #directory .entries a) {
+:root:not(.dark) :is(article, .tool-card, .support, #directory .entries a) {
   box-shadow: var(--card-shadow);
 }
 :root:not(.dark) .field {

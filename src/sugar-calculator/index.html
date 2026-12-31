@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src https://apigasoline.cambodroid.top https://open.er-api.com; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <link
+      rel="apple-touch-icon"
+      id="touchIcon"
+      sizes="180x180"
+      href="/assets/icons/light/apple-touch-icon.png?v=14"
+    />
+    <meta name="apple-mobile-web-app-title" content="Everyday" />
+    <link
+      rel="icon"
+      type="image/png"
+      id="pngIcon"
+      sizes="64x64"
+      href="/assets/icons/light/tab.png"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      id="tabIcon"
+      sizes="any"
+      href="/assets/icons/light/tab.svg"
+    />
+    <link rel="manifest" href="/assets/icons/manifest.webmanifest" />
+    <link rel="canonical" href="https://everydayx.pages.dev/sugar-calculator/" />
+    <title>Sugar calculator | Everyday</title>
+    <meta name="description" content="Calculate sugar per serving using the nutrition label." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Everyday" />
+    <meta property="og:url" content="https://everydayx.pages.dev/sugar-calculator/" />
+    <meta property="og:title" content="Sugar calculator | Everyday" />
+    <meta property="og:description" content="Calculate sugar per serving using the nutrition label." />
+    <meta property="og:image" content="https://everydayx.pages.dev/assets/preview.png" />
+    <meta property="og:image:secure_url" content="https://everydayx.pages.dev/assets/preview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Everyday — Simple tools for daily life" />
+    <!-- Shared fallback documented at https://yoast.com/help/fb-app-id-warnings/ -->
+    <meta property="fb:app_id" content="966242223397117" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sugar calculator | Everyday" />
+    <meta name="twitter:description" content="Calculate sugar per serving using the nutrition label." />
+    <meta name="twitter:image" content="https://everydayx.pages.dev/assets/preview.png" />
+    <meta name="twitter:image:alt" content="Everyday — Simple tools for daily life" />
+    <script src="/assets/js/shared/theme.js?v=2"></script>
+    <link rel="stylesheet" href="/assets/css/shared/base.css?v=60" />
+    <link rel="stylesheet" href="/assets/css/shared/layout.css?v=60" />
+    <link rel="stylesheet" href="/assets/css/tools/tools.css?v=60" />
+    <link rel="stylesheet" href="/assets/css/shared/motion.css?v=60" />
+    <script defer src="/assets/vendor/lucide/icons.js?v=45"></script>
+    <script defer src="/assets/js/shared/ui.js?v=40"></script>
+    <script defer src="/assets/js/shared/navigation.js?v=61"></script>
+    <script defer src="/assets/js/tools/sugar.js?v=60"></script>
+    <script defer src="/assets/js/pages/tool.js?v=1"></script>
+  </head>
+  <body>
+    <!-- header -->
+    <main id="tools">
+      <h1>Sugar calculator</h1>
+      <p>Calculate sugar per serving using the nutrition label.</p>
+      <article>
+        <section id="sugarPanel">
+          <div class="types">
+            <button id="drink" aria-pressed="true"><i data-lucide="cup-soda"></i>Drink</button
+            ><button id="food" aria-pressed="false"><i data-lucide="apple"></i>Food</button>
+          </div>
+          <div class="inputs">
+            <div>
+              <label for="grams">Sugar per 100 <span class="unit">ml</span></label>
+              <div class="field">
+                <input
+                  id="grams"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  step="any"
+                  placeholder="10.6"
+                />g
+              </div>
+            </div>
+            <div>
+              <label for="amount">Serving size</label>
+              <div class="field">
+                <input
+                  id="amount"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  step="any"
+                  placeholder="330"
+                /><span class="unit">ml</span>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <button class="link" id="example">Try an example</button
+            ><button class="link" id="reset"><i data-lucide="rotate-ccw"></i>Reset</button>
+          </div>
+          <small id="error" role="alert"></small>
+          <div id="total" aria-live="polite">
+            <div class="row"><b>Total sugar</b><strong id="result">—</strong></div>
+            <div id="spoons"></div>
+            <div id="limits">
+              <div class="row">
+                <b>Women · <data value="25">25</data> g</b><span>—</span>
+              </div>
+              <div class="row">
+                <b>Men · <data value="36">36</data> g</b><span>—</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </article>
+      <footer>
+        <span id="note"><i data-lucide="info"></i>Daily limits apply to added sugar only</span>
+        <button id="help"><i data-lucide="info"></i>How it works</button>
+      </footer>
+      <div id="toast" role="status"></div>
+    </main>
+    <dialog aria-labelledby="help-title">
+      <button id="close" aria-label="Close"><i data-lucide="x"></i></button>
+      <h2 id="help-title">How it works</h2>
+      <div id="details">
+        <p>Multiply the sugar per 100 ml or 100 g by your serving size and divide by 100. One teaspoon is roughly 4 g.</p>
+        <p>For the daily comparison, enter added sugar only. Total sugar may include naturally occurring sugars. The percentages compare this serving alone with the <a href="https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/sugar/how-much-sugar-is-too-much/" target="_blank" rel="noreferrer">American Heart Association guidelines</a> for adults.</p>
+      </div>
+    </dialog>
+  </body>
+</html>

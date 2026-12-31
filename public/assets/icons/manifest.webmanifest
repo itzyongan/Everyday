@@ -29,11 +29,15 @@
   "shortcuts": [
     {
       "name": "Password strength checker",
-      "url": "../../#password"
+      "url": "../../password-strength-checker/"
     },
     {
       "name": "Sugar calculator",
-      "url": "../../#sugar"
+      "url": "../../sugar-calculator/"
+    },
+    {
+      "name": "Fuel calculator",
+      "url": "../../fuel-calculator/"
     }
   ]
 }

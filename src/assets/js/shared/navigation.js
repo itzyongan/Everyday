@@ -75,11 +75,44 @@ document.addEventListener("keydown", (event) => {
 navigation.addEventListener("click", (event) => {
   if (event.target.closest("a, button")) closeNavigation();
 });
-window.addEventListener("pageshow", closeNavigation);
-if (location.protocol === "file:") {
-  for (const link of document.querySelectorAll('a[href^="tools/"], a[href="../tools/"]')) link.href = link.href.replace("/tools/", "/tools/index.html");
+
+// Carry a single FAQ request across pages without adding a fragment to the URL.
+const faq = $("faq");
+const faqRequest = "everyday-open-faq";
+function showFaq() {
+  faq.focus({ preventScroll: true });
+  faq.scrollIntoView({ block: "start" });
+}
+if (faq) {
+  window.addEventListener("pageshow", () => {
+    try {
+      if (!sessionStorage.getItem(faqRequest)) return;
+      sessionStorage.removeItem(faqRequest);
+    } catch { return; }
+    requestAnimationFrame(showFaq);
+  });
 }
 
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a");
+  if (!link || event.defaultPrevented ||
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (link.hasAttribute("data-faq")) {
+    if (faq) {
+      event.preventDefault();
+      showFaq();
+    } else {
+      try { sessionStorage.setItem(faqRequest, "1"); } catch {}
+    }
+    return;
+  }
+  // Keep entered values when the current page is selected again.
+  if (link.href === location.href) {
+    event.preventDefault();
+    window.scrollTo(0, 0);
+  }
+});
+window.addEventListener("pageshow", closeNavigation);
 // Animate each section once without hiding content while scripts load.
 if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
   const entrances = new IntersectionObserver((entries, observer) => {
@@ -90,6 +123,6 @@ if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-
       entry.target.addEventListener("animationend", () => entry.target.classList.remove("enter-view"), { once: true });
     }
   });
-  document.querySelectorAll(".products, .home-section, .support, .home-footer, #directory section")
+  document.querySelectorAll(".tool-grid, .home-section, .support, .home-footer, #directory section")
     .forEach(section => entrances.observe(section));
 }

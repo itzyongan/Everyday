@@ -9,10 +9,6 @@ header {
   background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: blur(16px);
 }
-header .brand:enabled:hover,
-nav button:enabled:hover {
-  background: transparent;
-}
 .brand {
   font-size: 21px;
   font-weight: 710;
@@ -29,7 +25,7 @@ nav {
   gap: 28px;
   height: 100%;
 }
-nav button,
+nav .tool-link,
 nav summary,
 nav > a {
   height: 100%;
@@ -43,8 +39,8 @@ nav > a:hover,
 nav summary:hover,
 nav details[open] summary,
 nav details:has([aria-current]) summary,
-nav button:hover,
-.tool-links button[aria-current] {
+nav .tool-link:hover,
+.tool-links .tool-link[aria-current] {
   color: var(--text);
 }
 nav > a { gap: 4px; }
@@ -82,22 +78,9 @@ details[open] > summary [data-lucide="chevron-down"] { transform: rotate(180deg)
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-.tool-links a {
-  width: fit-content;
-  min-height: 0;
-  height: auto;
-  gap: 4px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text);
-}
-.tool-links a i, .tool-links a svg {
-  width: 14px;
-  height: 14px;
-  color: var(--muted);
-}
-.tool-links a:hover i { transform: translateX(2px); }
-.tool-links button {
+.drawer-label { font-size: 14px; font-weight: 600; }
+.tool-links .tool-link {
+  border-radius: 8px;
   justify-content: flex-start;
   gap: 10px;
   width: calc(100% + 16px);
@@ -109,8 +92,8 @@ details[open] > summary [data-lucide="chevron-down"] { transform: rotate(180deg)
   font-weight: 400;
   transition: color .12s, background-color .12s;
 }
-.tool-links button i, .tool-links button svg { width: 15px; height: 15px; }
-nav .tool-links button:is(:hover, :focus-visible, [aria-current]) {
+.tool-links .tool-link i, .tool-links .tool-link svg { width: 15px; height: 15px; }
+nav .tool-links .tool-link:is(:hover, :focus-visible, [aria-current]) {
   background: var(--hover);
   color: var(--text);
 }
@@ -123,7 +106,7 @@ nav .tool-links button:is(:hover, :focus-visible, [aria-current]) {
   font-size: 13px;
   font-weight: 500;
 }
-#menuToggle, .drawer-link, .drawer-label { display: none; }
+#menuToggle, .drawer-link { display: none; }
 #menuToggle, #theme {
   width: 36px;
   height: 36px;
@@ -190,19 +173,19 @@ nav .tool-links button:is(:hover, :focus-visible, [aria-current]) {
     padding: 16px 0 8px;
     border-bottom: 1px solid var(--line);
   }
-  .tool-links a { display: none; }
+  .tool-links .all-tools { display: none; }
   .drawer-label {
     display: block;
     color: var(--muted);
     font: 500 12px/18px ui-monospace, monospace;
   }
-  .tool-links button {
+  .tool-links .tool-link {
     min-height: 44px;
     margin-top: 4px;
     font-size: 16px;
     gap: 12px;
   }
-  .tool-links button i, .tool-links button svg { width: 20px; height: 20px; }
+  .tool-links .tool-link i, .tool-links .tool-link svg { width: 20px; height: 20px; }
   nav > a {
     justify-content: space-between;
     height: auto;

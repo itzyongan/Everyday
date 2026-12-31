@@ -1,0 +1,33 @@
+    <header>
+      <a class="brand" href="/">
+        <svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+          <path d="M1 22 10 5h7L8 22zm11 0L21 5h7l-9 17z" /></svg
+        >Everyday
+      </a>
+      <button id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav"><i data-lucide="menu" aria-hidden="true"></i></button>
+      <nav id="siteNav" aria-label="Everyday">
+        <a class="drawer-link" href="/tools/">All tools<i data-lucide="arrow-right"></i></a>
+        <details id="toolMenu">
+          <summary>Tools<i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+          <div class="tool-links">
+            <div>
+              <span class="drawer-label">Security</span>
+              <a class="tool-link" id="passLink" href="/password-strength-checker/"><i data-lucide="lock"></i>Password strength checker</a>
+            </div>
+            <div>
+              <span class="drawer-label">Nutrition</span>
+              <a class="tool-link" id="sugarLink" href="/sugar-calculator/"><i data-lucide="box"></i>Sugar calculator</a>
+            </div>
+            <div>
+              <span class="drawer-label">Travel</span>
+              <a class="tool-link" id="fuelLink" href="/fuel-calculator/"><i data-lucide="fuel"></i>Fuel calculator</a>
+            </div>
+            <a class="all-tools" href="/tools/">See all tools<i data-lucide="arrow-right"></i></a>
+          </div>
+        </details>
+        <a href="/" data-faq>FAQ</a>
+        <a href="https://github.com/sponsors/itzyongan" target="_blank" rel="noopener noreferrer">Sponsor<i data-lucide="arrow-up-right"></i></a>
+        <a href="https://discord.gg/TTAgYjXmkh" target="_blank" rel="noopener noreferrer">Contact<i data-lucide="arrow-up-right"></i></a>
+      </nav>
+      <button id="theme" aria-label="Dark mode"><i data-lucide="moon"></i></button>
+    </header>

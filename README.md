@@ -5,21 +5,21 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-F38020?style=flat-square&logo=cloudflarepages&logoColor=white)
 
-Everyday builds lightweight web products for the small tasks that come up throughout the day. We design each one so you can open it, get an answer and get on with your day.
+Everyday builds lightweight web tools for the small tasks that come up throughout the day. We design each one so you can open it, get an answer and get on with your day.
 
 [**Visit Everyday ↗**](https://everydayx.pages.dev/)
 
-## 📦 Our Products
+## 📦 Our Tools
 
-| Product | Category |
+| Tool | Category |
 | --- | --- |
-| [Password Strength Checker](https://everydayx.pages.dev/#password) | Digital security |
-| [Fuel Calculator](https://everydayx.pages.dev/#fuel) | Transportation |
-| [Sugar Calculator](https://everydayx.pages.dev/#sugar) | Food and nutrition |
+| [Password Strength Checker](https://everydayx.pages.dev/password-strength-checker/) | Digital security |
+| [Fuel Calculator](https://everydayx.pages.dev/fuel-calculator/) | Transportation |
+| [Sugar Calculator](https://everydayx.pages.dev/sugar-calculator/) | Food and nutrition |
 
 ## ✨ Features
 
-- 🌐 One website for all Everyday products, with no account or installation required.
+- 🌐 One website for all Everyday tools, with no account or installation required.
 - 📱 A consistent layout across phones, tablets and desktops.
 - 🌗 Dark mode by default, with a light theme available.
 - 🔒 Local processing that keeps your inputs in your browser.
@@ -44,7 +44,7 @@ Edit files in `src/` or `public/`, then refresh your browser after the build fin
 
 ## 📖 How to Use
 
-Visit [Everyday](https://everydayx.pages.dev/) and select a product on the homepage or in the navigation bar. Switch products without leaving the page. For guidance on a specific product, select **How it works** below it.
+Visit [Everyday](https://everydayx.pages.dev/) and select a tool on the homepage or in the navigation bar. Each tool has its own page that you can bookmark or share. For guidance on a specific tool, select **How it works** below it.
 
 ## 🌗 Light and Dark Mode
 
@@ -57,7 +57,7 @@ The SVG favicon follows the device theme. Safari gets an explicit light or dark 
 | Technology | Purpose |
 | --- | --- |
 | HTML5 and CSS | Page structure, responsive layout and themes |
-| Vanilla JavaScript | Tool switching, calculations and feedback |
+| Vanilla JavaScript | Navigation, calculations and feedback |
 | Lucide | Locally bundled interface icons |
 | zxcvbn | Password strength and crack-time estimates |
 | Web Crypto API | Random password generation |
@@ -68,8 +68,12 @@ The SVG favicon follows the device theme. Safari gets an explicit light or dark 
 ```text
 Everyday/
 ├── src/
-│   ├── index.html           # Homepage and calculators
+│   ├── index.html           # Homepage
 │   ├── tools/index.html     # Searchable directory
+│   ├── password-strength-checker/index.html
+│   ├── sugar-calculator/index.html
+│   ├── fuel-calculator/index.html
+│   ├── partials/header.html # Shared navigation inserted during the build
 │   └── assets/
 │       ├── css/             # Shared, page and tool styles
 │       └── js/              # Shared, page and tool scripts
@@ -86,7 +90,7 @@ Everyday/
 
 ### Interface icons
 
-Both pages load a local subset of [Lucide](https://lucide.dev/) with its [license](public/assets/vendor/lucide/LICENSE). To add an icon, use an element such as `<i data-lucide="search"></i>`. Add names used only in JavaScript to the set in [ui-icons.mjs](scripts/ui-icons.mjs). Give icon-only buttons an accessible label.
+All pages load a local subset of [Lucide](https://lucide.dev/) with its [license](public/assets/vendor/lucide/LICENSE). To add an icon, use an element such as `<i data-lucide="search"></i>`. Add names used only in JavaScript to the set in [ui-icons.mjs](scripts/ui-icons.mjs). Give icon-only buttons an accessible label.
 
 Run the following commands from the project root and commit the generated files in `public/assets/vendor/lucide/` with the page changes. Visitors do not need npm or a CDN.
 
@@ -120,15 +124,15 @@ Configure [Cloudflare Pages](https://everydayx.pages.dev/) before deploying this
 
 Keep generated output out of Git. Each build replaces `dist/`. Files in `public/` and `src/` share the same output tree, so give them distinct paths.
 
-For a different domain, update the canonical and social links in both HTML pages, `public/sitemap.xml` and the sitemap address in `public/robots.txt`. Replace or remove the original site's Google verification file in `public/`.
+For a different domain, update the canonical and social links in all five HTML pages, `public/sitemap.xml` and the sitemap address in `public/robots.txt`. Replace or remove the original site's Google verification file in `public/`.
 
 ## 🔒 Privacy
 
-We build our products to work directly in your browser. Everyday saves your theme preference locally and does not send your entries to a server. The fuel calculator requests prices from `apigasoline.cambodroid.top` and exchange rates from `open.er-api.com` without including your calculator inputs. If you copy a result, your device may keep it in clipboard history.
+We build our tools to work directly in your browser. Everyday saves your theme preference locally and does not send your entries to a server. The fuel calculator requests prices from `apigasoline.cambodroid.top` and exchange rates from `open.er-api.com` without including your calculator inputs. If you copy a result, your device may keep it in clipboard history.
 
 ## 🤝 Contributing
 
-Have an idea for a new Everyday product or an improvement to an existing one? [Open an issue](https://github.com/itzyongan/Everyday/issues) and tell us what task you want to make easier.
+Have an idea for a new Everyday tool or an improvement to an existing one? [Open an issue](https://github.com/itzyongan/Everyday/issues) and tell us what task you want to make easier.
 
 1. Fork the repository and create a feature branch.
 2. Make your changes and test them on desktop and mobile.

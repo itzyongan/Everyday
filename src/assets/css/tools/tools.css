@@ -1,17 +1,4 @@
 /* Tool layout and inputs */
-/* All tools size the same grid cell, including when text wraps. */
-.stack {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-.stack > * {
-  grid-area: 1 / 1;
-  min-width: 0;
-}
-.stack > [inert] {
-  visibility: hidden;
-  pointer-events: none;
-}
 #passwordPanel {
   display: flex;
   flex-direction: column;
@@ -202,9 +189,6 @@ input::-webkit-inner-spin-button {
   border-color: var(--warn);
 }
 
-#fuelPanel[inert] {
-  display: none;
-}
 #saveTrip:disabled {
   opacity: 0.5;
   cursor: default;

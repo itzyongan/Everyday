@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src https://apigasoline.cambodroid.top https://open.er-api.com; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <link
+      rel="apple-touch-icon"
+      id="touchIcon"
+      sizes="180x180"
+      href="/assets/icons/light/apple-touch-icon.png?v=14"
+    />
+    <meta name="apple-mobile-web-app-title" content="Everyday" />
+    <link
+      rel="icon"
+      type="image/png"
+      id="pngIcon"
+      sizes="64x64"
+      href="/assets/icons/light/tab.png"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      id="tabIcon"
+      sizes="any"
+      href="/assets/icons/light/tab.svg"
+    />
+    <link rel="manifest" href="/assets/icons/manifest.webmanifest" />
+    <link rel="canonical" href="https://everydayx.pages.dev/fuel-calculator/" />
+    <title>Fuel calculator | Everyday</title>
+    <meta name="description" content="Enter your trip distance and the liters needed to refill your tank." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Everyday" />
+    <meta property="og:url" content="https://everydayx.pages.dev/fuel-calculator/" />
+    <meta property="og:title" content="Fuel calculator | Everyday" />
+    <meta property="og:description" content="Enter your trip distance and the liters needed to refill your tank." />
+    <meta property="og:image" content="https://everydayx.pages.dev/assets/preview.png" />
+    <meta property="og:image:secure_url" content="https://everydayx.pages.dev/assets/preview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Everyday — Simple tools for daily life" />
+    <!-- Shared fallback documented at https://yoast.com/help/fb-app-id-warnings/ -->
+    <meta property="fb:app_id" content="966242223397117" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fuel calculator | Everyday" />
+    <meta name="twitter:description" content="Enter your trip distance and the liters needed to refill your tank." />
+    <meta name="twitter:image" content="https://everydayx.pages.dev/assets/preview.png" />
+    <meta name="twitter:image:alt" content="Everyday — Simple tools for daily life" />
+    <script src="/assets/js/shared/theme.js?v=2"></script>
+    <link rel="stylesheet" href="/assets/css/shared/base.css?v=60" />
+    <link rel="stylesheet" href="/assets/css/shared/layout.css?v=60" />
+    <link rel="stylesheet" href="/assets/css/tools/tools.css?v=60" />
+    <link rel="stylesheet" href="/assets/css/shared/motion.css?v=60" />
+    <script defer src="/assets/vendor/lucide/icons.js?v=45"></script>
+    <script defer src="/assets/js/shared/ui.js?v=40"></script>
+    <script defer src="/assets/js/shared/navigation.js?v=61"></script>
+    <script defer src="/assets/js/tools/fuel.js?v=60"></script>
+    <script defer src="/assets/js/pages/tool.js?v=1"></script>
+  </head>
+  <body>
+    <!-- header -->
+    <main id="tools">
+      <h1>Fuel calculator</h1>
+      <p>Enter your trip distance and the liters needed to refill your tank.</p>
+      <article>
+        <section id="fuelPanel">
+          <div class="types" role="group" aria-label="Fuel type">
+            <button id="regular" aria-pressed="true">Regular 92</button>
+            <button id="diesel" aria-pressed="false">Diesel</button>
+          </div>
+          <div class="inputs">
+            <div>
+              <label for="distance">Distance</label>
+              <div class="field">
+                <input id="distance" type="number" min="0" step="any" inputmode="decimal"
+                  aria-describedby="fuelError" placeholder="150" />km
+              </div>
+            </div>
+            <div>
+              <label for="liters">Fuel refilled</label>
+              <div class="field">
+                <input id="liters" type="number" min="0" step="any" inputmode="decimal"
+                  aria-describedby="fuelError" placeholder="5" />L
+              </div>
+            </div>
+          </div>
+          <div class="inputs">
+            <div>
+              <label for="tank">Tank size</label> <small>(optional)</small>
+              <div class="field">
+                <input id="tank" type="number" min="0" step="any" inputmode="decimal"
+                  aria-describedby="fuelError" placeholder="10" />L
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <button class="link" id="fuelExample">Try an example</button>
+            <button class="link" id="fuelReset"><i data-lucide="rotate-ccw"></i>Reset</button>
+          </div>
+          <small id="fuelError" role="alert"></small>
+          <div id="fuelResults" aria-live="polite">
+            <div class="row"><b>Fuel efficiency</b><strong id="efficiency">—</strong></div>
+            <div class="row"><span>Consumption</span><b id="consumption">—</b></div>
+            <div class="row"><span>Cost per km</span><b id="fuelCost">—</b></div>
+            <div class="row"><span>Exchange rate</span><b id="fuelRate">Loading…</b></div>
+            <div class="row"><span>Estimated full tank range</span><b id="range">—</b></div>
+          </div>
+          <button class="primary" id="saveTrip" disabled><i data-lucide="save"></i>Save trip</button>
+          <small id="saveHint">Saved trips stay in this browser.</small>
+          <div id="tripSummary" hidden>
+            <div class="row" aria-live="polite">
+              <b>Overall average</b><strong id="tripAverage"></strong>
+            </div>
+            <details id="tripHistory">
+              <summary><span id="tripCount"></span><i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+              <div id="tripList"></div>
+            </details>
+          </div>
+        </section>
+      </article>
+      <footer>
+        <span id="note"><i data-lucide="info"></i>Refill to the same level each time</span>
+        <button id="help"><i data-lucide="info"></i>How it works</button>
+      </footer>
+      <div id="toast" role="status"></div>
+    </main>
+    <dialog aria-labelledby="help-title">
+      <button id="close" aria-label="Close"><i data-lucide="x"></i></button>
+      <h2 id="help-title">How it works</h2>
+      <div id="details">
+        <p>Fill your motorcycle’s tank and reset the trip meter. At the next fill, refill to the same level. Enter the trip distance and the liters shown on the pump.</p>
+        <p>Divide kilometers by liters for km/L. Divide liters by kilometers and multiply by 100 for L/100 km.</p>
+        <p>Choose Regular 92 or Diesel. We divide the selected fuel’s Ministry price from Fuelog by km/L to calculate cost per kilometer. USD estimates use <a href='https://www.exchangerate-api.com/' target='_blank' rel='noreferrer'>ExchangeRate-API</a>. Tank size times km/L estimates full tank range. Actual range varies with riding conditions.</p>
+        <p>Save trips in this browser to see your overall average. We divide total kilometers by total liters across all saved trips. Reset clears only the current inputs.</p>
+      </div>
+    </dialog>
+  </body>
+</html>

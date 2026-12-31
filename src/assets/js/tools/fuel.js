@@ -43,7 +43,7 @@
 
   let checked = 0;
   async function refresh() {
-    if ($("fuelPanel").inert || $("tools").hidden || document.hidden) return;
+    if (document.hidden) return;
     if (quote && price && new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Phnom_Penh" }) >= quote.effective_to) {
       showQuote();
       checked = 0;
@@ -63,9 +63,8 @@
     showQuote();
   }
 
-  new MutationObserver(refresh).observe($("fuelPanel"), { attributes: true, attributeFilter: ["inert"] });
-  new MutationObserver(refresh).observe($("tools"), { attributes: true, attributeFilter: ["hidden"] });
   document.addEventListener("visibilitychange", refresh);
+  refresh();
   setInterval(refresh, 60000);
   function updateFuel() {
     let error = "";

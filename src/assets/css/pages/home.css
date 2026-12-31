@@ -1,4 +1,3 @@
-#products { scroll-margin-top: 90px; outline: none; }
 #home {
   width: min(1080px, 89%);
   text-align: center;
@@ -37,13 +36,13 @@
 }
 .home-actions a:hover { opacity: .82; }
 
-.products {
+.tool-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   margin-top: 52px;
 }
-.product {
+.tool-card {
   display: block;
   overflow: hidden;
   text-align: left;
@@ -114,7 +113,7 @@
   gap: 16px;
 }
 .sample-line,
-.product-title,
+.tool-card-title,
 .reading-sample {
   display: flex;
   align-items: center;
@@ -155,7 +154,7 @@
   letter-spacing: -1px;
   margin-bottom: 1px;
 }
-.product-copy {
+.tool-card-copy {
   display: block;
   padding: 26px 29px 30px;
   color: var(--muted);
@@ -163,7 +162,7 @@
   font-weight: 450;
   line-height: 1.55;
 }
-.product-title {
+.tool-card-title {
   font-size: 23px;
   font-weight: 650;
   color: var(--text);
@@ -171,8 +170,8 @@
   justify-content: space-between;
   margin-bottom: 7px;
 }
-.product-title i,
-.product-title svg {
+.tool-card-title i,
+.tool-card-title svg {
   width: 22px;
   height: 22px;
 }
@@ -180,13 +179,13 @@
   #home {
     width: 94%;
   }
-  .products {
+  .tool-grid {
     gap: 14px;
   }
-  .product-copy {
+  .tool-card-copy {
     padding: 18px;
   }
-  .product-title {
+  .tool-card-title {
     font-size: 19px;
   }
   .sample {
@@ -281,14 +280,14 @@
     font-size: 14px;
     font-weight: 500;
   }
-  .products {
+  .tool-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     margin-top: 48px;
   }
   .preview { height: clamp(144px, 46vw, 220px); }
-  .product-copy { font-size: 15px; padding: 20px 22px 24px; }
-  .product-title { font-size: 21px; margin-bottom: 6px; }
+  .tool-card-copy { font-size: 15px; padding: 20px 22px 24px; }
+  .tool-card-title { font-size: 21px; margin-bottom: 6px; }
   #home .home-section { margin-top: 96px; gap: 32px; }
   #home .support { width: 100%; margin-top: 96px; padding: 28px; }
 }
@@ -425,12 +424,12 @@
     linear-gradient(125deg, #ffffff52, transparent);
   background-size: 16px 16px, cover;
 }
-:root:not(.dark) .product-title i { color: var(--muted); }
+:root:not(.dark) .tool-card-title i { color: var(--muted); }
 :root:not(.dark) .home-actions a { box-shadow: 0 2px 4px #1720300c; }
 :root:not(.dark) .home-actions a:first-child,
 :root:not(.dark) .support a { color: white; }
 @media (hover: hover) {
-  :root:not(.dark) .product:hover {
+  :root:not(.dark) .tool-card:hover {
     border-color: var(--control);
     box-shadow: 0 10px 26px #18254112;
   }

@@ -15,7 +15,7 @@ function loadEstimator() {
   if (loading || window.zxcvbn) return;
   loading = true;
   const script = document.createElement("script");
-  script.src = "assets/vendor/zxcvbn/zxcvbn.js";
+  script.src = "/assets/vendor/zxcvbn/zxcvbn.js";
   script.onload = () => {
     loading = false;
     if (pw.value && window.zxcvbn) evaluatePassword();
@@ -73,3 +73,4 @@ function clearPassword() {
   reveal(false);
   evaluatePassword();
 }
+window.addEventListener("pagehide", clearPassword);

@@ -12,7 +12,7 @@
       rel="apple-touch-icon"
       id="touchIcon"
       sizes="180x180"
-      href="assets/icons/light/apple-touch-icon.png?v=14"
+      href="/assets/icons/light/apple-touch-icon.png?v=14"
     />
     <meta name="apple-mobile-web-app-title" content="Everyday" />
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png" />
@@ -21,16 +21,16 @@
       type="image/png"
       id="pngIcon"
       sizes="64x64"
-      href="assets/icons/light/tab.png"
+      href="/assets/icons/light/tab.png"
     />
     <link
       rel="icon"
       type="image/svg+xml"
       id="tabIcon"
       sizes="any"
-      href="assets/icons/light/tab.svg"
+      href="/assets/icons/light/tab.svg"
     />
-    <link rel="manifest" href="assets/icons/manifest.webmanifest" />
+    <link rel="manifest" href="/assets/icons/manifest.webmanifest" />
     <link rel="canonical" href="https://everydayx.pages.dev/" />
     <title>Everyday</title>
     <script type="application/ld+json">
@@ -60,72 +60,31 @@
     <meta name="twitter:description" content="Check password strength, calculate sugar per serving and track fuel costs. Free in your browser, with no account required." />
     <meta name="twitter:image" content="https://everydayx.pages.dev/assets/preview.png" />
     <meta name="twitter:image:alt" content="Everyday — Simple tools for daily life" />
-    <script src="assets/js/shared/theme.js?v=2"></script>
-    <link rel="stylesheet" href="assets/css/shared/base.css?v=41" />
-    <link rel="stylesheet" href="assets/css/shared/layout.css?v=53" />
-    <link rel="stylesheet" href="assets/css/tools/tools.css?v=45" />
-    <link rel="stylesheet" href="assets/css/pages/home.css?v=56" />
-    <link rel="stylesheet" href="assets/css/shared/motion.css?v=53" />
-    <script defer src="assets/vendor/lucide/icons.js?v=45"></script>
-    <script defer src="assets/js/shared/ui.js?v=40"></script>
-    <script defer src="assets/js/shared/navigation.js?v=50"></script>
-    <script defer src="assets/js/tools/password.js?v=41"></script>
-    <script defer src="assets/js/tools/sugar.js?v=40"></script>
-    <script defer src="assets/js/tools/fuel.js?v=40"></script>
-    <script defer src="assets/js/pages/home.js?v=54"></script>
+    <script src="/assets/js/shared/theme.js?v=2"></script>
+    <link rel="stylesheet" href="/assets/css/shared/base.css?v=60" />
+    <link rel="stylesheet" href="/assets/css/shared/layout.css?v=60" />
+    <link rel="stylesheet" href="/assets/css/pages/home.css?v=60" />
+    <link rel="stylesheet" href="/assets/css/shared/motion.css?v=60" />
+    <script defer src="/assets/vendor/lucide/icons.js?v=45"></script>
+    <script defer src="/assets/js/shared/ui.js?v=40"></script>
+    <script defer src="/assets/js/shared/navigation.js?v=61"></script>
   </head>
   <body>
-    <header>
-      <button class="brand" type="button">
-        <svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
-          <path d="M1 22 10 5h7L8 22zm11 0L21 5h7l-9 17z" /></svg
-        >Everyday
-      </button>
-      <button id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteNav"><i data-lucide="menu" aria-hidden="true"></i></button>
-      <nav id="siteNav" aria-label="Everyday">
-        <a class="drawer-link" href="#products">Explore tools</a>
-        <a class="drawer-link" href="tools/">All tools<i data-lucide="arrow-right"></i></a>
-        <details id="toolMenu">
-          <summary>Tools<i data-lucide="chevron-down" aria-hidden="true"></i></summary>
-          <div class="tool-links">
-            <div>
-              <span class="drawer-label">Security</span>
-              <a href="tools/#security">Security<i data-lucide="arrow-right"></i></a>
-              <button type="button" id="passLink"><i data-lucide="lock"></i>Password checker</button>
-            </div>
-            <div>
-              <span class="drawer-label">Nutrition</span>
-              <a href="tools/#nutrition">Nutrition<i data-lucide="arrow-right"></i></a>
-              <button type="button" id="sugarLink"><i data-lucide="box"></i>Sugar calculator</button>
-            </div>
-            <div>
-              <span class="drawer-label">Travel</span>
-              <a href="tools/#travel">Travel<i data-lucide="arrow-right"></i></a>
-              <button type="button" id="fuelLink"><i data-lucide="fuel"></i>Fuel calculator</button>
-            </div>
-            <a class="all-tools" href="tools/">See all tools<i data-lucide="arrow-right"></i></a>
-          </div>
-        </details>
-        <a href="#faq">FAQ</a>
-        <a href="https://github.com/sponsors/itzyongan" target="_blank" rel="noopener noreferrer">Sponsor<i data-lucide="arrow-up-right"></i></a>
-        <a href="https://discord.gg/TTAgYjXmkh" target="_blank" rel="noopener noreferrer">Contact<i data-lucide="arrow-up-right"></i></a>
-      </nav>
-      <button id="theme" aria-label="Dark mode"><i data-lucide="moon"></i></button>
-    </header>
+    <!-- header -->
     <main id="home" tabindex="-1">
       <div class="tool-shortcuts" role="group" aria-label="Quick access">
-        <a href="#password" aria-label="Password checker"><i data-lucide="lock"></i></a>
-        <a href="#sugar" aria-label="Sugar calculator"><i data-lucide="box"></i></a>
-        <a href="#fuel" aria-label="Fuel calculator"><i data-lucide="fuel"></i></a>
+        <a href="/password-strength-checker/" aria-label="Password strength checker"><i data-lucide="lock"></i></a>
+        <a href="/sugar-calculator/" aria-label="Sugar calculator"><i data-lucide="box"></i></a>
+        <a href="/fuel-calculator/" aria-label="Fuel calculator"><i data-lucide="fuel"></i></a>
       </div>
       <h1>Simple tools for daily life.</h1>
       <p>Free to use, right in your browser. No account required.</p>
       <div class="home-actions">
-        <a href="#products">Explore tools</a>
+        <a href="/tools/">Explore tools</a>
         <a href="https://discord.gg/TTAgYjXmkh" target="_blank" rel="noopener noreferrer">Join Discord</a>
       </div>
-      <div class="products" id="products" tabindex="-1">
-        <a class="product" href="#password">
+      <div class="tool-grid">
+        <a class="tool-card" href="/password-strength-checker/">
           <span class="preview security" aria-hidden="true">
             <span class="sample password-sample">
               <span class="sample-line"
@@ -134,12 +93,12 @@
               <span class="sample-meter"></span>
             </span>
           </span>
-          <span class="product-copy">
-            <span class="product-title">Password checker<i data-lucide="arrow-right"></i></span>
+          <span class="tool-card-copy">
+            <span class="tool-card-title">Password strength checker<i data-lucide="arrow-right"></i></span>
             <span>Check password strength or generate a new password.</span>
           </span>
         </a>
-        <a class="product" href="#sugar">
+        <a class="tool-card" href="/sugar-calculator/">
           <span class="preview nutrition" aria-hidden="true">
             <span class="sample reading-sample">
               <svg
@@ -164,12 +123,12 @@
               <span><b>12 g</b><span>≈ 3 teaspoons</span></span>
             </span>
           </span>
-          <span class="product-copy">
-            <span class="product-title">Sugar calculator<i data-lucide="arrow-right"></i></span>
+          <span class="tool-card-copy">
+            <span class="tool-card-title">Sugar calculator<i data-lucide="arrow-right"></i></span>
             <span>Convert sugar to teaspoons and see how it fits into daily limits.</span>
           </span>
         </a>
-        <a class="product" href="#fuel">
+        <a class="tool-card" href="/fuel-calculator/">
           <span class="preview travel" aria-hidden="true">
             <span class="sample reading-sample">
               <svg viewBox="0 0 76 60" width="72" fill="none" stroke-linecap="round">
@@ -181,13 +140,13 @@
               <span><b>30 km/L</b><span>3.33 L/100 km</span></span>
             </span>
           </span>
-          <span class="product-copy">
-            <span class="product-title">Fuel calculator<i data-lucide="arrow-right"></i></span>
+          <span class="tool-card-copy">
+            <span class="tool-card-title">Fuel calculator<i data-lucide="arrow-right"></i></span>
             <span>Check fuel consumption, cost per kilometer and tank range.</span>
           </span>
         </a>
       </div>
-      <section class="home-section" id="faq" aria-labelledby="faq-title">
+      <section class="home-section" id="faq" tabindex="-1" aria-labelledby="faq-title">
         <h2 id="faq-title">Common questions</h2>
         <div class="questions">
           <details>
@@ -215,7 +174,7 @@
       </section>
       <footer class="home-footer">
         <div class="footer-intro">
-          <a href="#top" aria-label="Everyday home"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+          <a href="/" aria-label="Everyday home"><svg viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
           <path d="M1 22 10 5h7L8 22zm11 0L21 5h7l-9 17z" /></svg></a>
           <p>Free, open-source tools for everyday tasks. Your inputs stay on your device.</p>
           <div class="social-links">
@@ -233,188 +192,23 @@
         </div>
         <div>
           <h3>Tools</h3>
-          <a href="#password">Password checker</a>
-          <a href="#sugar">Sugar calculator</a>
-          <a href="#fuel">Fuel calculator</a>
+          <a href="/password-strength-checker/">Password strength checker</a>
+          <a href="/sugar-calculator/">Sugar calculator</a>
+          <a href="/fuel-calculator/">Fuel calculator</a>
         </div>
         <div>
-          <h3>Tools</h3>
-          <a href="tools/">All tools</a>
+          <h3>Directory</h3>
+          <a href="/tools/">All tools</a>
           <a href="https://github.com/itzyongan/Everyday/issues/new" target="_blank" rel="noopener noreferrer">Suggest a tool</a>
         </div>
         <div>
           <h3>Everyday</h3>
-          <a href="#faq">FAQ</a>
+          <a href="/" data-faq>FAQ</a>
           <a href="https://github.com/sponsors/itzyongan" target="_blank" rel="noopener noreferrer">Sponsor</a>
           <a href="https://discord.gg/TTAgYjXmkh" target="_blank" rel="noopener noreferrer">Contact</a>
         </div>
         <div class="copyright">© 2026 Everyday</div>
       </footer>
     </main>
-    <main id="tools" tabindex="-1" hidden>
-      <div class="stack">
-        <div id="passwordIntro">
-          <h1>Password strength checker</h1>
-          <p>Check your password strength and estimated crack time.</p>
-        </div>
-        <div id="sugarIntro" inert>
-          <h1>Sugar calculator</h1>
-          <p>Calculate sugar per serving using the nutrition label.</p>
-        </div>
-        <div id="fuelIntro" inert>
-          <h1>Fuel calculator</h1>
-          <p>Enter your trip distance and the liters needed to refill your tank.</p>
-        </div>
-      </div>
-      <article class="stack">
-        <section id="passwordPanel">
-          <div>
-            <div class="row">
-              <label for="pw">Password</label><small id="count">0 characters</small>
-            </div>
-            <div class="field">
-              <input
-                id="pw"
-                type="password"
-                placeholder="Enter a password"
-                autocomplete="off"
-                autocapitalize="off"
-                spellcheck="false"
-                maxlength="128"
-              /><button id="eye" aria-label="Show password"><i data-lucide="eye"></i></button
-              ><button id="copy" aria-label="Copy password" title="Copy password" disabled>
-                <i data-lucide="copy"></i>
-              </button>
-            </div>
-          </div>
-          <div id="strength" aria-live="polite">
-            <div class="row"><b>Strength</b><strong id="rating">—</strong></div>
-            <div id="meter"><span></span><span></span><span></span><span></span><span></span></div>
-            <div class="stat">
-              <div><i data-lucide="clock"></i>Estimated crack time</div>
-              <strong id="time">—</strong>
-            </div>
-          </div>
-          <div>
-            <button class="primary" id="generate"><i data-lucide="shuffle"></i>Generate password</button>
-          </div>
-        </section>
-        <section id="sugarPanel" inert>
-          <div class="types">
-            <button id="drink" aria-pressed="true"><i data-lucide="cup-soda"></i>Drink</button
-            ><button id="food" aria-pressed="false"><i data-lucide="apple"></i>Food</button>
-          </div>
-          <div class="inputs">
-            <div>
-              <label for="grams">Sugar per 100 <span class="unit">ml</span></label>
-              <div class="field">
-                <input
-                  id="grams"
-                  type="number"
-                  inputmode="decimal"
-                  min="0"
-                  step="any"
-                  placeholder="10.6"
-                />g
-              </div>
-            </div>
-            <div>
-              <label for="amount">Serving size</label>
-              <div class="field">
-                <input
-                  id="amount"
-                  type="number"
-                  inputmode="decimal"
-                  min="0"
-                  step="any"
-                  placeholder="330"
-                /><span class="unit">ml</span>
-              </div>
-            </div>
-          </div>
-          <div class="row">
-            <button class="link" id="example">Try an example</button
-            ><button class="link" id="reset"><i data-lucide="rotate-ccw"></i>Reset</button>
-          </div>
-          <small id="error" role="alert"></small>
-          <div id="total" aria-live="polite">
-            <div class="row"><b>Total sugar</b><strong id="result">—</strong></div>
-            <div id="spoons"></div>
-            <div id="limits">
-              <div class="row">
-                <b>Women · <data value="25">25</data> g</b><span>—</span>
-              </div>
-              <div class="row">
-                <b>Men · <data value="36">36</data> g</b><span>—</span>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section id="fuelPanel" inert>
-          <div class="types" role="group" aria-label="Fuel type">
-            <button id="regular" aria-pressed="true">Regular 92</button>
-            <button id="diesel" aria-pressed="false">Diesel</button>
-          </div>
-          <div class="inputs">
-            <div>
-              <label for="distance">Distance</label>
-              <div class="field">
-                <input id="distance" type="number" min="0" step="any" inputmode="decimal"
-                  aria-describedby="fuelError" placeholder="150" />km
-              </div>
-            </div>
-            <div>
-              <label for="liters">Fuel refilled</label>
-              <div class="field">
-                <input id="liters" type="number" min="0" step="any" inputmode="decimal"
-                  aria-describedby="fuelError" placeholder="5" />L
-              </div>
-            </div>
-          </div>
-          <div class="inputs">
-            <div>
-              <label for="tank">Tank size</label> <small>(optional)</small>
-              <div class="field">
-                <input id="tank" type="number" min="0" step="any" inputmode="decimal"
-                  aria-describedby="fuelError" placeholder="10" />L
-              </div>
-            </div>
-          </div>
-          <div class="row">
-            <button class="link" id="fuelExample">Try an example</button>
-            <button class="link" id="fuelReset"><i data-lucide="rotate-ccw"></i>Reset</button>
-          </div>
-          <small id="fuelError" role="alert"></small>
-          <div id="fuelResults" aria-live="polite">
-            <div class="row"><b>Fuel efficiency</b><strong id="efficiency">—</strong></div>
-            <div class="row"><span>Consumption</span><b id="consumption">—</b></div>
-            <div class="row"><span>Cost per km</span><b id="fuelCost">—</b></div>
-            <div class="row"><span>Exchange rate</span><b id="fuelRate">Loading…</b></div>
-            <div class="row"><span>Estimated full tank range</span><b id="range">—</b></div>
-          </div>
-          <button class="primary" id="saveTrip" disabled><i data-lucide="save"></i>Save trip</button>
-          <small id="saveHint">Saved trips stay in this browser.</small>
-          <div id="tripSummary" hidden>
-            <div class="row" aria-live="polite">
-              <b>Overall average</b><strong id="tripAverage"></strong>
-            </div>
-            <details id="tripHistory">
-              <summary><span id="tripCount"></span><i data-lucide="chevron-down" aria-hidden="true"></i></summary>
-              <div id="tripList"></div>
-            </details>
-          </div>
-        </section>
-      </article>
-      <footer>
-        <span id="note"><i data-lucide="shield-check"></i>Your password stays on this device</span
-        ><button id="help"><i data-lucide="info"></i>How it works</button>
-      </footer>
-      <div id="toast" role="status"></div>
-    </main>
-    <dialog>
-      <button id="close" aria-label="Close"><i data-lucide="x"></i></button>
-      <h2>How it works</h2>
-      <div id="details"></div>
-    </dialog>
   </body>
 </html>

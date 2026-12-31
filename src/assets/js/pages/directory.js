@@ -1,12 +1,3 @@
-for (const [selector, hash] of Object.entries({
-  ".brand": "",
-  "#passLink": "#password",
-  "#sugarLink": "#sugar",
-  "#fuelLink": "#fuel",
-})) {
-  document.querySelector(selector).onclick = () => location.assign("../index.html" + hash);
-}
-
 const search = $("toolSearch");
 function filterTools() {
   const query = search.value.trim().toLowerCase();
