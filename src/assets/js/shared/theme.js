@@ -33,11 +33,12 @@ try {
 
 const themeColor = document.querySelector('meta[name="theme-color"]');
 let button;
+function syncBrowserColor() {
+  themeColor.content = preference === "light" ? "#f6f7fa" : "#000000";
+}
 function applyTheme() {
   const dark = preference !== "light";
   document.documentElement.classList.toggle("dark", dark);
-  // Match --bg even before the stylesheet loads.
-  themeColor.content = dark ? "#000000" : "#f6f7fa";
   if (button) {
     button.firstElementChild.innerHTML = icon(dark ? "sun" : "moon");
     button.ariaLabel = dark ? "Light mode" : "Dark mode";
@@ -45,23 +46,23 @@ function applyTheme() {
 }
 
 // Run in the head so the first paint already has the right colors.
+syncBrowserColor();
 applyTheme();
 
 document.addEventListener("DOMContentLoaded", () => {
   button = document.getElementById("theme");
   applyTheme();
-  // Match the mobile header breakpoint. Keep the live canvas and safe areas
-  // animating together, and notify browser chrome in the tap handler itself.
-  const mobile = matchMedia("(max-width: 860px), (pointer: coarse)");
   let transitionTimer;
   let activeTransition;
   button.onclick = () => {
     const root = document.documentElement;
     preference = preference === "light" ? "dark" : "light";
+    // Notify mobile browser bars immediately, before the page snapshot.
+    syncBrowserColor();
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       activeTransition?.skipTransition();
       applyTheme();
-    } else if (!mobile.matches && document.startViewTransition) {
+    } else if (document.startViewTransition) {
       const transition = document.startViewTransition(() => {
         root.classList.add("theme-changing", "snapshot");
         applyTheme();

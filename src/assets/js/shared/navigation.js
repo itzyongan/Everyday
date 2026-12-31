@@ -93,15 +93,46 @@ if (faq) {
   });
 }
 
+let previewScroll;
+function scrollToPreviews() {
+  previewScroll?.abort();
+  const previews = $("tool-previews");
+  previews.focus({ preventScroll: true });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    previews.scrollIntoView({ behavior: "instant" });
+    return;
+  }
+
+  // Use layout coordinates so the cards' entrance animation can't shift the target.
+  const start = window.scrollY;
+  const margin = parseFloat(getComputedStyle(previews).scrollMarginTop);
+  const distance = previews.offsetTop - margin - start;
+  const duration = Math.min(480, 270 + Math.abs(distance) * 0.3);
+  const controller = new AbortController();
+  previewScroll = controller;
+  const cancel = () => controller.abort();
+  for (const type of ["wheel", "touchstart", "pointerdown", "keydown", "pagehide"]) {
+    window.addEventListener(type, cancel, { passive: true, signal: controller.signal });
+  }
+  const started = performance.now();
+  function step(now) {
+    if (controller.signal.aborted) return;
+    const progress = Math.min(1, Math.max(0, (now - started) / duration));
+    const eased = (1 - Math.cos(Math.PI * progress)) / 2;
+    window.scrollTo({ top: start + distance * eased, behavior: "instant" });
+    if (progress < 1) requestAnimationFrame(step);
+    else cancel();
+  }
+  requestAnimationFrame(step);
+}
+
 document.addEventListener("click", (event) => {
   const link = event.target.closest("a");
   if (!link || event.defaultPrevented ||
       event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   if (link.getAttribute("href") === "#tool-previews") {
     event.preventDefault();
-    const previews = $("tool-previews");
-    previews.focus({ preventScroll: true });
-    previews.scrollIntoView({ block: "start" });
+    scrollToPreviews();
     return;
   }
   if (link.hasAttribute("data-faq")) {
