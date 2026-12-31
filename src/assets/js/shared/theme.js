@@ -31,10 +31,13 @@ try {
   if (saved === "dark" || saved === "light") preference = saved;
 } catch {}
 
+const themeColor = document.querySelector('meta[name="theme-color"]');
 let button;
 function applyTheme() {
   const dark = preference !== "light";
   document.documentElement.classList.toggle("dark", dark);
+  // Match --bg even before the stylesheet loads.
+  themeColor.content = dark ? "#000000" : "#f6f7fa";
   if (button) {
     button.firstElementChild.innerHTML = icon(dark ? "sun" : "moon");
     button.ariaLabel = dark ? "Light mode" : "Dark mode";

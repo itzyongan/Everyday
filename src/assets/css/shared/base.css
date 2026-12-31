@@ -8,6 +8,7 @@
   box-sizing: border-box;
 }
 :root {
+  background-color: var(--bg);
   scrollbar-gutter: stable;
   color-scheme: light;
   --bg: #f6f7fa;
